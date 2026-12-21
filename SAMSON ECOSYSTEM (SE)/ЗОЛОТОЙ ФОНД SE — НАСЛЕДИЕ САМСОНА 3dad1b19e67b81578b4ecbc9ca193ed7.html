@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>ЗОЛОТОЙ ФОНД SE — НАСЛЕДИЕ САМСОНА</title><meta name="data-notion-page-icon" content="🏛️"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8F%9B%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3dad1b19-e67b-8157-8b4e-cbc9ca193ed7" class="page sans" data-notion-page-icon="🏛️"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🏛️"></span></div><h1 class="page-title" dir="auto">ЗОЛОТОЙ ФОНД SE — НАСЛЕДИЕ САМСОНА</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="3c98e199-35a8-4513-aa2b-ce4dc2d24931" class="" dir="auto">🧭 Быстрый вход в Золотой фонд</h2><p id="ecad9f62-911d-4e1d-a233-aa0d1dc484ea" class="" dir="auto">Выбери направление и переходи прямо к материалам. После просмотра используй ссылку на главный вход, чтобы вернуться к экосистеме.</p><ul id="157a079d-814c-4ebe-b2af-b757125eda71" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D1%8E%203fdd1b19e67b814f99c9f977cfe74739.html">📚 Литературное наследие — каталоги и произведения</a></li></ul><ul id="edbb0985-7b94-4577-bef1-b21e8cdab785" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="SAMSON%20GELKHVIDZE%20%E2%80%94%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%20%D0%93%D0%95%D0%9B%D0%A5%D0%92%D0%98%D0%94%D0%97%D0%95%203e6d1b19e67b81098076c420dae24ebd.html">✍️ Биография, книги, публикации и награды Самсона Гелхвидзе</a></li></ul><ul id="90772cc8-72eb-4fd4-9a5e-020aafc3957c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%94%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D1%83%D1%80%D0%B3%D0%B8%D1%8F,%20%D0%BA%D0%B8%D0%BD%D0%BE%20%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D1%8B%20%E2%80%94%20%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%203fed1b19e67b81ce9719ef55a192ed14.html">🎭 Драматургия, кино и переводы</a></li></ul><ul id="cc247f8e-a863-40f4-b65b-8b7fded09396" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9D%D0%B0%D1%83%D0%BA%D0%B0%20%D0%B8%20%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D1%8F%20SE%203fdd1b19e67b8134b719d784d0de94bd.html">🔬 Научное наследие и изобретения</a></li></ul><ul id="ab6da944-d293-4728-b415-0304aa1c1247" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%203d9d1b19e67b81689c40db642e18fd6e.html">🎬 Кино SE</a></li></ul><ul id="9567ede4-46b3-4c47-85da-1786f25cf381" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../SAMSON%20ECOSYSTEM%20(SE)%2038bd1b19e67b80e8ab68c30f66c45b46.html">🏠 Вернуться на главную страницу SAMSON ECOSYSTEM</a></li></ul><hr id="e0387030-0299-4e36-b8b4-899f20abd00c" dir="auto"/><p id="532ae28b-c787-45d2-870c-4032f05d7859" class="" dir="auto">Главное хранилище материалов, имеющих долговременную ценность для SAMSON ECOSYSTEM: литературное, научное и творческое наследие.</p><h2 id="31e5542e-286e-4f4c-92a3-877ac8655ab6" class="" dir="auto">📚 ЛИТЕРАТУРНОЕ НАСЛЕДИЕ</h2><p id="2febfd7c-ad24-4265-999c-3464f7c2a143" class="" dir="auto"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D1%8E%203fdd1b19e67b814f99c9f977cfe74739.html">Открыть навигацию по литературному наследию →</a></p><ul id="08a51540-cbcc-4d7b-961b-c7e7e4383658" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D1%8B%20%D0%B8%20%D0%BA%D1%80%D1%83%D0%BF%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B7%D0%B0%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%203fed1b19e67b81e8a54bc15c3bfcc1f4.html" data-notion-page-id="3fed1b19-e67b-81e8-a54b-c15c3bfcc1f4" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📚"></span>Романы и крупная проза — каталог</a></li></ul><ul id="427cca3d-c9ba-49b1-84b9-f65e5354ffc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B7%D1%8B%20%D0%B8%20%D0%BC%D0%B0%D0%BB%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B7%D0%B0%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%203fed1b19e67b81a9a6aad52c0bdf0887.html" data-notion-page-id="3fed1b19-e67b-81a9-a6aa-d52c0bdf0887" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>Рассказы и малая проза — каталог</a></li></ul><ul id="9b45c17e-ea5e-4f42-8635-4c8ec55eb5e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%9C%20%D0%A1%D1%82%D0%B8%D1%85%D0%B8%20%D0%B8%20%D0%BF%D0%BE%D1%8D%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%203fed1b19e67b8130a21ac51087de0c8f.html">Стихи и поэтическое наследие — каталог</a></li></ul><ul id="c769eef9-0b33-40dd-8eb2-fbb0d460c4c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="SAMSON%20GELKHVIDZE%20%E2%80%94%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%20%D0%93%D0%95%D0%9B%D0%A5%D0%92%D0%98%D0%94%D0%97%D0%95%203e6d1b19e67b81098076c420dae24ebd.html">Биография и сведения об авторе — Самсон Гелхвидзе</a></li></ul><ul id="f7dbf3c3-d0b6-4d8c-b33b-2867f335faa9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A2%D0%95%D0%90%D0%A2%D0%A0%20%E2%80%94%20%D0%A1%D0%9F%D0%95%D0%9A%D0%A2%D0%90%D0%9A%D0%9B%D0%98/%D0%9C%D0%9E%D0%98%20%D0%A1%D0%9F%D0%95%D0%9A%D0%A2%D0%90%D0%9A%D0%9B%D0%98%203e6d1b19e67b8116ba33e1d9e98ff22f.html">Пьесы и театральные постановки — «Мои спектакли»</a></li></ul><ul id="63a10ecd-9624-41c8-a901-c760a551d60a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%94%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D1%83%D1%80%D0%B3%D0%B8%D1%8F,%20%D0%BA%D0%B8%D0%BD%D0%BE%20%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D1%8B%20%E2%80%94%20%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%203fed1b19e67b81ce9719ef55a192ed14.html">Драматургия, кино и переводы — рабочий указатель</a></li></ul><ul id="0637348b-d668-4f34-850d-8de68939b3fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="SAMSON%20GELKHVIDZE%20%E2%80%94%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%20%D0%93%D0%95%D0%9B%D0%A5%D0%92%D0%98%D0%94%D0%97%D0%95%203e6d1b19e67b81098076c420dae24ebd.html">Библиография и сведения об изданиях — страница автора</a></li></ul><ul id="f2cdc297-6fd8-4d9d-8857-b8c297e9cf9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="SAMSON%20GELKHVIDZE%20%E2%80%94%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%20%D0%93%D0%95%D0%9B%D0%A5%D0%92%D0%98%D0%94%D0%97%D0%95%203e6d1b19e67b81098076c420dae24ebd.html">Изданные книги — страница автора и библиография</a></li></ul><ul id="f7fc3179-9707-4f37-a9b1-70a19c7ae57c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="SAMSON%20GELKHVIDZE%20%E2%80%94%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%20%D0%93%D0%95%D0%9B%D0%A5%D0%92%D0%98%D0%94%D0%97%D0%95%203e6d1b19e67b81098076c420dae24ebd.html">Награды и публикации — страница автора</a></li></ul><h2 id="cf6d8ea8-5a6a-402e-a689-25874cdee90c" class="" dir="auto">🔬 НАУЧНОЕ НАСЛЕДИЕ</h2><p id="ebde5ff3-9360-43bf-b13f-9db2b47bdc55" class="" dir="auto"><strong>Специализация:</strong> сейсмостойкость зданий и сооружений</p><ul id="98dff984-c9d8-47c8-9a2c-a11fa55dbdf9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Докторская монография</li></ul><ul id="025f873b-70d1-4b85-a9a3-3ecd161d4f5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Другие монографии</li></ul><ul id="d7ba6681-21dd-4723-92d5-a92cefef8efe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Научные статьи</li></ul><ul id="238ddd64-d0ee-4224-af95-300229759dac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Исследования</li></ul><ul id="d91021f2-4709-4ac8-a0ee-d361c778b996" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Инженерные разработки</li></ul><ul id="7a9d4e6c-3f70-4f6d-906a-ffde3bbf66f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Патенты</li></ul><ul id="b3ce62b7-195a-45a0-b95d-f618cbd62fe8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Книги и труды на русском и грузинском языках</li></ul><h2 id="18e0ef94-7e9c-4194-8e0b-74b18345d8ff" class="" dir="auto">🎬🎭 ТВОРЧЕСКИЕ ПРОЕКТЫ ОСОБОЙ ЦЕННОСТИ</h2><ul id="d3c35b98-24c9-4fd8-92aa-e4f0ce6b4c11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«Александра»</li></ul><ul id="f2ad43bb-5bc4-431b-a995-bd2862342bd6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«Паганини. Струна, которая не прощает»</li></ul><ul id="70970889-e074-4fe8-aefb-298085c8d3ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«НИКА. ПОСЛЕДНИЙ ВЗГЛЯД»</li></ul><h2 id="41e393ac-1f67-4d8c-86cb-a4a2d89864ea" class="" dir="auto">🗂️ ПРИНЦИП СОХРАНЕНИЯ</h2><p id="8bbb51d4-5451-45f2-b115-786106eed682" class="" dir="auto">Для каждого ценного материала желательно хранить:</p><ol type="1" id="49d7758e-1536-461e-a450-4db814470b78" class="numbered-list" start="1" dir="auto"><li>оригинал;</li></ol><ol type="1" id="02cc9215-a39f-420d-a34d-32d7efe7472e" class="numbered-list" start="2" dir="auto"><li>рабочую версию;</li></ol><ol type="1" id="e1e4bdad-b171-486c-bd3a-bb2479a649d1" class="numbered-list" start="3" dir="auto"><li>финальную версию;</li></ol><ol type="1" id="9148c351-e070-4403-98af-1c4ffa75e4a5" class="numbered-list" start="4" dir="auto"><li>сведения об авторстве и датах;</li></ol><ol type="1" id="7679312d-6089-424e-89bf-0add0ad27ec6" class="numbered-list" start="5" dir="auto"><li>связанные проекты и публикации.</li></ol><blockquote id="9ecf4dcb-d497-4e6b-8310-28a6fff389d9" class="" dir="auto"><strong>Золотой фонд SE — это память, которую нельзя потерять.</strong></blockquote><figure id="3dfd1b19-e67b-81f2-97c8-d4264fe4012f" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%C2%AB%D0%9F%D0%9E%D0%A1%D0%9B%D0%95%D0%94%D0%9D%D0%98%D0%99%20%D0%97%D0%A0%D0%98%D0%A2%D0%95%D0%9B%D0%AC%C2%BB%20%E2%80%94%20%D1%80%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B7%203dfd1b19e67b81f297c8d4264fe4012f.html" data-notion-page-id="3dfd1b19-e67b-81f2-97c8-d4264fe4012f" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>«ПОСЛЕДНИЙ ЗРИТЕЛЬ» — рассказ</a></figure><figure id="3e2d1b19-e67b-81ea-9896-ce11acd7d26b" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%91%D0%90%D0%A8%D0%9D%D0%AF,%20%D0%9A%D0%9E%D0%A2%D0%9E%D0%A0%D0%9E%D0%99%20%D0%9D%D0%95%20%D0%94%D0%9E%D0%9B%D0%96%D0%9D%D0%9E%20%D0%91%D0%AB%D0%9B%D0%9E%20%D0%91%D0%AB%D0%A2%D0%AC%203e2d1b19e67b81ea9896ce11acd7d26b.html" data-notion-page-id="3e2d1b19-e67b-81ea-9896-ce11acd7d26b" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🏗️"></span>БАШНЯ, КОТОРОЙ НЕ ДОЛЖНО БЫЛО БЫТЬ</a></figure><figure id="3e2d1b19-e67b-815d-bd28-e325bc539e6d" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%A0%D0%B5%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%20%C2%AB%D0%91%D0%90%D0%A8%D0%9D%D0%AF,%20%D0%9A%D0%9E%D0%A2%D0%9E%D0%A0%D0%9E%D0%99%20%D0%9D%D0%95%20%D0%94%D0%9E%D0%9B%D0%96%D0%9D%D0%9E%20%D0%91%D0%AB%D0%9B%D0%9E%20%D0%91%203e2d1b19e67b815dbd28e325bc539e6d.html" data-notion-page-id="3e2d1b19-e67b-815d-bd28-e325bc539e6d" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📝"></span>Рецензия на роман «БАШНЯ, КОТОРОЙ НЕ ДОЛЖНО БЫЛО БЫТЬ»</a></figure><figure id="3e2d1b19-e67b-812b-9996-c04c9a88e14e" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%96%20%D0%96%D0%95%D0%9D%D0%A9%D0%98%D0%9D%D0%90,%20%D0%9A%D0%9E%D0%A2%D0%9E%D0%A0%D0%9E%D0%99%20%D0%9D%D0%95%20%D0%94%D0%9E%D0%9B%D0%96%D0%9D%D0%9E%20%D0%91%D0%AB%D0%9B%D0%9E%20%D0%91%D0%AB%D0%A2%D0%AC%20%E2%80%94%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%203e2d1b19e67b812b9996c04c9a88e14e.html" data-notion-page-id="3e2d1b19-e67b-812b-9996-c04c9a88e14e" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>📖 ЖЕНЩИНА, КОТОРОЙ НЕ ДОЛЖНО БЫЛО БЫТЬ — роман</a></figure><figure id="3e2d1b19-e67b-817e-a636-c9bdf755616d" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%9D%20%D0%A0%D0%B5%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%20%C2%AB%D0%96%D0%95%D0%9D%D0%A9%D0%98%D0%9D%D0%90,%20%D0%9A%D0%9E%D0%A2%D0%9E%D0%A0%D0%9E%D0%99%20%D0%9D%D0%95%20%D0%94%D0%9E%D0%9B%D0%96%D0%9D%D0%9E%20%D0%91%D0%AB%203e2d1b19e67b817ea636c9bdf755616d.html" data-notion-page-id="3e2d1b19-e67b-817e-a636-c9bdf755616d" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📝"></span>📝 Рецензия на роман «ЖЕНЩИНА, КОТОРОЙ НЕ ДОЛЖНО БЫЛО БЫТЬ»</a></figure><figure id="3e2d1b19-e67b-81f1-b8d4-e8526389290c" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%96%20%D0%A4%D0%9E%D0%A0%D0%9C%D0%AB,%20%D0%9A%D0%9E%D0%A2%D0%9E%D0%A0%D0%AB%D0%A5%20%D0%9D%D0%95%20%D0%94%D0%9E%D0%9B%D0%96%D0%9D%D0%9E%20%D0%91%D0%AB%D0%9B%D0%9E%20%D0%91%D0%AB%D0%A2%D0%AC%20%E2%80%94%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%203e2d1b19e67b81f1b8d4e8526389290c.html" data-notion-page-id="3e2d1b19-e67b-81f1-b8d4-e8526389290c" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>📖 ФОРМЫ, КОТОРЫХ НЕ ДОЛЖНО БЫЛО БЫТЬ — роман</a></figure><figure id="3e2d1b19-e67b-810c-ab76-ef061f37c308" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%9D%20%D0%A0%D0%B5%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%20%C2%AB%D0%A4%D0%9E%D0%A0%D0%9C%D0%AB,%20%D0%9A%D0%9E%D0%A2%D0%9E%D0%A0%D0%AB%D0%A5%20%D0%9D%D0%95%20%D0%94%D0%9E%D0%9B%D0%96%D0%9D%D0%9E%20%D0%91%D0%AB%D0%9B%D0%9E%203e2d1b19e67b810cab76ef061f37c308.html" data-notion-page-id="3e2d1b19-e67b-810c-ab76-ef061f37c308" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📝"></span>📝 Рецензия на роман «ФОРМЫ, КОТОРЫХ НЕ ДОЛЖНО БЫЛО БЫТЬ»</a></figure><figure id="3e2d1b19-e67b-8103-ae12-edce3b10a5a8" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%96%20%D0%9E%D0%A7%D0%95%D0%92%D0%98%D0%94%D0%9D%D0%9E%D0%95%20%D0%9D%D0%95%D0%92%D0%9E%D0%97%D0%9C%D0%9E%D0%96%D0%9D%D0%9E%D0%93%D0%9E%20%E2%80%94%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%203e2d1b19e67b8103ae12edce3b10a5a8.html" data-notion-page-id="3e2d1b19-e67b-8103-ae12-edce3b10a5a8" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>📖 ОЧЕВИДНОЕ НЕВОЗМОЖНОГО — роман</a></figure><figure id="3e2d1b19-e67b-81cf-8c58-fda5fd74cb6c" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%9D%20%D0%A0%D0%B5%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%20%C2%AB%D0%9E%D0%A7%D0%95%D0%92%D0%98%D0%94%D0%9D%D0%9E%D0%95%20%D0%9D%D0%95%D0%92%D0%9E%D0%97%D0%9C%D0%9E%D0%96%D0%9D%D0%9E%D0%93%D0%9E%C2%BB%203e2d1b19e67b81cf8c58fda5fd74cb6c.html" data-notion-page-id="3e2d1b19-e67b-81cf-8c58-fda5fd74cb6c" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📝"></span>📝 Рецензия на роман «ОЧЕВИДНОЕ НЕВОЗМОЖНОГО»</a></figure><figure id="3e2d1b19-e67b-813a-b10a-d49e1de0b159" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%96%20%D0%9C%D0%95%D0%96%D0%9F%D0%9B%D0%90%D0%9D%D0%95%D0%A2%D0%9D%D0%AB%D0%95%20%D0%A6%D0%98%D0%92%D0%98%D0%9B%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%98%20%E2%80%94%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%203e2d1b19e67b813ab10ad49e1de0b159.html" data-notion-page-id="3e2d1b19-e67b-813a-b10a-d49e1de0b159" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>📖 МЕЖПЛАНЕТНЫЕ ЦИВИЛИЗАЦИИ — роман</a></figure><figure id="3e2d1b19-e67b-817c-bc5f-d9b65b06bf61" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%9D%20%D0%A0%D0%B5%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%20%C2%AB%D0%9C%D0%95%D0%96%D0%9F%D0%9B%D0%90%D0%9D%D0%95%D0%A2%D0%9D%D0%AB%D0%95%20%D0%A6%D0%98%D0%92%D0%98%D0%9B%D0%98%D0%97%D0%90%D0%A6%D0%98%D0%98%C2%BB%203e2d1b19e67b817cbc5fd9b65b06bf61.html" data-notion-page-id="3e2d1b19-e67b-817c-bc5f-d9b65b06bf61" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📝"></span>📝 Рецензия на роман «МЕЖПЛАНЕТНЫЕ ЦИВИЛИЗАЦИИ»</a></figure><figure id="3e3d1b19-e67b-8163-8366-c5b6ce20ab71" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%96%20%D0%9A%D0%9E%D0%A1%D0%9C%D0%98%D0%A7%D0%95%D0%A1%D0%9A%D0%98%D0%99%20%D0%90%D0%A0%D0%9C%D0%90%D0%93%D0%95%D0%94%D0%94%D0%9E%D0%9D%20%E2%80%94%20%D0%93%D0%BB%D0%B0%D0%B2%D0%B0%2055%20%D0%A1%D0%9E%D0%91%D0%A1%D0%A2%D0%92%D0%95%D0%9D%D0%9D%D0%AB%D0%99%20%D0%92%D0%9E%203e3d1b19e67b81638366c5b6ce20ab71.html" data-notion-page-id="3e3d1b19-e67b-8163-8366-c5b6ce20ab71" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>📖 КОСМИЧЕСКИЙ АРМАГЕДДОН — Глава 55. СОБСТВЕННЫЙ ВОПРОС</a></figure><figure id="3e3d1b19-e67b-8113-8480-e997b314988b" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%96%20%D0%9A%D0%9E%D0%A1%D0%9C%D0%98%D0%A7%D0%95%D0%A1%D0%9A%D0%98%D0%99%20%D0%90%D0%A0%D0%9C%D0%90%D0%93%D0%95%D0%94%D0%94%D0%9E%D0%9D%20%E2%80%94%20%D0%AD%D0%9F%D0%98%D0%9B%D0%9E%D0%93%20%D0%9F%D0%9E%D0%A1%D0%9B%D0%95%20%D0%90%D0%A0%D0%9C%D0%90%D0%93%D0%95%D0%94%D0%94%D0%9E%D0%9D%203e3d1b19e67b81138480e997b314988b.html" data-notion-page-id="3e3d1b19-e67b-8113-8480-e997b314988b" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>📖 КОСМИЧЕСКИЙ АРМАГЕДДОН — ЭПИЛОГ. ПОСЛЕ АРМАГЕДДОНА</a></figure><figure id="3e3d1b19-e67b-81f9-ad94-dcd6be302edc" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%9D%20%D0%9A%D0%9E%D0%A1%D0%9C%D0%98%D0%A7%D0%95%D0%A1%D0%9A%D0%98%D0%99%20%D0%90%D0%A0%D0%9C%D0%90%D0%93%D0%95%D0%94%D0%94%D0%9E%D0%9D%20%E2%80%94%20%D0%9A%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B5%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F%203e3d1b19e67b81f9ad94dcd6be302edc.html" data-notion-page-id="3e3d1b19-e67b-81f9-ad94-dcd6be302edc" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📝"></span>📝 КОСМИЧЕСКИЙ АРМАГЕДДОН — Короткая рецензия</a></figure><figure id="3fdd1b19-e67b-814f-99c9-f977cfe74739" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D1%8E%203fdd1b19e67b814f99c9f977cfe74739.html" data-notion-page-id="3fdd1b19-e67b-814f-99c9-f977cfe74739" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📚"></span>Навигация по литературному наследию</a></figure><figure id="3fed1b19-e67b-81ce-9719-ef55a192ed14" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%94%D1%80%D0%B0%D0%BC%D0%B0%D1%82%D1%83%D1%80%D0%B3%D0%B8%D1%8F,%20%D0%BA%D0%B8%D0%BD%D0%BE%20%D0%B8%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D1%8B%20%E2%80%94%20%D0%BD%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%203fed1b19e67b81ce9719ef55a192ed14.html" data-notion-page-id="3fed1b19-e67b-81ce-9719-ef55a192ed14" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎭"></span>Драматургия, кино и переводы — навигация</a></figure><h2 id="68fd09ac-3efa-4c5e-aa9e-64ac4bcccd1f" class="" dir="auto">🧭 Навигация по фонду</h2><ul id="82b1c269-ba36-4f29-ae69-53e56a8f04a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://app.notion.com/p/Literature-38bd1b19e67b80e6b029dcce9cb50ca1?pvs=21" data-notion-page-id="38bd1b19-e67b-80e6-b029-dcce9cb50ca1" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">📚 Literature (Литература)</a></li></ul><ul id="a3666099-a360-4af5-8c38-a41ac1eeeb87" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D1%8E%203fdd1b19e67b814f99c9f977cfe74739.html" data-notion-page-id="3fdd1b19-e67b-814f-99c9-f977cfe74739" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📚"></span>Навигация по литературному наследию</a></li></ul><ul id="807f20ba-f085-476d-a4ee-ca2d7d0129ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="SAMSON%20GELKHVIDZE%20%E2%80%94%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%20%D0%93%D0%95%D0%9B%D0%A5%D0%92%D0%98%D0%94%D0%97%D0%95%203e6d1b19e67b81098076c420dae24ebd.html" data-notion-page-id="3e6d1b19-e67b-8109-8076-c420dae24ebd" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="👤"></span>SAMSON GELKHVIDZE — САМСОН ГЕЛХВИДЗЕ</a></li></ul><ul id="2a9a2ad2-748d-4e38-ae8a-51754eb16174" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../SAMSON%20ECOSYSTEM%20(SE)%2038bd1b19e67b80e8ab68c30f66c45b46.html" data-notion-page-id="38bd1b19-e67b-80e8-ab68-c30f66c45b46" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧠"></span>SAMSON ECOSYSTEM (SE)</a></li></ul><figure id="3fed1b19-e67b-81e8-a54b-c15c3bfcc1f4" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D1%8B%20%D0%B8%20%D0%BA%D1%80%D1%83%D0%BF%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B7%D0%B0%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%203fed1b19e67b81e8a54bc15c3bfcc1f4.html" data-notion-page-id="3fed1b19-e67b-81e8-a54b-c15c3bfcc1f4" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📚"></span>Романы и крупная проза — каталог</a></figure><figure id="3fed1b19-e67b-81a9-a6aa-d52c0bdf0887" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B7%D1%8B%20%D0%B8%20%D0%BC%D0%B0%D0%BB%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B7%D0%B0%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%203fed1b19e67b81a9a6aad52c0bdf0887.html" data-notion-page-id="3fed1b19-e67b-81a9-a6aa-d52c0bdf0887" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>Рассказы и малая проза — каталог</a></figure><figure id="3dad1b19-e67b-8193-b718-fc9c26f8cb06" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%96%20%D0%90%D0%9B%D0%95%D0%9A%D0%A1%D0%90%D0%9D%D0%94%D0%A0%20%E2%80%94%20%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD%D1%8B%203dad1b19e67b8193b718fc9c26f8cb06.html" data-notion-page-id="3dad1b19-e67b-8193-b718-fc9c26f8cb06" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>📖 АЛЕКСАНДР — История одного мужчины</a></figure><figure id="3fed1b19-e67b-8130-a21a-c51087de0c8f" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%F0%9F%93%9C%20%D0%A1%D1%82%D0%B8%D1%85%D0%B8%20%D0%B8%20%D0%BF%D0%BE%D1%8D%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D0%B5%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%203fed1b19e67b8130a21ac51087de0c8f.html" data-notion-page-id="3fed1b19-e67b-8130-a21a-c51087de0c8f" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📜"></span>📜 Стихи и поэтическое наследие — каталог</a></figure><h2 id="7c720a20-c5f5-4f88-b767-448ecb57e873" class="" dir="auto">🧭 Навигация и возврат</h2><ul id="8cedb2f7-efd4-44d6-90ec-500dd870ab02" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://app.notion.com/p/Literature-38bd1b19e67b80e6b029dcce9cb50ca1?pvs=21" data-notion-page-id="38bd1b19-e67b-80e6-b029-dcce9cb50ca1" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">📚 Literature (Литература)</a></li></ul><ul id="93700e42-3ee2-4349-b851-4c143fc1da4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9D%D0%B0%D1%83%D0%BA%D0%B0%20%D0%B8%20%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D1%8F%20SE%203fdd1b19e67b8134b719d784d0de94bd.html" data-notion-page-id="3fdd1b19-e67b-8134-b719-d784d0de94bd" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🔬"></span>Наука и изобретения SE</a></li></ul><ul id="bbb25a96-112b-46ef-8708-b68ae9fac74b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%203d9d1b19e67b81689c40db642e18fd6e.html" data-notion-page-id="3d9d1b19-e67b-8168-9c40-db642e18fd6e" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>КИНОТЕКА SE — ОТБОРНЫЕ ФИЛЬМЫ И МУЛЬТФИЛЬМЫ</a></li></ul><ul id="00b7bd47-09c8-4a91-b9c0-a3e1f8fa3ba1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="SAMSON%20GELKHVIDZE%20%E2%80%94%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%20%D0%93%D0%95%D0%9B%D0%A5%D0%92%D0%98%D0%94%D0%97%D0%95%203e6d1b19e67b81098076c420dae24ebd.html" data-notion-page-id="3e6d1b19-e67b-8109-8076-c420dae24ebd" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="👤"></span>SAMSON GELKHVIDZE — САМСОН ГЕЛХВИДЗЕ</a></li></ul><ul id="3f531389-9312-4b0c-aa7e-4679eaee266c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../SAMSON%20ECOSYSTEM%20(SE)%2038bd1b19e67b80e8ab68c30f66c45b46.html" data-notion-page-id="38bd1b19-e67b-80e8-ab68-c30f66c45b46" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧠"></span>SAMSON ECOSYSTEM (SE)</a></li></ul><h2 id="433d1b19-e67b-8121-b7f9-e572b40608d9" class="" dir="auto">🛡️ РЕЗЕРВНОЕ ХРАНЕНИЕ И ЗАЩИТА ЛИТЕРАТУРНОГО ФОНДА</h2><p id="433d1b19-e67b-81b2-95d9-c9bd45ca8048" class="" dir="auto"><strong>Состояние на 12 декабря 2026 года.</strong> При полной повторной проверке библиотеки найден 81 литературный документ: 80 DOCX и 1 файл старого формата DOC. Все 81 собраны в одном архивном разделе; последний найденный вне папки файл «2.1 Торговцы болью (DOC).DOC» перемещён туда без преобразования. Оригиналы и варианты не удалялись.</p><ul id="433d1b19-e67b-815d-b742-e8a422b470f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://chatgpt.com/library/d/6b1c4e710590819190b14d1a033ab61a">Собранные DOC и DOCX — рукописи, редакции и фрагменты</a></li></ul><ul id="433d1b19-e67b-8128-801f-e9e94a93a13f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://chatgpt.com/library/d/6b1c4e7410a481918fbf95a7d2acbf61">Резервные копии и каталоги</a></li></ul><ul id="433d1b19-e67b-811c-ad40-d718ef749ce5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://chatgpt.com/library/d/6b1c5001ead48191926e39362ded7986">Правила хранения медиа и крупных файлов</a></li></ul><p id="433d1b19-e67b-8119-a2da-fe66c453d83b" class="" dir="auto"><strong>Обновлённая резервная копия создана:</strong> <code>SAMSON_ECOSYSTEM_GOLD_FUND_BACKUP_2026-12-12_81FILES.zip</code> — архив включает 81 исходный файл (80 DOCX + 1 DOC), каталог, аудит содержимого, отчёт о точных дубликатах, SHA-256-манифест и README. ZIP проверен, ошибок нет. SHA-256 архива: <code>0cade6f524169150b62a674a24aa4ab2418b87bf56f72f4086ea9e4bb6e28c19</code>. <strong>Ограничение:</strong> загрузка нового ZIP в Library не прошла из-за исчерпания лимита хранилища. Архив создан в рабочей файловой среде и доступен для скачивания из соответствующего чата; в Library пока сохранены каталог, аудит, отчёты и контрольная сумма. Старый архив на 80 DOCX оставлен на месте как дополнительная копия.</p><p id="433d1b19-e67b-8127-9afa-d76273c9ecc4" class="" dir="auto"><strong>Результат проверки дубликатов:</strong> обнаружено 8 групп побайтно одинаковых файлов (18 файлов в этих группах). Ничего не удалено. Решение об удалении или выборе единственной рабочей редакции принимается только после отдельной проверки и согласия автора.</p><p id="433d1b19-e67b-816d-b8a5-cc9a5bb9d054" class="" dir="auto"><strong>Важно:</strong> архивный снимок охватывает все найденные на дату проверки файлы DOC/DOCX в Library, но не доказывает, что найдены все произведения автора: необходимо сверить их с локальными дисками, внешними носителями, почтой и другими облаками. Независимая копия на компьютере Самсона и внешнем носителе ещё не подтверждена: ZIP необходимо скачать из чата и скопировать туда.</p><p id="433d1b19-e67b-8196-acad-ec25a0d5b8c1" class="" dir="auto"><strong>Правило защиты:</strong> оригиналы не удалять без отдельного согласия; сохранять оригинал, рабочую и финальную версии; проверять SHA-256; держать резерв минимум в двух независимых местах; периодически обновлять каталог и архив.</p><h2 id="433d1b19-e67b-81e2-9a2d-d702bfa1830d" class="" dir="auto">🔎 Проверка содержимого DOC/DOCX — 12.12.2026</h2><p id="433d1b19-e67b-81c8-89f3-de35f10db6a8" class="" dir="auto">Проверены все 81 документа: 80 DOCX прошли проверку структуры ZIP/OOXML и извлечение текста без технических ошибок; один файл старого формата DOC сохранён как оригинал, но его содержимое ещё нужно открыть и проверить в Word. Из DOCX извлечено 4 156 095 слов.</p><ul id="433d1b19-e67b-81df-a201-d94e47ce4a6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Каталог файлов с размерами и SHA-256: <code>SE_GOLD_FUND_CATALOG_81.csv</code>.</li></ul><ul id="433d1b19-e67b-81af-aa38-fa327a7c5168" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Аудит объёма текста по каждому DOCX: <code>SE_GOLD_FUND_CONTENT_AUDIT_81.csv</code>.</li></ul><ul id="434d1b19-e67b-81eb-b3cf-d09edffddd97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Предварительная группировка файлов по названиям произведений для сверки версий: <code>SE_GOLD_FUND_VERSION_REVIEW_QUEUE_81.csv</code>.</li></ul><ul id="434d1b19-e67b-81ae-90d4-d6967a13f168" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Первый сравнительный аудит романа «У врат огня»: <code>AUDIT_U_VRAT_OGNYA_2026-12-12.txt</code>.</li></ul><ul id="433d1b19-e67b-81c4-a7bc-ec2cc2e126ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Отчёт о побайтных дубликатах: <code>SE_GOLD_FUND_DUPLICATES_81.txt</code>.</li></ul><ul id="433d1b19-e67b-81b9-8ab1-dd51bef7cb3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SHA-256-манифест исходников: <code>SE_GOLD_FUND_SHA256_81.txt</code>.</li></ul><ul id="433d1b19-e67b-814b-baef-ca4d2f79cfad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Один файл «5.8.1 Одиночество бессмертия - роман.docx» структурно читается, но содержит ноль извлекаемых слов; его нужно проверить в Word.</li></ul><ul id="434d1b19-e67b-810a-b38e-e28ff0232ba7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ещё шесть файлов содержат менее 1 500 слов; это могут быть фрагменты, отдельные главы или оглавления, а не полные рукописи.</li></ul><ul id="434d1b19-e67b-814a-b344-f489a9ff27a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Найдено 8 групп точных дубликатов (18 файлов в группах). Ничего не удалялось.</li></ul><ul id="434d1b19-e67b-8159-b0c2-d9bd654bc179" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Техническая проверка подтверждает целостность контейнера и возможность извлечения текста, но не литературную полноту, правильность редакции или окончательный статус.</li></ul><p id="434d1b19-e67b-81da-ac27-d7d28fd8b702" class="" dir="auto"><strong>Ограничение Library:</strong> при попытке загрузить обновлённый ZIP система сообщила, что лимит хранилища исчерпан. До отдельного согласования ничего не удалять. Новый архив следует сначала скачать и сохранить на компьютере и внешнем носителе; только после подтверждения независимой копии решать, как освобождать место.</p><p id="434d1b19-e67b-8109-9fdf-e1986deb6980" class="" dir="auto"><strong>Следующий этап:</strong> вручную сопоставить названия и редакции каждого произведения, определить полные рукописи и публикационные версии, отдельно проверить нулевой DOCX и старый DOC, затем сверить каталог с опубликованными книгами и другими архивами автора.</p><figure id="434d1b19-e67b-81d7-b102-ce8d3bc0dcfe" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%D0%9B%D0%98%D0%A7%D0%9D%D0%AB%D0%99%20%D0%90%D0%A0%D0%A5%D0%98%D0%92%20%E2%80%94%20%D0%9E%D0%91%D0%A0%D0%90%D0%97%D0%9E%D0%92%D0%90%D0%9D%D0%98%D0%95%20%D0%98%20%D0%9D%D0%90%D0%A3%D0%A7%D0%9D%D0%AB%D0%95%20%D0%A1%D0%A2%D0%95%D0%9F%D0%95%D0%9D%D0%98%20434d1b19e67b81d7b102ce8d3bc0dcfe.html" data-notion-page-id="434d1b19-e67b-81d7-b102-ce8d3bc0dcfe" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎓"></span>ЛИЧНЫЙ АРХИВ — ОБРАЗОВАНИЕ И НАУЧНЫЕ СТЕПЕНИ</a></figure><h2 id="434d1b19-e67b-81a4-b3de-ff49f3dd2af9" class="" dir="auto">Проверка двух архивных исключений и старого издания «Торговцы болью» — 12.12.2026</h2><p id="434d1b19-e67b-815d-8380-c81ae34d8c9f" class="" dir="auto">Проведена дополнительная проверка исходных файлов из папки «СОБРАННЫЕ DOC И DOCX — РУКОПИСИ, РЕДАКЦИИ И ФРАГМЕНТЫ — 2026-12-12». Проверка выполнена без изменения, переименования или удаления оригиналов.</p><h3 id="434d1b19-e67b-811a-8b49-f931553a60cc" class="" dir="auto">1. «Торговцы болью» — старый файл DOC и версия DOCX</h3><p id="434d1b19-e67b-813f-a888-e1ab1ecd47c1" class="" dir="auto"><strong>Файл оригинального формата:</strong> «2.1 Торговцы болью (DOC).DOC», 352 256 байт. Файл успешно открыт и преобразован в текст для чтения; исходный DOC оставлен нетронутым. После корректного прочтения кодировки Windows-1251 получен связный русский текст объёмом около 37 916 слов.</p><p id="434d1b19-e67b-8179-b7a9-fdd2de2ef30a" class="" dir="auto">На титульных страницах указаны автор «С. П. Гелхвидзе», название сборника «Торговцы болью», жанровое обозначение «Рассказы», место и год — Тбилиси, 2002. В содержании перечислены автобиографические сведения и рассказы, среди которых «Прости меня, Тамара», «Всё пройдёт», «Женщина из смога», «Блуждание», «Так просто», «Беглянка», «Вероника», «Торговцы болью», «Оргазм», «Кричи, мой друг, кричи, авось, кто и услышит». В конце присутствует авторская автобиографическая заметка.</p><p id="434d1b19-e67b-81a4-a988-cbb6b003913a" class="" dir="auto"><strong>Связанный файл DOCX:</strong> «2.2 Торговцы болью (docx).docx», 185 386 байт. Он также содержит текст сборника; при обычном извлечении некоторые русские символы отображаются в ошибочной кодировке, но текст восстанавливается обратным прочтением как Windows-1251. Полученный текстовый объём — около 38 102 слов с учётом структуры документа и таблицы содержания. Полное построчное тождество DOC и DOCX пока не устанавливалось; считать их двумя сохранёнными экземплярами/версиями одного сборника, а не доказанными точными дублями.</p><p id="434d1b19-e67b-810c-977b-fa084c2fdce2" class="" dir="auto"><strong>Архивный вывод:</strong> старый DOC — ценный оригинальный экземпляр сборника 2002 года, содержащий также ранние автобиографические сведения Самсона. Оба файла сохранять. Исходный DOC не заменять преобразованным текстом.</p><h3 id="434d1b19-e67b-81fd-9012-e02b1f82c575" class="" dir="auto">2. «Одиночество бессмертия» — нулевой файл и обнаруженная полная рукопись</h3><p id="434d1b19-e67b-81c4-be40-d74f6f0fba3e" class="" dir="auto">Файл «5.8.1 Одиночество бессмертия - роман.docx» (13 288 байт) проверен непосредственно. Внутри DOCX имеется только один пустой абзац; текст произведения отсутствует. Предыдущая отметка о нулевом количестве слов подтверждена.</p><p id="434d1b19-e67b-81da-b391-eee233056ee6" class="" dir="auto">Однако в той же архивной папке найдены два полнотекстовых файла:</p><ul id="434d1b19-e67b-8146-8d4c-fe0525832ba5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«Одиночество Бессмертия -Полный текст(1).docx»;</li></ul><ul id="434d1b19-e67b-8115-aee6-fedd28d6df2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«Одиночество Бессмертия -Полный текст.docx».</li></ul><p id="434d1b19-e67b-81fb-8f16-fec3b819b4a9" class="" dir="auto">Оба файла имеют размер 364 793 байта и совпадают побайтно; SHA-256 обоих: <code>8116a157f6fb1eff41c62b73d5601352269638abfe1ef5e4b1033c5784cb1f1b</code>. При извлечении текста каждый содержит 65 374 слова и 4 387 абзацев. Начало рукописи содержит заглавие «ОДИНОЧЕСТВО БЕССМЕРТИЯ», жанровое обозначение «Историко-биографический роман» и пролог.</p><p id="434d1b19-e67b-8130-82b2-eb610509f9d9" class="" dir="auto"><strong>Архивный вывод:</strong> пустой файл «5.8.1…» не является полной рукописью и не должен использоваться как основной текст. Полная рукопись в архиве имеется в двух побайтно одинаковых экземплярах. Оба экземпляра сохранить как резервные; пустой файл также не удалять до отдельного решения автора. Для дальнейшей работы использовать полнотекстовую редакцию, предварительно сверив её с опубликованной версией.</p><h3 id="434d1b19-e67b-8179-a029-d2f90079bb7b" class="" dir="auto">3. Статус проверки</h3><ul id="434d1b19-e67b-81aa-ba2b-ef80936f97aa" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Оригинальный DOC «Торговцы болью» открыт; русский текст прочитан после корректной обработки кодировки.</span><div class="indented"></div></li></ul><ul id="434d1b19-e67b-819c-8aa9-fb4058501ca2" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Связанный DOCX «Торговцы болью» найден; содержимое читаемо после восстановления кодировки.</span><div class="indented"></div></li></ul><ul id="434d1b19-e67b-81f5-8593-ca8342409118" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Нулевой DOCX «Одиночество бессмертия» непосредственно проверен — он пуст.</span><div class="indented"></div></li></ul><ul id="434d1b19-e67b-8113-9cad-c8f7368ac3d7" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked">Найдены два полных экземпляра «Одиночества бессмертия»; их побайтное совпадение и SHA-256 проверены.</span><div class="indented"></div></li></ul><ul id="434d1b19-e67b-812a-b86b-ec8aa5d3b7da" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Полная текстовая сверка DOC и DOCX сборника «Торговцы болью» ещё не проведена.</span><div class="indented"></div></li></ul><ul id="434d1b19-e67b-8198-a77c-ef26e14fbc63" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked">Полная рукопись «Одиночества бессмертия» ещё требует сопоставления с опубликованной редакцией.</span><div class="indented"></div></li></ul><p id="434d1b19-e67b-812c-9c31-ee0d3f9f116c" class="" dir="auto"><strong>Правило сохранности:</strong> ни один из перечисленных оригиналов не удалён и не перезаписан. Эта запись фиксирует результаты технической проверки, но не объявляет произведения окончательно сверенными по содержанию.</p><figure id="435d1b19-e67b-810d-80e4-f7c825359049" class="link-to-page"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90/%C2%AB%D0%96%D0%90%D0%9D%D0%9D%D0%90%20%D0%9F%D0%9B%D0%90%D0%9C%D0%AF%20%D0%A4%D0%A0%D0%90%D0%9D%D0%A6%D0%98%D0%98%C2%BB%20%E2%80%94%20%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D0%BA%D0%BE-%D1%84%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%20435d1b19e67b810d80e4f7c825359049.html" data-notion-page-id="435d1b19-e67b-810d-80e4-f7c825359049" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>«ЖАННА. ПЛАМЯ ФРАНЦИИ» — историко-философский роман. Архивный паспорт</a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

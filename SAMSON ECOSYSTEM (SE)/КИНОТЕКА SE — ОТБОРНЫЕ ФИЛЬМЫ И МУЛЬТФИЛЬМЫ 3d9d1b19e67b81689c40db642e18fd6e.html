@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>КИНОТЕКА SE — ОТБОРНЫЕ ФИЛЬМЫ И МУЛЬТФИЛЬМЫ</title><meta name="data-notion-page-icon" content="🎬"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8E%AC%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3d9d1b19-e67b-8168-9c40-db642e18fd6e" class="page sans" data-notion-page-icon="🎬"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🎬"></span></div><h1 class="page-title" dir="auto">КИНОТЕКА SE — ОТБОРНЫЕ ФИЛЬМЫ И МУЛЬТФИЛЬМЫ</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="046f9ccd-de63-419f-bb9f-7afe3e8184bb" class="" dir="auto">🧭 Быстрая навигация по кинотеке</h2><ul id="75bce371-7bc1-4040-8e83-f32f320ff59e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%E2%AD%90%20%D0%9F%D0%B5%D1%80%D0%B2%D0%B0%D1%8F%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20Primo%20amore%20(1978)%20%E2%80%94%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%20%E2%84%96%201%20%D0%A1%D0%B0%D0%BC%203fdd1b19e67b81fa898ed2821abcc658.html">Фильм № 1 SE — «Первая любовь» / Primo amore</a></li></ul><ul id="704cfad2-cf37-43bf-ad86-0149e18467ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%C2%AB%D0%92%D0%BB%D1%8E%D0%B1%D1%87%D0%B8%D0%B2%D0%B0%D1%8F%20%D0%B2%D0%BE%D1%80%D0%BE%D0%BD%D0%B0%C2%BB%20%E2%80%94%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%203fed1b19e67b81a3a12fdceaf65deae0.html" data-notion-page-id="3fed1b19-e67b-81a3-a12f-dceaf65deae0" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🐦"></span>«Влюбчивая ворона» — короткометражный мультфильм</a></li></ul><ul id="04b79f3c-592d-42da-879f-094d81c94cb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%C2%AB%D0%A7%D1%82%D0%BE%20%D1%81%D0%BB%D1%83%D1%87%D0%B8%D0%BB%D0%BE%D1%81%D1%8C%20%D1%81%20%D0%BA%D1%80%D0%BE%D0%BA%D0%BE%D0%B4%D0%B8%D0%BB%D0%BE%D0%BC%20%C2%BB%20%E2%80%94%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BC%203fed1b19e67b815e95d1e1c61ddef3f3.html" data-notion-page-id="3fed1b19-e67b-815e-95d1-e1c61ddef3f3" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🐊"></span>«Что случилось с крокодилом?» — короткометражный мультфильм</a></li></ul><ul id="9a0c3736-584a-4eaa-9bc6-6e33a4bfe662" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90%203dad1b19e67b81578b4ecbc9ca193ed7.html">Золотой фонд SE — «Потерянный остров», «Рубин Каира», «Любовь между строк»</a></li></ul><p id="c0a10804-375a-480e-80a0-868b4568ecdb" class="" dir="auto"><strong>Как пользоваться:</strong> выберите название художественного фильма в подборке — оно открывает отдельную карточку. На карточке проверяйте описание и обозначение ссылки: полный просмотр, трейлер, каталог или покупка. Доступность зависит от страны и условий сервиса.</p><h2 id="74692ec9-53f0-4035-9ef5-5d6d3496cb55" class="" dir="auto">🎞️ ОСНОВНАЯ ПОДБОРКА ФИЛЬМОВ — ВОССТАНОВЛЕННЫЙ СПИСОК</h2><p id="ef218ad6-25fa-4d96-ba91-c7b4d9404e94" class="" dir="auto">Это входная подборка кинотеки, а не рейтинг с жёстким лимитом: коллекция открыта для дальнейшего пополнения. Порядок не принципиален; главное — сохранить фильмы, которые мы отобрали. Ниже находятся дополнительные художественные фильмы, мультфильмы и отдельные карточки произведений.</p><ol type="1" id="7bbb507c-5df5-4186-9ab8-9c49dbd09c4e" class="numbered-list" start="1" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%E2%AD%90%20%D0%9F%D0%B5%D1%80%D0%B2%D0%B0%D1%8F%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20Primo%20amore%20(1978)%20%E2%80%94%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%20%E2%84%96%201%20%D0%A1%D0%B0%D0%BC%203fdd1b19e67b81fa898ed2821abcc658.html">«Первая любовь» / Primo amore (1978)</a></li></ol><ol type="1" id="7d004c4f-3be4-49ac-99ff-9e6629740102" class="numbered-list" start="2" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D1%91%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B5%D1%86%203fdd1b19e67b81168a5ec08b352cab63.html">«Крёстный отец»</a></li></ol><ol type="1" id="27909917-9abb-42e9-9d28-66a388a12636" class="numbered-list" start="3" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D1%91%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B5%D1%86%202%203fdd1b19e67b81559afaf8e333c455ef.html">«Крёстный отец 2»</a></li></ol><ol type="1" id="2e1e24b6-5298-4c99-b3c8-2dc5958b7f4f" class="numbered-list" start="4" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9E%D0%B4%D0%BD%D0%B0%D0%B6%D0%B4%D1%8B%20%D0%B2%20%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B5%203fdd1b19e67b817883f5f365fc0e8799.html">«Однажды в Америке»</a></li></ol><ol type="1" id="f2b8a314-7349-4051-93cd-4f6e56c72b4e" class="numbered-list" start="5" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/8%C2%BD%203fdd1b19e67b815898dfda90ac56c2f2.html">«8½»</a></li></ol><ol type="1" id="39b266aa-4593-4b78-9ba7-faa757152a33" class="numbered-list" start="6" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%90%D0%BC%D0%B0%D1%80%D0%BA%D0%BE%D1%80%D0%B4%203fdd1b19e67b8155a2ccda6ec8c99b7f.html">«Амаркорд»</a></li></ol><ol type="1" id="a5953beb-17a8-4648-b992-ba4a5d4464ac" class="numbered-list" start="7" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%97%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%BE%203fdd1b19e67b81baaff6d7ef29500c71.html">«Зеркало»</a></li></ol><ol type="1" id="a2c3e430-d074-4313-bbce-d91e1cd0e781" class="numbered-list" start="8" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A1%D1%82%D0%B0%D0%BB%D0%BA%D0%B5%D1%80%203fdd1b19e67b8138a7fad95723e9f98c.html">«Сталкер»</a></li></ol><ol type="1" id="047ae897-ac71-461f-8f5d-e92dbba2d7fd" class="numbered-list" start="9" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%A0%D1%83%D0%B1%D0%BB%D1%91%D0%B2%203fdd1b19e67b81fc8967e751de8943a2.html">«Андрей Рублёв»</a></li></ol><ol type="1" id="967f33a8-13ab-4420-b344-3e4253b4973b" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%98%D0%B4%D0%B8%20%D0%B8%20%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%203fdd1b19e67b81a7bf24e141ce3808aa.html">«Иди и смотри»</a></li></ol><ol type="1" id="81d1aaeb-21a8-4423-8ad6-6141cbbbb5a0" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F%20%D1%81%D0%BE%D0%BD%D0%B0%D1%82%D0%B0%203fdd1b19e67b8195a799ceeb85d05739.html">«Осенняя соната»</a></li></ol><ol type="1" id="9fb44930-6a19-406b-8ee1-15066e8f54f3" class="numbered-list numbered-list-digits-2" start="12" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%203fdd1b19e67b81679c5ef0f530a3ef15.html">«Персона»</a></li></ol><ol type="1" id="1b2f64bd-1720-429e-bd5c-8b5a5e65c384" class="numbered-list numbered-list-digits-2" start="13" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%203fdd1b19e67b81119f7eff9bfbbee388.html">«Любовное настроение»</a></li></ol><ol type="1" id="fccadf2b-9a95-43c7-aba7-3f5048a4e965" class="numbered-list numbered-list-digits-2" start="14" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D0%B0%D1%80%D0%B8%D0%B6,%20%D0%A2%D0%B5%D1%85%D0%B0%D1%81%203fdd1b19e67b811aa001ca874e46b770.html">«Париж, Техас»</a></li></ol><ol type="1" id="9b6ade24-1467-4788-8744-6964485b2e65" class="numbered-list numbered-list-digits-2" start="15" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9D%D0%B5%D0%B1%D0%BE%20%D0%BD%D0%B0%D0%B4%20%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%BE%D0%BC%203fdd1b19e67b81a2bab5f8fecdb74f42.html">«Небо над Берлином»</a></li></ol><ol type="1" id="5a28d725-6bef-4699-9e44-6107d5c8b15c" class="numbered-list numbered-list-digits-2" start="16" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%A8%D0%B8%D0%BD%D0%B4%D0%BB%D0%B5%D1%80%D0%B0%203fdd1b19e67b8177a32bd166ea6a49ce.html">«Список Шиндлера»</a></li></ol><ol type="1" id="8485ee3b-5300-4d86-83fe-56769a143d40" class="numbered-list numbered-list-digits-2" start="17" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D0%BE%D0%B2%D0%B0%D0%B2%D1%8B%D0%B9%20%D0%B0%D0%BB%D0%BC%D0%B0%D0%B7%20Blood%20Diamond%20(2006)%203fdd1b19e67b812f9becf9e672bb8c52.html">«Кровавый алмаз» / Blood Diamond (2006)</a></li></ol><ol type="1" id="71835937-983c-494a-9043-64d029c538a8" class="numbered-list numbered-list-digits-2" start="18" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D0%BE%D0%B2%D1%8C%20%D0%B8%20%D0%BF%D0%B5%D1%81%D0%BE%D0%BA%20Sangre%20y%20arena%20(1989)%203fdd1b19e67b814ea6a7e78fcb4dc399.html">«Кровь и песок» / Sangre y arena (1989)</a></li></ol><ol type="1" id="18f9768d-12d7-469c-8c95-44db31944ac6" class="numbered-list numbered-list-digits-2" start="19" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BA%D0%B0%20%D0%B2%20%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%D1%85%20A%20Walk%20in%20the%20Clouds%20(1995)%203fdd1b19e67b81148cc9e060de73ec26.html">«Прогулка в облаках» / A Walk in the Clouds (1995)</a></li></ol><ol type="1" id="0f1104c2-79c8-44a6-81b6-fffbdf950669" class="numbered-list numbered-list-digits-2" start="20" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A1%D0%BE%D1%8E%D0%B7%D0%BD%D0%B8%D0%BA%D0%B8%20Allied%20(2016)%203fdd1b19e67b81619b53fc5575553cf5.html">«Союзники» / Allied (2016)</a></li></ol><hr id="890ee239-038d-418a-957f-3f834ac960d2" dir="auto"/><h2 id="8a3b4f9c-ca5e-4044-a59d-d4e323e35f91" class="" dir="auto">🧸 НАШ ТОП КОРОТКИХ МУЛЬТФИЛЬМОВ</h2><p id="720cc76f-57ad-4e21-be55-4d6644b3806f" class="" dir="auto"><strong>Возвращаем именно нашу подборку короткометражных мультфильмов.</strong></p><ol type="1" id="799c3f8b-c86c-4e40-a7d7-5d4cc5f306d7" class="numbered-list" start="1" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%C2%AB%D0%92%D0%BB%D1%8E%D0%B1%D1%87%D0%B8%D0%B2%D0%B0%D1%8F%20%D0%B2%D0%BE%D1%80%D0%BE%D0%BD%D0%B0%C2%BB%20%E2%80%94%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%203fed1b19e67b81a3a12fdceaf65deae0.html" data-notion-page-id="3fed1b19-e67b-81a3-a12f-dceaf65deae0" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🐦"></span>«Влюбчивая ворона» — короткометражный мультфильм</a> — Мария Муат.</li></ol><ol type="1" id="6359e7f9-9407-4938-9343-5f80157b530a" class="numbered-list" start="2" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%C2%AB%D0%A7%D1%82%D0%BE%20%D1%81%D0%BB%D1%83%D1%87%D0%B8%D0%BB%D0%BE%D1%81%D1%8C%20%D1%81%20%D0%BA%D1%80%D0%BE%D0%BA%D0%BE%D0%B4%D0%B8%D0%BB%D0%BE%D0%BC%20%C2%BB%20%E2%80%94%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BC%203fed1b19e67b815e95d1e1c61ddef3f3.html" data-notion-page-id="3fed1b19-e67b-815e-95d1-e1c61ddef3f3" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🐊"></span>«Что случилось с крокодилом?» — короткометражный мультфильм</a> — Александр Горленко.</li></ol><p id="884a6ab7-4f3c-4755-b9a7-fca0251c35e0" class="" dir="auto">Полнометражная и авторская анимация остаётся отдельной подборкой ниже.</p><h2 id="bd6c7f5d-8587-4cdb-adb5-0edf6ffff2d2" class="" dir="auto">⭐ ФИЛЬМ № 1 — ВЫБОР ЭКОСИСТЕМЫ</h2><p id="2026992d-a316-4ef6-bbbc-0272a806dbb4" class="" dir="auto"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%E2%AD%90%20%D0%9F%D0%B5%D1%80%D0%B2%D0%B0%D1%8F%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20Primo%20amore%20(1978)%20%E2%80%94%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%20%E2%84%96%201%20%D0%A1%D0%B0%D0%BC%203fdd1b19e67b81fa898ed2821abcc658.html">«Первая любовь» / Primo amore (1978), Дино Ризи — отдельная карточка фильма</a></p><p id="8e0604e3-8920-4f38-b1f5-408400abab48" class="" dir="auto">Италия · драматическая комедия · Уго Тоньяцци и Орнелла Мути. История любви, возраста, надежд и иллюзий, выбранная для первого места в КИНОТЕКЕ SE.</p><hr id="c672a30f-57de-46b8-9ece-2fd0c5157f5e" dir="auto"/><h2 id="c193468a-cb5c-428b-8300-3bf2898136b0" class="" dir="auto">💎 Золотой фонд и карточки с вариантами просмотра</h2><ul id="6a0a8a02-5508-4d8e-afb9-f49131e7a3f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%8E%AC%20RACE%20FOR%20THE%20YANKEE%20ZEPHYR%20(1981)%20%E2%80%94%20%C2%AB%D0%9F%D0%BE%D0%B3%D0%BE%D0%BD%D1%8F%20%D0%B7%D0%B0%20%E2%80%9E%203ddd1b19e67b8183aed4f470640e06af.html">Погоня за «Янки Зефиром» / «Потерянный остров» (1981)</a></li></ul><ul id="ab9384b3-7e59-4b81-ace3-38540ee4a7ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%92%8E%20%D0%A0%D1%83%D0%B1%D0%B8%D0%BD%20%D0%9A%D0%B0%D0%B8%D1%80%D0%B0%20(Ruby%20Cairo%20Deception,%201992%E2%80%931993)%203fdd1b19e67b81b8a111ce74e7ffc4ef.html">Рубин Каира / Ruby Cairo (1992–1993)</a></li></ul><ul id="3af35911-1a7a-42ba-bcf3-1e73f94619e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%92%8C%20%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%20(Gut%20gegen%20Nordwind,%202019)%203fdd1b19e67b8100920fd98ff454254d.html">Любовь между строк (2019)</a></li></ul><h2 id="59d17f60-b22b-4bea-975f-e7af3a26179b" class="" dir="auto">🎥 Как устроен просмотр в кинотеке SE</h2><p id="36445912-1341-4f95-8fe1-88dc5bf62f6b" class="" dir="auto">Нажатие на название произведения должно открывать отдельную карточку фильма. В карточке указываем описание и проверенные ссылки на легальные источники полного просмотра, если фильм доступен. Трейлеры, каталоги и страницы покупки обозначаем отдельно — не выдаём их за бесплатный полный фильм. Доступность может зависеть от страны и подписки.</p><ul id="621bec19-9a9c-4659-8663-c46a8621835c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%92%8C%20%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%20(Gut%20gegen%20Nordwind,%202019)%203fdd1b19e67b8100920fd98ff454254d.html">Любовь между строк — карточка фильма и варианты легального просмотра</a></li></ul><p id="11c7c8d6-4061-4a2e-9719-7f3bb30139dc" class="" dir="auto"><strong>Отборная коллекция художественных фильмов и анимации по вкусу Самсона.</strong></p><h2 id="0ca39bb4-cc06-477a-9f62-1ae68b0096b2" class="" dir="auto">🎞️ ОТБОРНЫЕ ХУДОЖЕСТВЕННЫЕ ФИЛЬМЫ</h2><p id="4ee55545-7974-4094-ad73-a334d0dbb5bf" class="" dir="auto">Ниже — основная коллекция художественного кино; список можно расширять без жёсткого ограничения по количеству.</p><ol type="1" id="e89fc64f-4402-4a80-b2ff-92845522734e" class="numbered-list" start="1" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%E2%AD%90%20%D0%9F%D0%B5%D1%80%D0%B2%D0%B0%D1%8F%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20Primo%20amore%20(1978)%20%E2%80%94%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%20%E2%84%96%201%20%D0%A1%D0%B0%D0%BC%203fdd1b19e67b81fa898ed2821abcc658.html">«Первая любовь» / Primo amore (1978), Дино Ризи</a> — выбор экосистемы SE</li></ol><ol type="1" id="dd2717fc-8a11-4834-9876-d4ef5c885adb" class="numbered-list" start="2" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D1%91%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B5%D1%86%203fdd1b19e67b81168a5ec08b352cab63.html" data-notion-page-id="3fdd1b19-e67b-8116-8a5e-c08b352cab63" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Крёстный отец</a> — Фрэнсис Форд Коппола</li></ol><ol type="1" id="58e00207-d904-4993-b676-149eb086bd5b" class="numbered-list" start="3" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D1%91%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B5%D1%86%202%203fdd1b19e67b81559afaf8e333c455ef.html" data-notion-page-id="3fdd1b19-e67b-8155-9afa-f8e333c455ef" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Крёстный отец 2</a> — Фрэнсис Форд Коппола</li></ol><ol type="1" id="1017d3be-c8d5-404f-a145-8e9bcb1c1dc8" class="numbered-list" start="4" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9E%D0%B4%D0%BD%D0%B0%D0%B6%D0%B4%D1%8B%20%D0%B2%20%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B5%203fdd1b19e67b817883f5f365fc0e8799.html" data-notion-page-id="3fdd1b19-e67b-8178-83f5-f365fc0e8799" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Однажды в Америке</a> — Серджо Леоне</li></ol><ol type="1" id="cd379393-81a8-4fb9-b307-cafd39508da8" class="numbered-list" start="5" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/8%C2%BD%203fdd1b19e67b815898dfda90ac56c2f2.html" data-notion-page-id="3fdd1b19-e67b-8158-98df-da90ac56c2f2" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>8½</a> — Федерико Феллини</li></ol><ol type="1" id="6d8dcdb3-580c-44ae-97ac-a49afc81c380" class="numbered-list" start="6" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%90%D0%BC%D0%B0%D1%80%D0%BA%D0%BE%D1%80%D0%B4%203fdd1b19e67b8155a2ccda6ec8c99b7f.html" data-notion-page-id="3fdd1b19-e67b-8155-a2cc-da6ec8c99b7f" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Амаркорд</a> — Федерико Феллини</li></ol><ol type="1" id="d120a0de-46bc-4371-b45a-1ab36141d209" class="numbered-list" start="7" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%97%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%BE%203fdd1b19e67b81baaff6d7ef29500c71.html" data-notion-page-id="3fdd1b19-e67b-81ba-aff6-d7ef29500c71" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Зеркало</a> — Андрей Тарковский</li></ol><ol type="1" id="89133e89-b85d-47af-a756-1cf2e0bfe22a" class="numbered-list" start="8" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A1%D1%82%D0%B0%D0%BB%D0%BA%D0%B5%D1%80%203fdd1b19e67b8138a7fad95723e9f98c.html" data-notion-page-id="3fdd1b19-e67b-8138-a7fa-d95723e9f98c" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Сталкер</a> — Андрей Тарковский</li></ol><ol type="1" id="af46eb49-089c-4ab2-ba27-aa02eec30e23" class="numbered-list" start="9" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%A0%D1%83%D0%B1%D0%BB%D1%91%D0%B2%203fdd1b19e67b81fc8967e751de8943a2.html" data-notion-page-id="3fdd1b19-e67b-81fc-8967-e751de8943a2" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Андрей Рублёв</a> — Андрей Тарковский</li></ol><ol type="1" id="e73af569-d0b9-40ac-a996-8f99a2fba5b0" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%98%D0%B4%D0%B8%20%D0%B8%20%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%203fdd1b19e67b81a7bf24e141ce3808aa.html" data-notion-page-id="3fdd1b19-e67b-81a7-bf24-e141ce3808aa" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Иди и смотри</a> — Элем Климов</li></ol><ol type="1" id="f9629399-d2ad-4efe-8b6f-fb4f35faebc6" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F%20%D1%81%D0%BE%D0%BD%D0%B0%D1%82%D0%B0%203fdd1b19e67b8195a799ceeb85d05739.html" data-notion-page-id="3fdd1b19-e67b-8195-a799-ceeb85d05739" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Осенняя соната</a> — Ингмар Бергман</li></ol><ol type="1" id="e9b18e6e-8d43-48c3-8795-b299208e87e1" class="numbered-list numbered-list-digits-2" start="12" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%203fdd1b19e67b81679c5ef0f530a3ef15.html" data-notion-page-id="3fdd1b19-e67b-8167-9c5e-f0f530a3ef15" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Персона</a> — Ингмар Бергман</li></ol><ol type="1" id="86a5e893-3d78-4404-a082-48c811a18b41" class="numbered-list numbered-list-digits-2" start="13" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%203fdd1b19e67b81119f7eff9bfbbee388.html" data-notion-page-id="3fdd1b19-e67b-8111-9f7e-ff9bfbbee388" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Любовное настроение</a> — Вонг Кар-вай</li></ol><ol type="1" id="f8c1097b-558a-4968-ba0e-4ad11da84b8f" class="numbered-list numbered-list-digits-2" start="14" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D0%B0%D1%80%D0%B8%D0%B6,%20%D0%A2%D0%B5%D1%85%D0%B0%D1%81%203fdd1b19e67b811aa001ca874e46b770.html" data-notion-page-id="3fdd1b19-e67b-811a-a001-ca874e46b770" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Париж, Техас</a> — Вим Вендерс</li></ol><ol type="1" id="fdc88071-1452-4063-9a17-1e5904ebf2df" class="numbered-list numbered-list-digits-2" start="15" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9D%D0%B5%D0%B1%D0%BE%20%D0%BD%D0%B0%D0%B4%20%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%BE%D0%BC%203fdd1b19e67b81a2bab5f8fecdb74f42.html" data-notion-page-id="3fdd1b19-e67b-81a2-bab5-f8fecdb74f42" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Небо над Берлином</a> — Вим Вендерс</li></ol><ol type="1" id="28f5d19b-7131-406e-93aa-b203a0d4ce0a" class="numbered-list numbered-list-digits-2" start="16" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%A8%D0%B8%D0%BD%D0%B4%D0%BB%D0%B5%D1%80%D0%B0%203fdd1b19e67b8177a32bd166ea6a49ce.html" data-notion-page-id="3fdd1b19-e67b-8177-a32b-d166ea6a49ce" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Список Шиндлера</a> — Стивен Спилберг</li></ol><ol type="1" id="a80758c0-fbb0-4d39-a342-509946014652" class="numbered-list numbered-list-digits-2" start="17" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%96%D0%B8%D0%B7%D0%BD%D1%8C%20%D0%BF%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D0%B0%203fdd1b19e67b81c7975becbe9bcb0bec.html" data-notion-page-id="3fdd1b19-e67b-81c7-975b-ecbe9bcb0bec" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Жизнь прекрасна</a> — Роберто Бениньи</li></ol><ol type="1" id="d39dc477-0270-4507-9c4b-2e3abfdf6f9c" class="numbered-list numbered-list-digits-2" start="18" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9D%D0%B5%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D1%81%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5%203fdd1b19e67b819a9850c992d521a4eb.html" data-notion-page-id="3fdd1b19-e67b-819a-9850-c992d521a4eb" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Неприкасаемые</a> — Оливье Накаш, Эрик Толедано</li></ol><ol type="1" id="33f5ead0-38c8-4bee-878b-277ab41e6788" class="numbered-list numbered-list-digits-2" start="19" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%90%D0%BC%D0%B5%D0%BB%D0%B8%203fdd1b19e67b8125ad2ef67aeed80ed9.html" data-notion-page-id="3fdd1b19-e67b-8125-ad2e-f67aeed80ed9" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Амели</a> — Жан-Пьер Жёне</li></ol><ol type="1" id="6721e856-f8f5-4a61-9c30-8f4561b7b72a" class="numbered-list numbered-list-digits-2" start="20" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9C%D0%BE%D1%81%D1%82%D1%8B%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%D0%B0%20%D0%9C%D1%8D%D0%B4%D0%B8%D1%81%D0%BE%D0%BD%203fdd1b19e67b81f89dcdfbef30d86750.html" data-notion-page-id="3fdd1b19-e67b-81f8-9dcd-fbef30d86750" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Мосты округа Мэдисон</a> — Клинт Иствуд</li></ol><ol type="1" id="599aed90-7c8d-42e3-9910-1cfee4372d5f" class="numbered-list numbered-list-digits-2" start="21" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%92%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%20%D1%81%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5%20%D1%87%D0%B8%D1%81%D1%82%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B7%D1%83%D0%BC%D0%B0%203fdd1b19e67b81179886c086526c7d20.html" data-notion-page-id="3fdd1b19-e67b-8117-9886-c086526c7d20" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Вечное сияние чистого разума</a> — Мишель Гондри</li></ol><ol type="1" id="41a17da6-5d73-4a94-8aa7-79a7ffa26914" class="numbered-list numbered-list-digits-2" start="22" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%8E%AC%20RACE%20FOR%20THE%20YANKEE%20ZEPHYR%20(1981)%20%E2%80%94%20%C2%AB%D0%9F%D0%BE%D0%B3%D0%BE%D0%BD%D1%8F%20%D0%B7%D0%B0%20%E2%80%9E%203ddd1b19e67b8183aed4f470640e06af.html">«Погоня за „Янки Зефиром“ / «Потерянный остров» (1981)</a></li></ol><ol type="1" id="ff311a23-0caf-4aa1-854c-553668c7ce9f" class="numbered-list numbered-list-digits-2" start="23" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%92%8E%20%D0%A0%D1%83%D0%B1%D0%B8%D0%BD%20%D0%9A%D0%B0%D0%B8%D1%80%D0%B0%20(Ruby%20Cairo%20Deception,%201992%E2%80%931993)%203fdd1b19e67b81b8a111ce74e7ffc4ef.html">«Рубин Каира» / Ruby Cairo (1992–1993)</a></li></ol><ol type="1" id="31ed3f9f-3b38-493e-88f7-b5acd428a1f9" class="numbered-list numbered-list-digits-2" start="24" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%92%8C%20%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%20(Gut%20gegen%20Nordwind,%202019)%203fdd1b19e67b8100920fd98ff454254d.html">«Любовь между строк» (2019)</a></li></ol><h2 id="45a6a909-41c2-45e7-9b8e-a13e94d6b515" class="" dir="auto">🧸 ОТБОРНЫЕ АНИМАЦИОННЫЕ ФИЛЬМЫ</h2><p id="89503f66-3fec-48f3-ae6f-8fe28df0629c" class="" dir="auto"><strong>В этом разделе собраны именно анимационные произведения</strong> — полнометражные мультфильмы и авторская анимация, а не игровое художественное кино. У каждого названия есть переход к отдельной карточке.</p><ol type="1" id="0918c974-da18-4294-ad50-419007090488" class="numbered-list" start="1" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A3%D0%BD%D0%B5%D1%81%D1%91%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%B8%D0%B7%D1%80%D0%B0%D0%BA%D0%B0%D0%BC%D0%B8%203fdd1b19e67b817c9a80d52ce7016ddf.html" data-notion-page-id="3fdd1b19-e67b-817c-9a80-d52ce7016ddf" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Унесённые призраками</a> — Хаяо Миядзаки</li></ol><ol type="1" id="5d406d64-86d1-4990-af32-e4533238c185" class="numbered-list" start="2" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0%20%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D1%8F%D1%87%D0%BA%D0%BE%D0%B2%203fdd1b19e67b8125b67ee43d28278ab3.html" data-notion-page-id="3fdd1b19-e67b-8125-b67e-e43d28278ab3" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Могила светлячков</a> — Исао Такахата</li></ol><ol type="1" id="7d1357e8-83e4-4726-9384-544549d7ae82" class="numbered-list" start="3" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9C%D0%BE%D0%B9%20%D1%81%D0%BE%D1%81%D0%B5%D0%B4%20%D0%A2%D0%BE%D1%82%D0%BE%D1%80%D0%BE%203fdd1b19e67b816f99f9cd6f3b038bc8.html" data-notion-page-id="3fdd1b19-e67b-816f-99f9-cd6f3b038bc8" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Мой сосед Тоторо</a> — Хаяо Миядзаки</li></ol><ol type="1" id="1dda4db2-6454-40ad-b7bf-682788a0acc9" class="numbered-list" start="4" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B5%D1%81%D1%81%D0%B0%20%D0%9C%D0%BE%D0%BD%D0%BE%D0%BD%D0%BE%D0%BA%D0%B5%203fdd1b19e67b818db2dcd10a012c6e05.html" data-notion-page-id="3fdd1b19-e67b-818d-b2dc-d10a012c6e05" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Принцесса Мононоке</a> — Хаяо Миядзаки</li></ol><ol type="1" id="fc9fa8d6-fb23-42f7-9988-b71f1f318775" class="numbered-list" start="5" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A5%D0%BE%D0%B4%D1%8F%D1%87%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BC%D0%BE%D0%BA%203fdd1b19e67b81348494e0603d70f349.html" data-notion-page-id="3fdd1b19-e67b-8134-8494-e0603d70f349" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Ходячий замок</a> — Хаяо Миядзаки</li></ol><ol type="1" id="49578945-df73-47d7-af9e-25aedb5f48f7" class="numbered-list" start="6" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%92%D0%90%D0%9B%D0%9B%C2%B7%D0%98%203fdd1b19e67b81bcbe47ce2d37587271.html" data-notion-page-id="3fdd1b19-e67b-81bc-be47-ce2d37587271" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>ВАЛЛ·И</a> — Эндрю Стэнтон</li></ol><ol type="1" id="ecad0518-26c9-40e9-9122-4edee6031d3c" class="numbered-list" start="7" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%92%D0%B2%D0%B5%D1%80%D1%85%203fdd1b19e67b81be8fddf0d5b0cf8c79.html" data-notion-page-id="3fdd1b19-e67b-81be-8fdd-f0d5b0cf8c79" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Вверх</a> — Пит Доктер</li></ol><ol type="1" id="a8e575c9-26dc-4c2d-afe5-443eac546132" class="numbered-list" start="8" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A0%D0%B0%D1%82%D0%B0%D1%82%D1%83%D0%B9%203fdd1b19e67b8165964ece84652048dd.html" data-notion-page-id="3fdd1b19-e67b-8165-964e-ce84652048dd" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Рататуй</a> — Брэд Бёрд</li></ol><ol type="1" id="4a57b440-f982-4ec2-9599-473673bc8d21" class="numbered-list" start="9" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%20%D0%9A%D0%BE%D0%BA%D0%BE%203fdd1b19e67b81e5972ae155793d4a93.html" data-notion-page-id="3fdd1b19-e67b-81e5-972a-e155793d4a93" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Тайна Коко</a> — Ли Анкрич, Эдриан Молина</li></ol><ol type="1" id="161364f9-09c2-48af-9901-ba2ca99ee435" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%94%D1%83%D1%88%D0%B0%203fdd1b19e67b817e97f0fcd1c6895287.html" data-notion-page-id="3fdd1b19-e67b-817e-97f0-fcd1c6895287" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Душа</a> — Пит Доктер, Кемп Пауэрс</li></ol><ol type="1" id="f226a317-7c8c-4b09-a32f-69c29d5f5a66" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D0%BB%D0%B0%D1%83%D1%81%203fdd1b19e67b815babfaf7d9b5227013.html" data-notion-page-id="3fdd1b19-e67b-815b-abfa-f7d9b5227013" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Клаус</a> — Серхио Паблос</li></ol><ol type="1" id="47e5ab63-bf34-4750-98e3-94a0fad0fbcb" class="numbered-list numbered-list-digits-2" start="12" dir="auto"><li><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D0%B5%D1%80%D1%81%D0%B5%D0%BF%D0%BE%D0%BB%D0%B8%D1%81%203fdd1b19e67b81cab083f7861ea61b93.html" data-notion-page-id="3fdd1b19-e67b-81ca-b083-f7861ea61b93" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Персеполис</a> — Маржан Сатрапи, Венсан Паронно</li></ol><hr id="25afb705-6810-476a-89bf-b74679fa3ca9" dir="auto"/><h2 id="71a23083-95b8-4223-b187-5a9ada258cb5" class="" dir="auto">⭐ ПРИНЦИП КИНОТЕКИ SE</h2><p id="2f953114-0bbf-4489-b557-28797bd16a41" class="" dir="auto">Это не просто список популярных произведений. В КИНОТЕКУ попадают фильмы и мультфильмы, которые обладают художественной ценностью, эмоциональной глубиной, сильной режиссурой, запоминающимися образами и темами любви, одиночества, памяти, судьбы, нравственного выбора, боли, надежды и человеческой природы.</p><h2 id="b4f536b8-18d6-4245-89e6-e119a94e8d9d" class="" dir="auto">🧭 ПРАВИЛО SECC</h2><p id="3a397c1c-cca4-4452-829c-d0a52433b96b" class="" dir="auto">Новые произведения добавляются <strong>постепенно и отборочно</strong>. Перед добавлением проверяются качество, соответствие вкусу Самсона и отсутствие ненужного дубляжа.</p><p id="08e00f02-4a5c-45c0-9086-c4a846270df3" class="" dir="auto"><strong>Статус:</strong> восстановленная базовая коллекция; количество произведений не ограничено и может постепенно расширяться.</p><figure id="3ddd1b19-e67b-8183-aed4-f470640e06af" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%8E%AC%20RACE%20FOR%20THE%20YANKEE%20ZEPHYR%20(1981)%20%E2%80%94%20%C2%AB%D0%9F%D0%BE%D0%B3%D0%BE%D0%BD%D1%8F%20%D0%B7%D0%B0%20%E2%80%9E%203ddd1b19e67b8183aed4f470640e06af.html" data-notion-page-id="3ddd1b19-e67b-8183-aed4-f470640e06af" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>🎬 RACE FOR THE YANKEE ZEPHYR (1981) — «Погоня за „Янки Зефиром“»</a></figure><figure id="afa92746-ae38-491f-baec-160bb610a131" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB%20afa92746ae38491fbaec160bb610a131.html" data-notion-page-id="afa92746-ae38-491f-baec-160bb610a131" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">🎬 КИНОТЕКА SE — КАТАЛОГ И ФИЛЬТРЫ</a></figure><h2 id="67727ba2-ebf5-4a71-a277-d132dab3b825" class="" dir="auto">💌 НОВЫЙ ФИЛЬМ — «ЛЮБОВЬ МЕЖДУ СТРОК» (GUT GEGEN NORDWIND, 2019)</h2><p id="600080b1-6ba8-4e7c-9007-3cf89c333670" class="" dir="auto">Полная карточка фильма, описание и ссылки на легальные варианты просмотра: <a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%92%8C%20%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%20(Gut%20gegen%20Nordwind,%202019)%203fdd1b19e67b8100920fd98ff454254d.html">открыть «Любовь между строк»</a>.</p><p id="29351eb9-062e-433c-bd38-e9532de158ca" class="" dir="auto"><strong>Статус:</strong> дополнительная карточка кинотеки; доступность полного просмотра и русской аудиодорожки зависит от региона и отдельно проверяется.</p><figure id="3fdd1b19-e67b-8116-8a5e-c08b352cab63" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D1%91%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B5%D1%86%203fdd1b19e67b81168a5ec08b352cab63.html" data-notion-page-id="3fdd1b19-e67b-8116-8a5e-c08b352cab63" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Крёстный отец</a></figure><figure id="3fdd1b19-e67b-8155-9afa-f8e333c455ef" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D1%91%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B5%D1%86%202%203fdd1b19e67b81559afaf8e333c455ef.html" data-notion-page-id="3fdd1b19-e67b-8155-9afa-f8e333c455ef" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Крёстный отец 2</a></figure><figure id="3fdd1b19-e67b-8178-83f5-f365fc0e8799" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9E%D0%B4%D0%BD%D0%B0%D0%B6%D0%B4%D1%8B%20%D0%B2%20%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B5%203fdd1b19e67b817883f5f365fc0e8799.html" data-notion-page-id="3fdd1b19-e67b-8178-83f5-f365fc0e8799" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Однажды в Америке</a></figure><figure id="3fdd1b19-e67b-8158-98df-da90ac56c2f2" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/8%C2%BD%203fdd1b19e67b815898dfda90ac56c2f2.html" data-notion-page-id="3fdd1b19-e67b-8158-98df-da90ac56c2f2" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>8½</a></figure><figure id="3fdd1b19-e67b-81fc-8967-e751de8943a2" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%A0%D1%83%D0%B1%D0%BB%D1%91%D0%B2%203fdd1b19e67b81fc8967e751de8943a2.html" data-notion-page-id="3fdd1b19-e67b-81fc-8967-e751de8943a2" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Андрей Рублёв</a></figure><figure id="3fdd1b19-e67b-81a7-bf24-e141ce3808aa" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%98%D0%B4%D0%B8%20%D0%B8%20%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%203fdd1b19e67b81a7bf24e141ce3808aa.html" data-notion-page-id="3fdd1b19-e67b-81a7-bf24-e141ce3808aa" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Иди и смотри</a></figure><figure id="3fdd1b19-e67b-8195-a799-ceeb85d05739" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F%20%D1%81%D0%BE%D0%BD%D0%B0%D1%82%D0%B0%203fdd1b19e67b8195a799ceeb85d05739.html" data-notion-page-id="3fdd1b19-e67b-8195-a799-ceeb85d05739" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Осенняя соната</a></figure><figure id="3fdd1b19-e67b-81e5-972a-e155793d4a93" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%20%D0%9A%D0%BE%D0%BA%D0%BE%203fdd1b19e67b81e5972ae155793d4a93.html" data-notion-page-id="3fdd1b19-e67b-81e5-972a-e155793d4a93" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Тайна Коко</a></figure><figure id="3fdd1b19-e67b-817e-97f0-fcd1c6895287" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%94%D1%83%D1%88%D0%B0%203fdd1b19e67b817e97f0fcd1c6895287.html" data-notion-page-id="3fdd1b19-e67b-817e-97f0-fcd1c6895287" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Душа</a></figure><figure id="3fdd1b19-e67b-815b-abfa-f7d9b5227013" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D0%BB%D0%B0%D1%83%D1%81%203fdd1b19e67b815babfaf7d9b5227013.html" data-notion-page-id="3fdd1b19-e67b-815b-abfa-f7d9b5227013" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Клаус</a></figure><figure id="3fdd1b19-e67b-8155-a2cc-da6ec8c99b7f" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%90%D0%BC%D0%B0%D1%80%D0%BA%D0%BE%D1%80%D0%B4%203fdd1b19e67b8155a2ccda6ec8c99b7f.html" data-notion-page-id="3fdd1b19-e67b-8155-a2cc-da6ec8c99b7f" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Амаркорд</a></figure><figure id="3fdd1b19-e67b-81ba-aff6-d7ef29500c71" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%97%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%BE%203fdd1b19e67b81baaff6d7ef29500c71.html" data-notion-page-id="3fdd1b19-e67b-81ba-aff6-d7ef29500c71" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Зеркало</a></figure><figure id="3fdd1b19-e67b-8138-a7fa-d95723e9f98c" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A1%D1%82%D0%B0%D0%BB%D0%BA%D0%B5%D1%80%203fdd1b19e67b8138a7fad95723e9f98c.html" data-notion-page-id="3fdd1b19-e67b-8138-a7fa-d95723e9f98c" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Сталкер</a></figure><figure id="3fdd1b19-e67b-8167-9c5e-f0f530a3ef15" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%203fdd1b19e67b81679c5ef0f530a3ef15.html" data-notion-page-id="3fdd1b19-e67b-8167-9c5e-f0f530a3ef15" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Персона</a></figure><figure id="3fdd1b19-e67b-8111-9f7e-ff9bfbbee388" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%203fdd1b19e67b81119f7eff9bfbbee388.html" data-notion-page-id="3fdd1b19-e67b-8111-9f7e-ff9bfbbee388" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Любовное настроение</a></figure><figure id="3fdd1b19-e67b-811a-a001-ca874e46b770" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D0%B0%D1%80%D0%B8%D0%B6,%20%D0%A2%D0%B5%D1%85%D0%B0%D1%81%203fdd1b19e67b811aa001ca874e46b770.html" data-notion-page-id="3fdd1b19-e67b-811a-a001-ca874e46b770" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Париж, Техас</a></figure><figure id="3fdd1b19-e67b-81a2-bab5-f8fecdb74f42" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9D%D0%B5%D0%B1%D0%BE%20%D0%BD%D0%B0%D0%B4%20%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%BE%D0%BC%203fdd1b19e67b81a2bab5f8fecdb74f42.html" data-notion-page-id="3fdd1b19-e67b-81a2-bab5-f8fecdb74f42" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Небо над Берлином</a></figure><figure id="3fdd1b19-e67b-8177-a32b-d166ea6a49ce" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%A8%D0%B8%D0%BD%D0%B4%D0%BB%D0%B5%D1%80%D0%B0%203fdd1b19e67b8177a32bd166ea6a49ce.html" data-notion-page-id="3fdd1b19-e67b-8177-a32b-d166ea6a49ce" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Список Шиндлера</a></figure><figure id="3fdd1b19-e67b-81c7-975b-ecbe9bcb0bec" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%96%D0%B8%D0%B7%D0%BD%D1%8C%20%D0%BF%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D0%B0%203fdd1b19e67b81c7975becbe9bcb0bec.html" data-notion-page-id="3fdd1b19-e67b-81c7-975b-ecbe9bcb0bec" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Жизнь прекрасна</a></figure><figure id="3fdd1b19-e67b-819a-9850-c992d521a4eb" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9D%D0%B5%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D1%81%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5%203fdd1b19e67b819a9850c992d521a4eb.html" data-notion-page-id="3fdd1b19-e67b-819a-9850-c992d521a4eb" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Неприкасаемые</a></figure><figure id="3fdd1b19-e67b-8125-ad2e-f67aeed80ed9" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%90%D0%BC%D0%B5%D0%BB%D0%B8%203fdd1b19e67b8125ad2ef67aeed80ed9.html" data-notion-page-id="3fdd1b19-e67b-8125-ad2e-f67aeed80ed9" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Амели</a></figure><figure id="3fdd1b19-e67b-81f8-9dcd-fbef30d86750" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9C%D0%BE%D1%81%D1%82%D1%8B%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%D0%B0%20%D0%9C%D1%8D%D0%B4%D0%B8%D1%81%D0%BE%D0%BD%203fdd1b19e67b81f89dcdfbef30d86750.html" data-notion-page-id="3fdd1b19-e67b-81f8-9dcd-fbef30d86750" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Мосты округа Мэдисон</a></figure><figure id="3fdd1b19-e67b-8117-9886-c086526c7d20" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%92%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%20%D1%81%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5%20%D1%87%D0%B8%D1%81%D1%82%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B7%D1%83%D0%BC%D0%B0%203fdd1b19e67b81179886c086526c7d20.html" data-notion-page-id="3fdd1b19-e67b-8117-9886-c086526c7d20" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Вечное сияние чистого разума</a></figure><figure id="3fdd1b19-e67b-817c-9a80-d52ce7016ddf" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A3%D0%BD%D0%B5%D1%81%D1%91%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%B8%D0%B7%D1%80%D0%B0%D0%BA%D0%B0%D0%BC%D0%B8%203fdd1b19e67b817c9a80d52ce7016ddf.html" data-notion-page-id="3fdd1b19-e67b-817c-9a80-d52ce7016ddf" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Унесённые призраками</a></figure><figure id="3fdd1b19-e67b-8125-b67e-e43d28278ab3" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0%20%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D1%8F%D1%87%D0%BA%D0%BE%D0%B2%203fdd1b19e67b8125b67ee43d28278ab3.html" data-notion-page-id="3fdd1b19-e67b-8125-b67e-e43d28278ab3" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Могила светлячков</a></figure><figure id="3fdd1b19-e67b-816f-99f9-cd6f3b038bc8" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9C%D0%BE%D0%B9%20%D1%81%D0%BE%D1%81%D0%B5%D0%B4%20%D0%A2%D0%BE%D1%82%D0%BE%D1%80%D0%BE%203fdd1b19e67b816f99f9cd6f3b038bc8.html" data-notion-page-id="3fdd1b19-e67b-816f-99f9-cd6f3b038bc8" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Мой сосед Тоторо</a></figure><figure id="3fdd1b19-e67b-818d-b2dc-d10a012c6e05" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B5%D1%81%D1%81%D0%B0%20%D0%9C%D0%BE%D0%BD%D0%BE%D0%BD%D0%BE%D0%BA%D0%B5%203fdd1b19e67b818db2dcd10a012c6e05.html" data-notion-page-id="3fdd1b19-e67b-818d-b2dc-d10a012c6e05" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Принцесса Мононоке</a></figure><figure id="3fdd1b19-e67b-8134-8494-e0603d70f349" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A5%D0%BE%D0%B4%D1%8F%D1%87%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BC%D0%BE%D0%BA%203fdd1b19e67b81348494e0603d70f349.html" data-notion-page-id="3fdd1b19-e67b-8134-8494-e0603d70f349" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Ходячий замок</a></figure><figure id="3fdd1b19-e67b-81bc-be47-ce2d37587271" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%92%D0%90%D0%9B%D0%9B%C2%B7%D0%98%203fdd1b19e67b81bcbe47ce2d37587271.html" data-notion-page-id="3fdd1b19-e67b-81bc-be47-ce2d37587271" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>ВАЛЛ·И</a></figure><figure id="3fdd1b19-e67b-81be-8fdd-f0d5b0cf8c79" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%92%D0%B2%D0%B5%D1%80%D1%85%203fdd1b19e67b81be8fddf0d5b0cf8c79.html" data-notion-page-id="3fdd1b19-e67b-81be-8fdd-f0d5b0cf8c79" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Вверх</a></figure><figure id="3fdd1b19-e67b-8165-964e-ce84652048dd" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A0%D0%B0%D1%82%D0%B0%D1%82%D1%83%D0%B9%203fdd1b19e67b8165964ece84652048dd.html" data-notion-page-id="3fdd1b19-e67b-8165-964e-ce84652048dd" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Рататуй</a></figure><figure id="3fdd1b19-e67b-81ca-b083-f7861ea61b93" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D0%B5%D1%80%D1%81%D0%B5%D0%BF%D0%BE%D0%BB%D0%B8%D1%81%203fdd1b19e67b81cab083f7861ea61b93.html" data-notion-page-id="3fdd1b19-e67b-81ca-b083-f7861ea61b93" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧸"></span>Персеполис</a></figure><figure id="3fdd1b19-e67b-8100-920f-d98ff454254d" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%92%8C%20%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20%D0%BC%D0%B5%D0%B6%D0%B4%D1%83%20%D1%81%D1%82%D1%80%D0%BE%D0%BA%20(Gut%20gegen%20Nordwind,%202019)%203fdd1b19e67b8100920fd98ff454254d.html" data-notion-page-id="3fdd1b19-e67b-8100-920f-d98ff454254d" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="💌"></span>💌 Любовь между строк (Gut gegen Nordwind, 2019)</a></figure><figure id="3fdd1b19-e67b-81b8-a111-ce74e7ffc4ef" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%92%8E%20%D0%A0%D1%83%D0%B1%D0%B8%D0%BD%20%D0%9A%D0%B0%D0%B8%D1%80%D0%B0%20(Ruby%20Cairo%20Deception,%201992%E2%80%931993)%203fdd1b19e67b81b8a111ce74e7ffc4ef.html" data-notion-page-id="3fdd1b19-e67b-81b8-a111-ce74e7ffc4ef" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="💎"></span>💎 Рубин Каира (Ruby Cairo / Deception, 1992–1993)</a></figure><figure id="3fdd1b19-e67b-81fa-898e-d2821abcc658" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%E2%AD%90%20%D0%9F%D0%B5%D1%80%D0%B2%D0%B0%D1%8F%20%D0%BB%D1%8E%D0%B1%D0%BE%D0%B2%D1%8C%20Primo%20amore%20(1978)%20%E2%80%94%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%20%E2%84%96%201%20%D0%A1%D0%B0%D0%BC%203fdd1b19e67b81fa898ed2821abcc658.html" data-notion-page-id="3fdd1b19-e67b-81fa-898e-d2821abcc658" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎞️"></span>⭐ Первая любовь / Primo amore (1978) — фильм № 1 Самсона</a></figure><figure id="3fdd1b19-e67b-81cd-bba5-f5242bb3dd3f" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%8E%AC%20%D0%98%D0%B4%D0%B5%D0%B8%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%BE%D0%B2,%20%D1%81%D0%B8%D0%BD%D0%BE%D0%BF%D1%81%D0%B8%D1%81%D1%8B%20%D0%B8%20%D0%BF%D0%B8%D1%82%D1%87%D0%B8%203fdd1b19e67b81cdbba5f5242bb3dd3f.html" data-notion-page-id="3fdd1b19-e67b-81cd-bba5-f5242bb3dd3f" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">🎬 Идеи фильмов, синопсисы и питчи</a></figure><figure id="3fdd1b19-e67b-812f-9bec-f9e672bb8c52" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D0%BE%D0%B2%D0%B0%D0%B2%D1%8B%D0%B9%20%D0%B0%D0%BB%D0%BC%D0%B0%D0%B7%20Blood%20Diamond%20(2006)%203fdd1b19e67b812f9becf9e672bb8c52.html" data-notion-page-id="3fdd1b19-e67b-812f-9bec-f9e672bb8c52" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Кровавый алмаз / Blood Diamond (2006)</a></figure><figure id="3fdd1b19-e67b-814e-a6a7-e78fcb4dc399" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9A%D1%80%D0%BE%D0%B2%D1%8C%20%D0%B8%20%D0%BF%D0%B5%D1%81%D0%BE%D0%BA%20Sangre%20y%20arena%20(1989)%203fdd1b19e67b814ea6a7e78fcb4dc399.html" data-notion-page-id="3fdd1b19-e67b-814e-a6a7-e78fcb4dc399" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Кровь и песок / Sangre y arena (1989)</a></figure><figure id="3fdd1b19-e67b-8114-8cc9-e060de73ec26" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%9F%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BA%D0%B0%20%D0%B2%20%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%B0%D1%85%20A%20Walk%20in%20the%20Clouds%20(1995)%203fdd1b19e67b81148cc9e060de73ec26.html" data-notion-page-id="3fdd1b19-e67b-8114-8cc9-e060de73ec26" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Прогулка в облаках / A Walk in the Clouds (1995)</a></figure><figure id="3fdd1b19-e67b-8161-9b53-fc5575553cf5" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%D0%A1%D0%BE%D1%8E%D0%B7%D0%BD%D0%B8%D0%BA%D0%B8%20Allied%20(2016)%203fdd1b19e67b81619b53fc5575553cf5.html" data-notion-page-id="3fdd1b19-e67b-8161-9b53-fc5575553cf5" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🎬"></span>Союзники / Allied (2016)</a></figure><figure id="3fed1b19-e67b-81a3-a12f-dceaf65deae0" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%C2%AB%D0%92%D0%BB%D1%8E%D0%B1%D1%87%D0%B8%D0%B2%D0%B0%D1%8F%20%D0%B2%D0%BE%D1%80%D0%BE%D0%BD%D0%B0%C2%BB%20%E2%80%94%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%203fed1b19e67b81a3a12fdceaf65deae0.html" data-notion-page-id="3fed1b19-e67b-81a3-a12f-dceaf65deae0" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🐦"></span>«Влюбчивая ворона» — короткометражный мультфильм</a></figure><figure id="3fed1b19-e67b-815e-95d1-e1c61ddef3f3" class="link-to-page"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%C2%AB%D0%A7%D1%82%D0%BE%20%D1%81%D0%BB%D1%83%D1%87%D0%B8%D0%BB%D0%BE%D1%81%D1%8C%20%D1%81%20%D0%BA%D1%80%D0%BE%D0%BA%D0%BE%D0%B4%D0%B8%D0%BB%D0%BE%D0%BC%20%C2%BB%20%E2%80%94%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B0%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%BC%203fed1b19e67b815e95d1e1c61ddef3f3.html" data-notion-page-id="3fed1b19-e67b-815e-95d1-e1c61ddef3f3" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🐊"></span>«Что случилось с крокодилом?» — короткометражный мультфильм</a></figure><h2 id="a8933db6-44b6-400c-b402-1e4f21f8ec52" class="" dir="auto">🧭 Возврат и связанные кинопроекты</h2><ul id="08ee4b48-1119-4a84-83c8-3cd8fa504b48" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../SAMSON%20ECOSYSTEM%20(SE)%2038bd1b19e67b80e8ab68c30f66c45b46.html" data-notion-page-id="38bd1b19-e67b-80e8-ab68-c30f66c45b46" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧠"></span>SAMSON ECOSYSTEM (SE)</a></li></ul><ul id="7bfad692-7f63-4753-ac77-21f995c9a76a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB/%F0%9F%8E%AC%20%D0%98%D0%B4%D0%B5%D0%B8%20%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D0%BE%D0%B2,%20%D1%81%D0%B8%D0%BD%D0%BE%D0%BF%D1%81%D0%B8%D1%81%D1%8B%20%D0%B8%20%D0%BF%D0%B8%D1%82%D1%87%D0%B8%203fdd1b19e67b81cdbba5f5242bb3dd3f.html" data-notion-page-id="3fdd1b19-e67b-81cd-bba5-f5242bb3dd3f" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">🎬 Идеи фильмов, синопсисы и питчи</a></li></ul><ul id="cad14116-a3e2-4a18-9809-9bb9ed0bfd10" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90%203dad1b19e67b81578b4ecbc9ca193ed7.html" data-notion-page-id="3dad1b19-e67b-8157-8b4e-cbc9ca193ed7" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🏛️"></span>ЗОЛОТОЙ ФОНД SE — НАСЛЕДИЕ САМСОНА</a></li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

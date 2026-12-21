@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Путеводитель по SAMSON ECOSYSTEM (SE)</title><meta name="data-notion-page-icon" content="🗺️"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%97%BA%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3fed1b19-e67b-8106-8e7e-cd11cb569d2b" class="page sans" data-notion-page-icon="🗺️"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🗺️"></span></div><h1 class="page-title" dir="auto">Путеводитель по SAMSON ECOSYSTEM (SE)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3073529e-217b-44d2-8d20-e013c6cec43b" class="" dir="auto">Путеводитель по SAMSON ECOSYSTEM (SE)</h1><p id="a7594888-3676-46a6-8588-409f2c6ac751" class="" dir="auto">Добро пожаловать в SAMSON ECOSYSTEM — «Диснейленд знаний, творчества, открытий и развлечений». Выбери направление, нажми на название раздела, а затем — на интересующий подраздел или материал. Чтобы вернуться, используй ссылку на главный вход в конце путеводителя.</p><h2 id="8ef3389b-35cf-4593-bec5-63a77d97ee9e" class="" dir="auto">✨ Быстрый старт — выбери, что тебе хочется</h2><ul id="9526d513-b82b-4a75-8702-c11b383fa342" class="bulleted-list" dir="auto"><li style="list-style-type:disc">🎬 <a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%203d9d1b19e67b81689c40db642e18fd6e.html">Хочу посмотреть хороший фильм</a></li></ul><ul id="f12fef7b-4a44-43a8-b1df-690db7f02d7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">📚 <a href="https://app.notion.com/p/Literature-38bd1b19e67b80e6b029dcce9cb50ca1?pvs=21">Хочу почитать или познакомиться с литературой</a></li></ul><ul id="d84633ea-d305-4360-9c66-2de25b52f3ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">🎲 <a href="https://chessday.ru/play-online/computer">Хочу сыграть в шахматы онлайн</a></li></ul><ul id="1986fdd4-803e-4aac-87b0-318fb01c4cf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">🌍 <a href="%F0%9F%8C%8D%20%D0%9F%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D1%8F%20%D0%B8%20%D0%BC%D0%B8%D1%80%20SE%203fdd1b19e67b813d8ddbfcf67842902b.html">Хочу отправиться в путешествие</a></li></ul><ul id="fcdda524-67a3-40b1-b657-d4283946f281" class="bulleted-list" dir="auto"><li style="list-style-type:disc">🧚 <a href="%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7%E2%80%8D%F0%9F%91%A6%20%D0%9C%D0%98%D0%A0%20%D0%94%D0%95%D0%A2%D0%A1%D0%A2%D0%92%D0%90%203e6d1b19e67b8104bc77df6a77c92ae5.html">Хочу открыть Мир детства</a></li></ul><p id="52294f99-00d0-4cb9-acbc-d7e6aa0efde4" class="" dir="auto">Это короткие входы для тех, кто пока не знает, с какого мира начать.</p><h2 id="df3d9a15-998c-4db8-9809-45005c56867a" class="" dir="auto">🔎 Поиск и проводники</h2><ul id="92a83832-8370-4b7d-afda-02f841efa2fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://app.notion.com/p/SE-3e6d1b19e67b81a886abcd17b24408fd?pvs=21">Поиск по SAMSON ECOSYSTEM</a></li></ul><ul id="4b94aa2d-df2e-4d32-9353-d107610dc122" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%A4%96%20AI-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B%20SAMSON%20ECOSYSTEM%203fdd1b19e67b81feae2dd906d976d281.html">AI-агенты SAMSON ECOSYSTEM</a></li></ul><ul id="4907686b-8930-41f2-8342-a02567351fb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%A4%96%20AI-%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D1%8B%20SAMSON%20ECOSYSTEM/%F0%9F%A7%91%E2%80%8D%F0%9F%9A%80%20%D0%A1%D0%AD%D0%9C%20%D0%98%20%F0%9F%A7%9A%20%D0%9B%D0%95%D0%90%20%E2%80%94%20%D0%9F%D0%95%D0%A0%D0%92%D0%AB%D0%95%20%D0%96%D0%98%D0%A2%D0%95%D0%9B%D0%98%20%D0%98%20%D0%9F%D0%A0%D0%9E%D0%92%D0%9E%D0%94%D0%9D%D0%98%D0%9A%D0%98%20SE%203fdd1b19e67b81a9a32bdfc0d2317cfc.html">Сэм и Леа — первые жители и проводники SE</a></li></ul><h2 id="20ff2c39-d008-4c99-b8d2-fd383d1f40f0" class="" dir="auto">📚 Литература, кино и театр</h2><ul id="a8003a5c-de84-4d13-b533-fe7066734686" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://app.notion.com/p/Literature-38bd1b19e67b80e6b029dcce9cb50ca1?pvs=21">Литература и библиотека SE</a></li></ul><ul id="0618840e-f42e-4cc0-8610-89ad42e1f8e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://app.notion.com/p/SE-3fdd1b19e67b81bbbab4f18bb0cee18f?pvs=21">Литературный каталог SE</a></li></ul><ul id="fbc50732-f879-4945-b5c6-cd4cfd7cda01" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90%203dad1b19e67b81578b4ecbc9ca193ed7.html">Золотой фонд SE</a></li></ul><ul id="7ebda00d-8b36-47f4-abf4-9d5222956559" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9E%D0%A2%D0%91%D0%9E%D0%A0%D0%9D%D0%AB%D0%95%20%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%20%D0%98%20%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%A4%D0%98%D0%9B%D0%AC%D0%9C%D0%AB%203d9d1b19e67b81689c40db642e18fd6e.html">Кинотека SE — отборные фильмы и мультфильмы</a></li></ul><ul id="520d8c08-c61d-4c68-a823-f308ed234afa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A2%D0%95%D0%90%D0%A2%D0%A0%20%E2%80%94%20%D0%A1%D0%9F%D0%95%D0%9A%D0%A2%D0%90%D0%9A%D0%9B%D0%98%203e6d1b19e67b81959a51db1b7f184542.html">Театр — спектакли</a></li></ul><ul id="1d6c2afa-d0b0-4541-8065-607ba5ffb237" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A2%D0%95%D0%90%D0%A2%D0%A0%20%E2%80%94%20%D0%A1%D0%9F%D0%95%D0%9A%D0%A2%D0%90%D0%9A%D0%9B%D0%98/%D0%9C%D0%9E%D0%98%20%D0%A1%D0%9F%D0%95%D0%9A%D0%A2%D0%90%D0%9A%D0%9B%D0%98%203e6d1b19e67b8116ba33e1d9e98ff22f.html">Мои спектакли</a></li></ul><ul id="804a0161-1d38-414a-8b9e-88229ddc9d71" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A2%D0%95%D0%90%D0%A2%D0%A0%20%E2%80%94%20%D0%A1%D0%9F%D0%95%D0%9A%D0%A2%D0%90%D0%9A%D0%9B%D0%98/%D0%A1%D0%9F%D0%95%D0%9A%D0%A2%D0%90%D0%9A%D0%9B%D0%98%20%D0%A2%D0%95%D0%90%D0%A2%D0%A0%D0%90%20%C2%AB%D0%90%D0%A0%D0%98%D0%9E%D0%9D%C2%BB%203e6d1b19e67b81438543f56592019a39.html">Спектакли театра «Арион»</a></li></ul><h2 id="42ce13e5-e339-4ff4-8038-55597aa6f89d" class="" dir="auto">🔬 Наука, технологии и образование</h2><ul id="ef175576-5c0e-4816-9a9d-9ff92a57a104" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9D%D0%B0%D1%83%D0%BA%D0%B0%20%D0%B8%20%D0%B8%D0%B7%D0%BE%D0%B1%D1%80%D0%B5%D1%82%D0%B5%D0%BD%D0%B8%D1%8F%20SE%203fdd1b19e67b8134b719d784d0de94bd.html">Наука и изобретения SE</a></li></ul><ul id="b59136d0-df56-4d32-a59b-bdf9eb65306f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8,%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D1%8F%20SE%203fdd1b19e67b81d0b5adea4b485ea1cc.html">Технологии, образование и знания SE</a></li></ul><ul id="f340b96a-379f-4195-ac32-d6770214e1cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D1%81%20%D0%B8%20%D0%92%D1%81%D0%B5%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20SE%203fdd1b19e67b81e8b97dfa67077f5f81.html">Космос и Вселенная SE</a></li></ul><h2 id="96f9f288-0175-438d-b20d-52309d3865af" class="" dir="auto">🌍 Путешествия, природа и приключения</h2><ul id="1392902f-138a-4005-9747-81616ab03bc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%8C%8D%20%D0%9F%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D1%8F%20%D0%B8%20%D0%BC%D0%B8%D1%80%20SE%203fdd1b19e67b813d8ddbfcf67842902b.html">Путешествия и мир SE</a></li></ul><ul id="f7f51052-6608-4237-b256-60d0bed798f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9F%D1%80%D0%B8%D1%80%D0%BE%D0%B4%D0%B0%20%D0%B8%20%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%B8%D1%80%20SE%203fdd1b19e67b81f597e4d395dc6a9ce7.html">Природа и животный мир SE</a></li></ul><ul id="134a99a1-5b64-46a9-9e87-e532abe4ea59" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%8C%8A%20%D0%9C%D0%BE%D1%80%D1%8F%20%D0%B8%20%D0%BE%D0%BA%D0%B5%D0%B0%D0%BD%D1%8B%20SE%203fdd1b19e67b8177b1e2f3034a543b46.html">Моря и океаны SE</a></li></ul><ul id="f907cc1e-531f-4533-9972-949de493143a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%90%AC%20%D0%94%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D0%BD%D0%B0%D1%80%D0%B8%D0%B9%20SE%203fdd1b19e67b8121abc0eb7cedd0d9c6.html">Дельфинарий SE</a></li></ul><ul id="b46740cd-a406-4d93-b870-d8ee269d2eb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%A6%81%20%D0%97%D0%BE%D0%BE%D0%BF%D0%B0%D1%80%D0%BA%20SE%203fdd1b19e67b81ee85add0e40ec5b806.html">Зоопарк SE</a></li></ul><ul id="263be416-6dff-485f-93e0-f489c0643d59" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%90%D1%82%D1%82%D1%80%D0%B0%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D1%8B%20%D0%B8%20%D0%BF%D1%80%D0%B8%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%20SE%203fdd1b19e67b81c49168e9ac65ce2acd.html">Аттракционы и приключения SE</a></li></ul><ul id="de1f0408-0f9e-41f3-a4c7-a8d8a435d0d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%8F%9B%EF%B8%8F%20%D0%92%D0%98%D0%A0%D0%A2%D0%A3%D0%90%D0%9B%D0%AC%D0%9D%D0%AB%D0%99%20%D0%9C%D0%A3%D0%97%D0%95%D0%99%20SE%203e6d1b19e67b81c99e4fc3fb7bd6adc1.html">Виртуальный музей SE</a></li></ul><ul id="08edec02-4419-442d-a4b6-a5ae493554e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%95%B0%EF%B8%8F%20%D0%9C%D0%90%D0%A8%D0%98%D0%9D%D0%90%20%D0%92%D0%A0%D0%95%D0%9C%D0%95%D0%9D%D0%98%20SE%203e6d1b19e67b812a9aa8e7737337fd28.html">Машина времени SE</a></li></ul><h2 id="fd59e385-0944-4588-82a8-980d1860dc00" class="" dir="auto">🏅 Спорт и игры</h2><ul id="fa3d86ec-d44f-44c0-af28-376260e6ee2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A1%D0%BF%D0%BE%D1%80%D1%82%20%D0%B8%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B5%20%D0%B8%D0%B3%D1%80%D1%8B%20SE%203fdd1b19e67b81fb9e28e5fe27283840.html">Спорт и домашние игры SE</a></li></ul><ul id="fc700485-8b47-4306-ab7b-7fc1f24ac39f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://chessday.ru/play-online/computer">Шахматы — играть онлайн с компьютером</a></li></ul><ul id="402bed40-f7d9-4929-a92b-7951a3832fc0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A1%D0%BF%D0%BE%D1%80%D1%82%20%D0%B8%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B5%20%D0%B8%D0%B3%D1%80%D1%8B%20SE/%D0%A8%D0%B0%D1%88%D0%BA%D0%B8,%20%D0%BD%D0%B0%D1%80%D0%B4%D1%8B%20%D0%B8%20%D0%B4%D0%BE%D0%BC%D0%B8%D0%BD%D0%BE%203fdd1b19e67b814b9d1cfc197af68b15.html">Шашки, нарды и домино</a></li></ul><ul id="096173b6-d6f3-419b-805a-a111f931919d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A1%D0%BF%D0%BE%D1%80%D1%82%20%D0%B8%20%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B8%D0%B5%20%D0%B8%D0%B3%D1%80%D1%8B%20SE/%D0%9A%D0%B0%D1%80%D1%82%D1%8B%20%D0%B8%20%D0%BD%D0%B0%D1%81%D1%82%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B8%D0%B3%D1%80%D1%8B%203fdd1b19e67b8171ad81c57d90cd1af3.html">Карты и другие настольные игры</a></li></ul><h2 id="8d1ee01d-c10d-41d4-8e67-695d20c5f3de" class="" dir="auto">❤️ Здоровье, полезные советы и повседневная жизнь</h2><ul id="e87b93ed-8614-4648-8397-3432e63806e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%97%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D0%B5%20%D0%B8%20%D0%B4%D0%BE%D0%BB%D0%B3%D0%BE%D0%BB%D0%B5%D1%82%D0%B8%D0%B5%20SE%203fdd1b19e67b8172a924de5718a967fb.html">Здоровье и долголетие SE</a></li></ul><ul id="d16c78aa-7509-44db-8a56-56ab801fc0e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9F%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8B%D0%B5%20%D1%81%D0%BE%D0%B2%D0%B5%D1%82%D1%8B%20%D0%B8%20%D0%BB%D0%B0%D0%B9%D1%84%D1%85%D0%B0%D0%BA%D0%B8%20SE%203fdd1b19e67b8180a318d12d09a518cd.html">Полезные советы и лайфхаки SE</a></li></ul><ul id="4897192e-8b95-4dc4-8b82-ef37d15a95a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9A%D1%83%D0%BB%D0%B8%D0%BD%D0%B0%D1%80%D0%B8%D1%8F%20SE%203fdd1b19e67b81709ae0c8d7c3cb6b2c.html">Кулинария SE</a></li></ul><ul id="12c17e83-5f50-40b9-9524-e0840775f114" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20SE%203fdd1b19e67b812a8644cd3171bd07f1.html">Астрология и психология SE</a></li></ul><ul id="c66e7c66-51b8-4f9a-b90b-c64eecdc27d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%98%D0%B4%D0%B5%D0%B8%20%D0%B8%20%D1%82%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20SE%203fdd1b19e67b81ac95aee960baad4854.html">Идеи и творчество SE</a></li></ul><ul id="875092c3-fb03-4b65-b1ae-5a66415b6011" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%91%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%20%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B%20SE%203fdd1b19e67b81e1a851dfd926767031.html">Бизнес и проекты SE</a></li></ul><ul id="584bc128-a7a5-46d8-82b8-8a8055f41290" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0,%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2%20%D0%B8%20%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D0%B5%20SE%203fdd1b19e67b8145a5d5d694dc171b86.html">Библиотека, архив и развитие SE</a></li></ul><h2 id="3f2d7d01-09cb-464e-ba5f-2f437e662ee3" class="" dir="auto">📰 Новости, позитив и загадки</h2><ul id="d12690e8-207c-40ef-b018-8296c435c334" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9C%D0%B8%D1%80%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8%20%D0%B8%20%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F%20SE%203fdd1b19e67b81938374e2cd25a9afee.html">Мировые новости и события SE</a></li></ul><ul id="cb4759c6-06bf-4ab4-bb6b-ce1484982bf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9C%D0%B8%D1%80%20%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%B8%D0%B2%D0%B0%20SE%203fdd1b19e67b8137bf95d3a878b59b14.html">Мир позитива SE</a></li></ul><ul id="cd8c0817-e43e-4872-ab10-5790a16ae83e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%A7%A9%20%D0%97%D0%90%D0%93%D0%90%D0%94%D0%9A%D0%98%20%D0%98%20%D0%A2%D0%90%D0%99%D0%9D%D0%AB%203e6d1b19e67b81cf8033f07ec1bb635e.html">Загадки и тайны</a></li></ul><ul id="31126ce2-931c-4c26-816c-b4c6b050b0f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%92%AC%20%D0%9C%D0%A3%D0%94%D0%A0%D0%AB%D0%95%20%D0%9C%D0%AB%D0%A1%D0%9B%D0%98%20%D0%98%20%D0%A6%D0%98%D0%A2%D0%90%D0%A2%D0%AB%203e6d1b19e67b81c08218ef2827d99411.html">Мудрые мысли и цитаты</a></li></ul><ul id="a983edfb-7a11-4820-9de2-623399f970a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%F0%9F%91%A8%E2%80%8D%F0%9F%91%A9%E2%80%8D%F0%9F%91%A7%E2%80%8D%F0%9F%91%A6%20%D0%9C%D0%98%D0%A0%20%D0%94%D0%95%D0%A2%D0%A1%D0%A2%D0%92%D0%90%203e6d1b19e67b8104bc77df6a77c92ae5.html">Мир детства</a></li></ul><ul id="c7a8ce04-6118-4273-b04d-9010293942f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9C%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%20SE%203fdd1b19e67b81509c3df2b388255596.html">Музыка SE</a></li></ul><ul id="3ebf648f-850e-42a2-ac68-f88931c9663e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%98%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%BE%20%D0%B8%20%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F%20SE%203fdd1b19e67b814b8231d0a7f96e7a6e.html">Искусство и фотография SE</a></li></ul><h2 id="62c81bd5-e463-4c15-bbc7-f80660d316aa" class="" dir="auto">🧭 Возврат к главному входу</h2><ul id="768d7358-8cb0-460d-93b7-b747996b6595" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../SAMSON%20ECOSYSTEM%20(SE)%2038bd1b19e67b80e8ab68c30f66c45b46.html">SAMSON ECOSYSTEM (SE) — главная страница</a></li></ul><p id="1555cfa8-14aa-454b-ad59-a1f2dab15058" class="" dir="auto"><strong>Примечание о публикации:</strong> этот путеводитель содержит именованные внутренние переходы. Перед объявлением SE готовой для гостей необходимо проверить ссылки в опубликованном сайте без авторизации; наличие внутренних ссылок само по себе не подтверждает публичный доступ.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
