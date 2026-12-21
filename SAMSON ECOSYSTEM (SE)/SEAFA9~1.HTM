@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>🎬 КИНОТЕКА SE — КАТАЛОГ И ФИЛЬТРЫ</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="afa92746-ae38-491f-baec-160bb610a131" class="page sans"><header><h1 class="page-title" dir="auto">🎬 КИНОТЕКА SE — КАТАЛОГ И ФИЛЬТРЫ</h1><p class="page-description" dir="auto">Единый каталог отборных фильмов SE. Один фильм — одна запись; разные представления позволяют смотреть коллекцию по жанру, стране, режиссёру, актёрам, году и темам.</p></header><div class="page-body"><div class="collection-content-wrapper"><table class="collection-content"><colgroup><col style="width:11.29032258064516%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.064516129032258%"/><col style="width:8.06451612903227%"/></colgroup><thead><tr><th><span class="icon property-icon"><img src="https://app.notion.com/icons/font_gray.svg" style="width:14px;height:14px;display:block"/></span>Фильм</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>SE-статус</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/description_gray.svg" style="width:14px;height:14px;display:block"/></span>Главные актёры</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/hashtag_gray.svg" style="width:14px;height:14px;display:block"/></span>Год</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Жанр</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/description_gray.svg" style="width:14px;height:14px;display:block"/></span>Награды и признание</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/description_gray.svg" style="width:14px;height:14px;display:block"/></span>Примечание SE</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Режиссёр</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Страна</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Темы</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Тип</th><th><span class="icon property-icon"><img src="https://app.notion.com/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Художественная ценность</th></tr></thead><tbody><tr id="3e6d1b19-e67b-8154-8091-d22055226ee2"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9A%D1%80%D1%91%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B5%D1%86%203e6d1b19e67b81548091d22055226ee2.html" data-notion-page-id="3e6d1b19-e67b-8154-8091-d22055226ee2" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Крёстный отец</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Марлон Брандо, Аль Пачино, Джеймс Каан</td><td class="cell-^TOA">1972</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-red">Криминал</span></td><td class="cell-VmDd">3 «Оскара»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-blue">Фрэнсис Форд Коппола</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-red">Моральный выбор</span><span class="selected-value select-value-color-green">Семья</span><span class="selected-value select-value-color-blue">Судьба</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8108-a692-e21a37f49119"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9A%D1%80%D1%91%D1%81%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B5%D1%86%202%203e6d1b19e67b8108a692e21a37f49119.html" data-notion-page-id="3e6d1b19-e67b-8108-a692-e21a37f49119" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Крёстный отец 2</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Аль Пачино, Роберт Дювалл, Роберт Де Ниро</td><td class="cell-^TOA">1974</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-brown">Исторический</span><span class="selected-value select-value-color-red">Криминал</span></td><td class="cell-VmDd">6 «Оскаров»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-blue">Фрэнсис Форд Коппола</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-red">Моральный выбор</span><span class="selected-value select-value-color-green">Семья</span><span class="selected-value select-value-color-blue">Судьба</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8108-be91-f7bf628f18ae"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%98%D0%B4%D0%B8%20%D0%B8%20%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%203e6d1b19e67b8108be91f7bf628f18ae.html" data-notion-page-id="3e6d1b19-e67b-8108-be91-f7bf628f18ae" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Иди и смотри</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Алексей Кравченко, Ольга Миронова</td><td class="cell-^TOA">1985</td><td class="cell-{jjK"><span class="selected-value select-value-color-orange">Военный</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-red">Трагедия</span></td><td class="cell-VmDd">Классика антивоенного кино</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-orange">Элем Климов</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">СССР</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-orange">Война</span><span class="selected-value select-value-color-gray">История</span><span class="selected-value select-value-color-red">Смерть</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8134-9c3e-f259368fd6ed"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%A1%D0%BF%D0%B8%D1%81%D0%BE%D0%BA%20%D0%A8%D0%B8%D0%BD%D0%B4%D0%BB%D0%B5%D1%80%D0%B0%203e6d1b19e67b81349c3ef259368fd6ed.html" data-notion-page-id="3e6d1b19-e67b-8134-9c3e-f259368fd6ed" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Список Шиндлера</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Лиам Нисон, Бен Кингсли, Рэйф Файнс</td><td class="cell-^TOA">1993</td><td class="cell-{jjK"><span class="selected-value select-value-color-orange">Военный</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-brown">Исторический</span></td><td class="cell-VmDd">7 «Оскаров»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-brown">Стивен Спилберг</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-orange">Война</span><span class="selected-value select-value-color-gray">История</span><span class="selected-value select-value-color-red">Моральный выбор</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-red">Смерть</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8140-a302-d529ff60bb2c"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9F%D0%B0%D1%80%D0%B8%D0%B6,%20%D0%A2%D0%B5%D1%85%D0%B0%D1%81%203e6d1b19e67b8140a302d529ff60bb2c.html" data-notion-page-id="3e6d1b19-e67b-8140-a302-d529ff60bb2c" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Париж, Техас</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Гарри Дин Стэнтон, Настасья Кински, Дин Стоквелл</td><td class="cell-^TOA">1984</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-pink">Мелодрама</span></td><td class="cell-VmDd">«Золотая пальмовая ветвь» Канн</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-blue">Вим Вендерс</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-purple">Великобритания</span><span class="selected-value select-value-color-gray">Германия</span><span class="selected-value select-value-color-blue">США</span><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-purple">Память</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8145-ab5e-d144045c1824"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9B%D1%8E%D0%B1%D0%BE%D0%B2%D0%BD%D0%BE%D0%B5%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%203e6d1b19e67b8145ab5ed144045c1824.html" data-notion-page-id="3e6d1b19-e67b-8145-ab5e-d144045c1824" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Любовное настроение</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Тони Люн Чу Вай, Мэгги Чун</td><td class="cell-^TOA">2000</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-pink">Мелодрама</span></td><td class="cell-VmDd">Каннская премия за лучшую мужскую роль</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-pink">Вонг Кар-вай</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-pink">Гонконг</span><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-purple">Память</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8149-8abf-efb9f97a60e6"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%A1%D1%82%D0%B0%D0%BB%D0%BA%D0%B5%D1%80%203e6d1b19e67b81498abfefb9f97a60e6.html" data-notion-page-id="3e6d1b19-e67b-8149-8abf-efb9f97a60e6" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Сталкер</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Александр Кайдановский, Анатолий Солоницын, Николай Гринько</td><td class="cell-^TOA">1979</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-gray">Фантастика</span></td><td class="cell-VmDd">Классика мирового кино</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-red">Андрей Тарковский</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">СССР</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-red">Моральный выбор</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-purple">Свобода</span><span class="selected-value select-value-color-blue">Судьба</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8155-98c6-cd7fbd9860f6"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%97%D0%B5%D1%80%D0%BA%D0%B0%D0%BB%D0%BE%203e6d1b19e67b815598c6cd7fbd9860f6.html" data-notion-page-id="3e6d1b19-e67b-8155-98c6-cd7fbd9860f6" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Зеркало</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Маргарита Терехова, Олег Янковский, Филипп Янковский</td><td class="cell-^TOA">1975</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span></td><td class="cell-VmDd">Классика авторского кино</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-red">Андрей Тарковский</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">СССР</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-orange">Война</span><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-purple">Память</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8169-a1bb-c4295aaf9091"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9F%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%203e6d1b19e67b8169a1bbc4295aaf9091.html" data-notion-page-id="3e6d1b19-e67b-8169-a1bb-c4295aaf9091" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Персона</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Биби Андерссон, Лив Ульман</td><td class="cell-^TOA">1966</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span></td><td class="cell-VmDd">Классика авторского кино</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-gray">Ингмар Бергман</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-yellow">Швеция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-brown">Искусство</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-purple">Память</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8186-a8bf-c088861539b7"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/8%C2%BD%203e6d1b19e67b8186a8bfc088861539b7.html" data-notion-page-id="3e6d1b19-e67b-8186-a8bf-c088861539b7" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">8½</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Марчелло Мастроянни, Анук Эме, Сандра Мило</td><td class="cell-^TOA">1963</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-yellow">Комедия</span></td><td class="cell-VmDd">«Оскар» за лучший международный фильм</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-purple">Федерико Феллини</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-green">Италия</span><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-brown">Искусство</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-purple">Память</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81cf-83ee-f4867823f5be"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9E%D0%B4%D0%BD%D0%B0%D0%B6%D0%B4%D1%8B%20%D0%B2%20%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B5%203e6d1b19e67b81cf83eef4867823f5be.html" data-notion-page-id="3e6d1b19-e67b-81cf-83ee-f4867823f5be" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Однажды в Америке</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Роберт Де Ниро, Джеймс Вудс, Элизабет Макговерн</td><td class="cell-^TOA">1984</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-red">Криминал</span></td><td class="cell-VmDd">Классика мирового кино</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-green">Серджо Леоне</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-green">Италия</span><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-yellow">Дружба</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-purple">Память</span><span class="selected-value select-value-color-blue">Судьба</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81d4-8b96-c508aab60f37"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9%20%D0%A0%D1%83%D0%B1%D0%BB%D1%91%D0%B2%203e6d1b19e67b81d48b96c508aab60f37.html" data-notion-page-id="3e6d1b19-e67b-81d4-8b96-c508aab60f37" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Андрей Рублёв</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Анатолий Солоницын, Иван Лапиков, Николай Бурляев</td><td class="cell-^TOA">1966</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-brown">Исторический</span></td><td class="cell-VmDd">Международно признанная классика</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-red">Андрей Тарковский</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">СССР</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-orange">Война</span><span class="selected-value select-value-color-brown">Искусство</span><span class="selected-value select-value-color-gray">История</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81d4-962c-c4bb5a7d8798"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F%20%D1%81%D0%BE%D0%BD%D0%B0%D1%82%D0%B0%203e6d1b19e67b81d4962cc4bb5a7d8798.html" data-notion-page-id="3e6d1b19-e67b-81d4-962c-c4bb5a7d8798" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Осенняя соната</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Ингрид Бергман, Лив Ульман, Лена Нюман</td><td class="cell-^TOA">1978</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-pink">Мелодрама</span></td><td class="cell-VmDd">2 номинации «Оскар»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-gray">Ингмар Бергман</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-yellow">Швеция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-red">Моральный выбор</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81ef-aec8-e6c70d352883"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%90%D0%BC%D0%B5%D0%BB%D0%B8%203e6d1b19e67b81efaec8e6c70d352883.html" data-notion-page-id="3e6d1b19-e67b-81ef-aec8-e6c70d352883" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Амели</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Одри Тоту, Матьё Кассовиц, Жамель Деббуз</td><td class="cell-^TOA">2001</td><td class="cell-{jjK"><span class="selected-value select-value-color-yellow">Комедия</span><span class="selected-value select-value-color-pink">Мелодрама</span></td><td class="cell-VmDd">5 номинаций «Оскар»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-purple">Жан-Пьер Жёне</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-gray">Германия</span><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81f5-bd3a-d63753019625"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%96%D0%B8%D0%B7%D0%BD%D1%8C%20%D0%BF%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D0%B0%203e6d1b19e67b81f5bd3ad63753019625.html" data-notion-page-id="3e6d1b19-e67b-81f5-bd3a-d63753019625" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Жизнь прекрасна</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Роберто Бениньи, Николетта Браски, Джорджо Кантарини</td><td class="cell-^TOA">1997</td><td class="cell-{jjK"><span class="selected-value select-value-color-orange">Военный</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-yellow">Комедия</span></td><td class="cell-VmDd">3 «Оскара</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-yellow">Роберто Бениньи</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-green">Италия</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-orange">Война</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81f9-9308-e1cc48b23b6c"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9D%D0%B5%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D1%81%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5%203e6d1b19e67b81f99308e1cc48b23b6c.html" data-notion-page-id="3e6d1b19-e67b-81f9-9308-e1cc48b23b6c" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Неприкасаемые</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Франсуа Клюзе, Омар Си</td><td class="cell-^TOA">2011</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-yellow">Комедия</span></td><td class="cell-VmDd">«Сезар» за лучшую мужскую роль</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-green">Оливье Накаш</span><span class="selected-value select-value-color-green">Эрик Толедано</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-yellow">Дружба</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-green">Семья</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81fe-9599-e4c17e692586"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9D%D0%B5%D0%B1%D0%BE%20%D0%BD%D0%B0%D0%B4%20%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%BE%D0%BC%203e6d1b19e67b81fe9599e4c17e692586.html" data-notion-page-id="3e6d1b19-e67b-81fe-9599-e4c17e692586" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Небо над Берлином</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Бруно Ганц, Солвейг Доммартин, Отто Зандер</td><td class="cell-^TOA">1987</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-purple">Фэнтези</span></td><td class="cell-VmDd">Премия за режиссуру в Каннах</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-blue">Вим Вендерс</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-gray">Германия</span><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-purple">Свобода</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81ff-9c68-ed459239b613"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%90%D0%BC%D0%B0%D1%80%D0%BA%D0%BE%D1%80%D0%B4%203e6d1b19e67b81ff9c68ed459239b613.html" data-notion-page-id="3e6d1b19-e67b-81ff-9c68-ed459239b613" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Амаркорд</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Пупелла Маджоу, Магали Ноэль, Армандо Бранча</td><td class="cell-^TOA">1973</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Авторское кино</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-yellow">Комедия</span></td><td class="cell-VmDd">«Оскар» за лучший международный фильм</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-purple">Федерико Феллини</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-green">Италия</span><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Взросление</span><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-purple">Память</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-811d-9cd7-d386efd7fc76"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%A0%D0%B0%D1%82%D0%B0%D1%82%D1%83%D0%B9%203e6d1b19e67b811d9cd7d386efd7fc76.html" data-notion-page-id="3e6d1b19-e67b-811d-9cd7-d386efd7fc76" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Рататуй</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Пэттон Освальт, Иэн Холм, Лу Романо</td><td class="cell-^TOA">2007</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-yellow">Комедия</span></td><td class="cell-VmDd">«Оскар» за лучший анимационный фильм</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-brown">Брэд Бёрд</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Взросление</span><span class="selected-value select-value-color-brown">Искусство</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8131-9c87-f3f7e993f18b"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0%20%D1%81%D0%B2%D0%B5%D1%82%D0%BB%D1%8F%D1%87%D0%BA%D0%BE%D0%B2%203e6d1b19e67b81319c87f3f7e993f18b.html" data-notion-page-id="3e6d1b19-e67b-8131-9c87-f3f7e993f18b" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Могила светлячков</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Цутому Тацуми, Аяно Сираиси</td><td class="cell-^TOA">1988</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-orange">Военный</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-red">Трагедия</span></td><td class="cell-VmDd">Классика антивоенной анимации</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-orange">Исао Такахата</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">Япония</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-orange">Война</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-green">Семья</span><span class="selected-value select-value-color-red">Смерть</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8132-b3cf-c0c85cd07989"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B5%D1%81%D1%81%D0%B0%20%D0%9C%D0%BE%D0%BD%D0%BE%D0%BD%D0%BE%D0%BA%D0%B5%203e6d1b19e67b8132b3cfc0c85cd07989.html" data-notion-page-id="3e6d1b19-e67b-8132-b3cf-c0c85cd07989" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Принцесса Мононоке</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Ёдзи Мацуда, Юрико Исида, Юко Танака</td><td class="cell-^TOA">1997</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-green">Приключения</span><span class="selected-value select-value-color-purple">Фэнтези</span></td><td class="cell-VmDd">Международная классика анимации</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-red">Хаяо Миядзаки</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">Япония</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-red">Моральный выбор</span><span class="selected-value select-value-color-purple">Свобода</span><span class="selected-value select-value-color-blue">Судьба</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-813c-85f6-d9d47eeff534"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9F%D0%B5%D1%80%D1%81%D0%B5%D0%BF%D0%BE%D0%BB%D0%B8%D1%81%203e6d1b19e67b813c85f6d9d47eeff534.html" data-notion-page-id="3e6d1b19-e67b-813c-85f6-d9d47eeff534" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Персеполис</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Кьяра Мастроянни, Катрин Денёв, Даниэль Дарьё</td><td class="cell-^TOA">2007</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-brown">Исторический</span></td><td class="cell-VmDd">Номинация «Оскар», приз жюри Канн</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-pink">Венсан Паронно</span><span class="selected-value select-value-color-pink">Маржан Сатрапи</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-brown">Иран</span><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Взросление</span><span class="selected-value select-value-color-orange">Война</span><span class="selected-value select-value-color-gray">История</span><span class="selected-value select-value-color-purple">Свобода</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8143-ae4c-e1a679ab4af7"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%92%D0%90%D0%9B%D0%9B%C2%B7%D0%98%203e6d1b19e67b8143ae4ce1a679ab4af7.html" data-notion-page-id="3e6d1b19-e67b-8143-ae4c-e1a679ab4af7" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">ВАЛЛ·И</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Бен Бёрт, Элисса Найт, Джефф Гарлин</td><td class="cell-^TOA">2008</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-pink">Мелодрама</span><span class="selected-value select-value-color-gray">Фантастика</span></td><td class="cell-VmDd">«Оскар» за лучший анимационный фильм</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-gray">Эндрю Стэнтон</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8148-a622-e4ad10b0e915"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9C%D0%BE%D1%81%D1%82%D1%8B%20%D0%BE%D0%BA%D1%80%D1%83%D0%B3%D0%B0%20%D0%9C%D1%8D%D0%B4%D0%B8%D1%81%D0%BE%D0%BD%203e6d1b19e67b8148a622e4ad10b0e915.html" data-notion-page-id="3e6d1b19-e67b-8148-a622-e4ad10b0e915" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Мосты округа Мэдисон</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Клинт Иствуд, Мэрил Стрип</td><td class="cell-^TOA">1995</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-pink">Мелодрама</span></td><td class="cell-VmDd">4 номинации «Оскар»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-blue">Клинт Иствуд</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-red">Моральный выбор</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-blue">Судьба</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8150-9de4-cf2c0125592e"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%A3%D0%BD%D0%B5%D1%81%D1%91%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%B8%D0%B7%D1%80%D0%B0%D0%BA%D0%B0%D0%BC%D0%B8%203e6d1b19e67b81509de4cf2c0125592e.html" data-notion-page-id="3e6d1b19-e67b-8150-9de4-cf2c0125592e" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Унесённые призраками</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Руми Хиираги, Мию Ирино, Мари Нацуки</td><td class="cell-^TOA">2001</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-green">Приключения</span><span class="selected-value select-value-color-purple">Фэнтези</span></td><td class="cell-VmDd">«Оскар» за лучший анимационный фильм</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-red">Хаяо Миядзаки</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">Япония</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Взросление</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-purple">Свобода</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8176-8777-de563205d98d"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%92%D0%B2%D0%B5%D1%80%D1%85%203e6d1b19e67b81768777de563205d98d.html" data-notion-page-id="3e6d1b19-e67b-8176-8777-de563205d98d" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Вверх</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Эдвард Эснер, Кристофер Пламмер, Джордан Нагаи</td><td class="cell-^TOA">2009</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-green">Приключения</span></td><td class="cell-VmDd">2 «Оскара»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-blue">Пит Доктер</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-purple">Память</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81c7-a966-ddaa39892c20"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9A%D0%BB%D0%B0%D1%83%D1%81%203e6d1b19e67b81c7a966ddaa39892c20.html" data-notion-page-id="3e6d1b19-e67b-81c7-a966-ddaa39892c20" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Клаус</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Джейсон Шварцман, Дж.К. Симмонс, Рашида Джонс</td><td class="cell-^TOA">2019</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-yellow">Комедия</span></td><td class="cell-VmDd">Номинация «Оскар»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-purple">Серхио Паблос</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-orange">Испания</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-yellow">Дружба</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-green">Семья</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81d5-928a-d3ca5555d3c6"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9C%D0%BE%D0%B9%20%D1%81%D0%BE%D1%81%D0%B5%D0%B4%20%D0%A2%D0%BE%D1%82%D0%BE%D1%80%D0%BE%203e6d1b19e67b81d5928ad3ca5555d3c6.html" data-notion-page-id="3e6d1b19-e67b-81d5-928a-d3ca5555d3c6" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Мой сосед Тоторо</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Норико Хидака, Тика Сакамото, Хитоси Такаги</td><td class="cell-^TOA">1988</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-purple">Фэнтези</span></td><td class="cell-VmDd">Классика Studio Ghibli</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-red">Хаяо Миядзаки</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">Япония</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Взросление</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-green">Семья</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81d7-ba46-e88cba184172"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%94%D1%83%D1%88%D0%B0%203e6d1b19e67b81d7ba46e88cba184172.html" data-notion-page-id="3e6d1b19-e67b-81d7-ba46-e88cba184172" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Душа</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Джейми Фокс, Тина Фей, Грэм Нортон</td><td class="cell-^TOA">2020</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-purple">Фэнтези</span></td><td class="cell-VmDd">«Оскар» за лучший анимационный фильм</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-blue">Пит Доктер</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-brown">Искусство</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-blue">Судьба</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81dd-930c-cd820bc5ef70"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%A2%D0%B0%D0%B9%D0%BD%D0%B0%20%D0%9A%D0%BE%D0%BA%D0%BE%203e6d1b19e67b81dd930ccd820bc5ef70.html" data-notion-page-id="3e6d1b19-e67b-81dd-930c-cd820bc5ef70" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Тайна Коко</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Энтони Гонсалес, Гаэль Гарсиа Берналь, Бенджамин Братт</td><td class="cell-^TOA">2017</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-green">Приключения</span><span class="selected-value select-value-color-purple">Фэнтези</span></td><td class="cell-VmDd">2 «Оскара»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-green">Ли Анкрич</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-green">Мексика</span><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-brown">Искусство</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-purple">Память</span><span class="selected-value select-value-color-green">Семья</span><span class="selected-value select-value-color-red">Смерть</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81e8-885b-ff0bd7e6e01f"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%92%D0%B5%D1%87%D0%BD%D0%BE%D0%B5%20%D1%81%D0%B8%D1%8F%D0%BD%D0%B8%D0%B5%20%D1%87%D0%B8%D1%81%D1%82%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B0%D0%B7%D1%83%D0%BC%D0%B0%203e6d1b19e67b81e8885bff0bd7e6e01f.html" data-notion-page-id="3e6d1b19-e67b-81e8-885b-ff0bd7e6e01f" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Вечное сияние чистого разума</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Джим Керри, Кейт Уинслет, Том Уилкинсон</td><td class="cell-^TOA">2004</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-pink">Мелодрама</span><span class="selected-value select-value-color-gray">Фантастика</span></td><td class="cell-VmDd">«Оскар» за оригинальный сценарий</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-pink">Мишель Гондри</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-blue">США</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-gray">Одиночество</span><span class="selected-value select-value-color-purple">Память</span><span class="selected-value select-value-color-blue">Судьба</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81e8-9b9f-d99c1780e873"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%A5%D0%BE%D0%B4%D1%8F%D1%87%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%BC%D0%BE%D0%BA%203e6d1b19e67b81e89b9fd99c1780e873.html" data-notion-page-id="3e6d1b19-e67b-81e8-9b9f-d99c1780e873" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Ходячий замок</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Такуя Кимура, Тика Сакамото, Тэцуя Гэнда</td><td class="cell-^TOA">2004</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-pink">Мелодрама</span><span class="selected-value select-value-color-purple">Фэнтези</span></td><td class="cell-VmDd">Номинация «Оскар»</td><td class="cell-e]AK"></td><td class="cell-ulvk"><span class="selected-value select-value-color-red">Хаяо Миядзаки</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-red">Япония</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Взросление</span><span class="selected-value select-value-color-orange">Война</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-purple">Свобода</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-8196-8b83-f33461261a53"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D1%87%D0%B5%D1%80%D0%B5%D0%BF%D0%B0%D1%85%D0%B0%203e6d1b19e67b81968b83f33461261a53.html" data-notion-page-id="3e6d1b19-e67b-8196-8b83-f33461261a53" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Красная черепаха</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-purple">Анимационный фонд</span></td><td class="cell-;PB^">Эммануэль Гарийо, Том Хадсон, Баптист Гой</td><td class="cell-^TOA">2016</td><td class="cell-{jjK"><span class="selected-value select-value-color-purple">Анимация</span><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-purple">Фэнтези</span></td><td class="cell-VmDd">Специальный приз жюри Un Certain Regard, Канны 2016; номинация на «Оскар» за лучший анимационный фильм</td><td class="cell-e]AK">Бездиалоговая философская притча о человеке, природе, жизни и судьбе.</td><td class="cell-ulvk"><span class="selected-value select-value-color-orange">Михаэль Дюдок де Вит</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-gray">Бельгия</span><span class="selected-value select-value-color-blue">Франция</span><span class="selected-value select-value-color-red">Япония</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-green">Надежда</span><span class="selected-value select-value-color-blue">Судьба</span><span class="selected-value select-value-color-blue">Человек</span></td><td class="cell-II}{"><span class="selected-value select-value-color-purple">Анимация</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr><tr id="3e6d1b19-e67b-81de-8610-c9cbe18a28d3"><td class="cell-title"><a href="%F0%9F%8E%AC%20%D0%9A%D0%98%D0%9D%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20SE%20%E2%80%94%20%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20%D0%98%20%D0%A4%D0%98%D0%9B%D0%AC%D0%A2%D0%A0%D0%AB/%D0%9A%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80%20%D0%9F%D0%B0%D1%80%D0%B0%D0%B4%D0%B8%D0%B7%D0%BE%203e6d1b19e67b81de8610c9cbe18a28d3.html" data-notion-page-id="3e6d1b19-e67b-81de-8610-c9cbe18a28d3" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">Кинотеатр Парадизо</a></td><td class="cell-AaoA"><span class="selected-value select-value-color-green">Основной фонд</span></td><td class="cell-;PB^">Филипп Нуаре, Сальваторе Кашио, Жак Перрен, Марко Леонарди, Аньезе Нано</td><td class="cell-^TOA">1988</td><td class="cell-{jjK"><span class="selected-value select-value-color-blue">Драма</span><span class="selected-value select-value-color-yellow">Комедия</span></td><td class="cell-VmDd">«Оскар» за лучший фильм на иностранном языке; Гран-при жюри Каннского фестиваля</td><td class="cell-e]AK">Фильм о детстве, памяти, дружбе и любви к кино.</td><td class="cell-ulvk"><span class="selected-value select-value-color-orange">Джузеппе Торнаторе</span></td><td class="cell-&gt;Pfl"><span class="selected-value select-value-color-green">Италия</span><span class="selected-value select-value-color-blue">Франция</span></td><td class="cell-cA[i"><span class="selected-value select-value-color-pink">Взросление</span><span class="selected-value select-value-color-blue">Время</span><span class="selected-value select-value-color-yellow">Дружба</span><span class="selected-value select-value-color-brown">Искусство</span><span class="selected-value select-value-color-pink">Любовь</span><span class="selected-value select-value-color-purple">Память</span></td><td class="cell-II}{"><span class="selected-value select-value-color-blue">Художественный</span></td><td class="cell-Edwm"><span class="selected-value select-value-color-blue">Очень высокая</span></td></tr></tbody></table></div><br/><br/></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
