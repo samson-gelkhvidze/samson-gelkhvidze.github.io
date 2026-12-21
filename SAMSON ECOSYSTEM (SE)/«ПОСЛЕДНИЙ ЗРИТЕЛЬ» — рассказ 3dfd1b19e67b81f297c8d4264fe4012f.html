@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>«ПОСЛЕДНИЙ ЗРИТЕЛЬ» — рассказ</title><meta name="data-notion-page-icon" content="🎬"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8E%AC%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3dfd1b19-e67b-81f2-97c8-d4264fe4012f" class="page sans" data-notion-page-icon="🎬"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🎬"></span></div><h1 class="page-title" dir="auto">«ПОСЛЕДНИЙ ЗРИТЕЛЬ» — рассказ</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="c6139678-5691-40c4-a524-1d55de5fd70f" class="" dir="auto"><strong>Автор:</strong> Самсон Прокофьевич Гелхвидзе  </p><p id="c0a8086e-53d7-4579-99a0-d8527e6cdf4d" class="" dir="auto"><strong>Жанр:</strong> психологический рассказ, драматическая история с элементами мистики  </p><p id="dae9b991-1a49-4a95-a0b8-344dd7c2cccb" class="" dir="auto"><strong>Статус:</strong> окончательная редакция, готов к публикации</p><p id="975dccfe-a3c4-4f2c-bc16-4c9038b7add7" class="" dir="auto">В тот вечер Тбилиси стоял необыкновенно тихий. Тёплый воздух медленно стекал с холмов в старые кварталы, над крышами уже зажигались первые огни, а в узких улицах пахло пылью, виноградной листвой и ещё не ушедшим от земли дневным теплом. У старого кинотеатра «Аполлон» постепенно собирались люди. Кто-то пришёл специально на последний сеанс, кто-то оказался здесь почти случайно, но все знали, что сегодня кинотеатр закрывается. Завтра его ждала неизвестность — ремонт, перестройка, новая жизнь или забвение. В Тбилиси старые здания умели умирать медленно, и потому никто не решался сказать наверняка, что станет с «Аполлоном» после того, как в последний раз погаснет его вечерний свет.</p><p id="3b703d01-e748-490b-b319-135f2500717b" class="" dir="auto">Андрей Меликов пришёл раньше остальных. В свои шестьдесят семь лет он уже давно не торопился, потому что жизнь научила его: самое важное всё равно приходит тогда, когда ему положено, а не тогда, когда его ждут. Когда-то Андрей был оператором документального кино. Он много снимал, ездил по стране, стоял за камерой на заводах, в больницах, на стройках, в маленьких деревнях и больших городах. Ему нравилось наблюдать за человеком в те мгновения, когда тот забывал о камере и переставал играть самого себя. Андрей умел видеть человека через объектив и потому почти никогда не верил словам, если за ними не стоял взгляд. Последние годы он занимался реставрацией старых киноплёнок. Работа была тихой, почти монастырской: пыль, слабый свет лампы, запах старой целлулоидной плёнки, увеличительное стекло и лица людей, давно ушедших из этого мира. Иногда ему казалось, что всю жизнь он занимался одним и тем же — пытался вернуть людям то, что время уже сочло навсегда потерянным.</p><p id="876f04b1-547f-4816-a9cc-139abd8464ac" class="" dir="auto">Но «Аполлон» был для него не просто кинотеатром. С этим местом была связана одна история, о которой Андрей почти никому не рассказывал. Здесь, сорок лет назад, он впервые увидел Елену.</p><p id="ebf8f62a-654d-41bc-bf23-a62b511e2b6a" class="" dir="auto">Человек редко помнит прошлое целиком. Память выбирает сама и порой сохраняет совершенно ненужные подробности, которые спустя десятилетия оказываются сильнее всего остального: жёлтый свет на лестнице, скрип деревянного кресла, чей-то кашель в последнем ряду, запах мокрого пальто и женский голос, произносящий твоё имя так, как никто больше его никогда не произнесёт.</p><p id="e3e36eb1-abde-439a-b005-a08e09fb1a20" class="" dir="auto">Елена смеялась редко, но если смеялась, то словно на несколько секунд забывала, что вокруг есть другие люди. Андрей тогда был молод, самоуверен и ещё не понимал, что первая любовь иногда оказывается не началом жизни, как принято думать, а её тайной мерой, с которой потом человек, сам того не желая, сравнивает всё остальное.</p><p id="7807eaca-6edc-46e3-a7c7-42f1ed055108" class="" dir="auto">Они встречались почти год. Гуляли по старым улицам, спорили о фильмах, сидели на ступенях возле театров и говорили о будущем, которое казалось им бесконечным. Андрей мечтал стать известным оператором, Елена хотела уехать, увидеть море, пожить в другом городе, но всякий раз возвращалась в Тбилиси. Они были молоды настолько, что искренне верили: если двое любят друг друга, этого должно быть достаточно.</p><p id="7786af08-aae3-4a77-a147-3891b744097a" class="" dir="auto">А потом Елена исчезла.</p><p id="50f82530-8b23-416c-a403-b6861f9a3573" class="" dir="auto">Не было ни красивого прощания, ни последнего разговора, который можно было бы потом вспоминать и разбирать по словам. Однажды Андрей нашёл короткую записку, в которой Елена написала, что уезжает и просит её не искать. Он искал некоторое время, потом перестал. Вначале ему казалось, что он просто устал ждать ответа, затем он начал убеждать себя, что должен жить дальше, а потом жизнь сама сделала то, что умеет лучше всего: засыпала прошлое новыми лицами, работой, поездками, неудачами, случайными радостями и заботами, которые в молодости кажутся временными, а потом вдруг обнаруживаешь, что из них и состояли десятилетия. Андрей прожил свою жизнь. Елена стала воспоминанием.</p><p id="43c42ec8-f0fa-4ef1-9fd0-11a3feb3fd6e" class="" dir="auto">Только некоторые воспоминания не стареют. Они просто ждут.</p><p id="a9e9968d-39c1-49e1-8a97-63c06b2fff24" class="" dir="auto">Вечером зал «Аполлона» оказался почти полным. Старики пришли посмотреть последнее кино, молодые — скорее из любопытства. На стенах висели выцветшие афиши, под потолком едва слышно гудели старые лампы, а в воздухе смешались запах пыли, дерева и чего-то неуловимо знакомого, что Андрей не смог бы назвать, даже если бы очень захотел. Он сел в последнем ряду, как когда-то, и ещё до начала фильма долго смотрел на экран. Ему вдруг показалось, что время сделало странный круг и что ещё немного — и в зал войдёт тот самый молодой человек, каким он был сорок лет назад, а следом за ним появится Елена, улыбнётся и сядет рядом.</p><p id="a0d20657-e92b-4acf-9544-c3a5eac3a2db" class="" dir="auto">Проектор заработал, луч света пересёк темноту, и зал замолчал.</p><p id="58c007da-c2f4-491e-8b53-1950ee7a49b3" class="" dir="auto">Фильм закончился около одиннадцати. Люди начали подниматься, кто-то фотографировал экран, кто-то прощался со знакомыми, кто-то обсуждал, куда теперь ходить в кино. Андрей не спешил и остался в зале, пока последние зрители не вышли. Он продолжал сидеть в последнем ряду, глядя на белое полотно, которое ещё несколько минут назад было заполнено движущимися тенями, а теперь казалось совершенно пустым. Однако проектор почему-то не остановился. В его ровном гудении появились перебои, свет на экране дрогнул, изображение исчезло, а затем вместо финальных титров возник старый, покрытый царапинами кадр.</p><p id="c1bd844f-fb70-46a0-97e6-08c19856ea23" class="" dir="auto">Сначала Андрей решил, что киномеханик случайно включил архив, однако уже через несколько секунд понял, что видит не просто старую плёнку, а Тбилиси своей молодости: знакомую улицу, двор, деревья, балконы, людей, которые когда-то проходили по этим улицам и давно исчезли из его жизни. Камера двигалась медленно и немного неуверенно, словно сам оператор не вполне понимал, зачем снимает всё это, и вдруг в глубине кадра появился молодой мужчина. Андрей почувствовал, как у него перехватило дыхание: он узнал двор, улицу и самого себя — двадцатисемилетнего, ещё не знающего ни того, что с ним произойдёт, ни сколько лет спустя ему придётся увидеть это лицо снова. Молодой Андрей смеялся и что-то говорил человеку за камерой. Плёнка была неровной, местами повреждённой временем, но ошибиться было невозможно.</p><p id="7843d3d4-1911-4f7f-be15-10b0ccf81d81" class="" dir="auto">Камера медленно повернулась, и в кадре появилась Елена. Ветер шевелил её волосы, она смотрела прямо в объектив и улыбалась так, словно между тем мгновением и сегодняшним вечером не прошло сорока лет. Андрей поднялся с кресла, не отрывая взгляда от экрана.</p><p id="00e37fef-560c-4ec3-a36a-8051a5615308" class="" dir="auto">Елена приблизилась к камере и сказала:</p><p id="567735b5-2dc5-4acc-93be-e8507dc8c87e" class="" dir="auto">— Андрей, если ты это увидишь, значит, я уже не смогу тебе всё рассказать.</p><p id="2cd2909c-67a1-4ed9-ab79-b671db3045b4" class="" dir="auto">Изображение задрожало, на мгновение исчезло, затем вновь проявилось. Елена уже не улыбалась.</p><p id="5dc6b623-8c3a-4eba-9e46-95224fb9186f" class="" dir="auto">— Но, может быть, когда-нибудь ты поймёшь, почему я ушла.</p><p id="7081faae-de80-4ebb-932c-5fc510259a77" class="" dir="auto">Экран погас, и в зале снова стало тихо.</p><p id="7ed3c3fc-b2e2-4afa-834a-fe1aea598cb3" class="" dir="auto">Андрей ещё несколько секунд сидел неподвижно, словно надеялся, что изображение вернётся, затем поднялся и пошёл в аппаратную. Там старый киномеханик уже собирался выключать аппаратуру. Андрей спросил, откуда взялась плёнка, и тот только пожал плечами.</p><p id="c834b2b0-fa23-4e5b-8c91-d6954b2d2ac2" class="" dir="auto">— Я ничего не включал. Она сама пошла.</p><p id="011b3751-5e40-4cd2-8c85-5a33abe49019" class="" dir="auto">Андрей посмотрел на него.</p><p id="d25f549e-3283-4acd-941c-9206ae74b218" class="" dir="auto">— Так не бывает.</p><p id="6a26c1e9-aabd-4256-a63e-885d824a1145" class="" dir="auto">Киномеханик усмехнулся, но в его лице не было веселья.</p><p id="0e0541b8-9f47-44cd-a0aa-ba3f9ab68361" class="" dir="auto">— Знаю.</p><p id="1ee6cb85-70b8-470d-ac45-49e2a505ae36" class="" dir="auto">На столе лежала старая потёртая коробка, покрытая пылью. На крышке чёрным карандашом было написано: «17. НЕ ПОКАЗЫВАТЬ». Андрей открыл её и увидел катушку с ещё одной надписью: «АРХИВ. ПЛЁНКА № 17». Он некоторое время молча смотрел на неё, прежде чем спросить, кто мог оставить эту запись. Киномеханик назвал имя, которое Андрей не слышал почти сорок лет:</p><p id="3012cf6e-0322-4ff5-a57c-9c745b9f323b" class="" dir="auto">— Георгий Варданидзе.</p><p id="05e1b6e7-87df-4aa2-b5b4-97f83002e9d7" class="" dir="auto">Когда-то Варданидзе был директором «Аполлона».</p><p id="56e8a722-b8b4-48f6-8d80-b2213c63985f" class="" dir="auto">Андрей помнил его хорошо. Строгий, немногословный человек, который всегда казался старше своих лет, Варданидзе знал кино, знал людей и почему-то никогда не задавал лишних вопросов. Он мог стоять в дверях зала несколько минут и одним взглядом понять, что происходит, тогда как другие продолжали спорить и объяснять очевидное. В памяти Андрея он остался человеком, который видел гораздо больше, чем говорил.</p><p id="4b406ce1-d915-4799-9770-2b29a2455dcc" class="" dir="auto">На следующий день Андрей нашёл его сына Николоза.</p><p id="e053ccc1-c698-49d1-9f22-5b0801ecd560" class="" dir="auto">Николоз выслушал его молча, не перебивая, а затем достал из ящика небольшой конверт.</p><p id="8694a3b6-c9bf-4fb8-9827-3d46f8125080" class="" dir="auto">— Отец оставил это для вас.</p><p id="bef8920e-b81f-426d-9749-06156ffacf40" class="" dir="auto">Андрей не сразу взял конверт.</p><p id="32e82e08-85c1-4fe7-b258-293d0bf08a87" class="" dir="auto">— Когда?</p><p id="d818ce68-18e2-46bb-8d86-7f3b69ff9459" class="" dir="auto">— Перед смертью.</p><p id="f9faa331-24bb-4353-8082-6b9da43991fb" class="" dir="auto">Внутри лежала короткая записка: «Андрей. Если ты читаешь это, значит, время всё-таки пришло. Я слишком долго молчал. Не потому, что не хотел сказать правду, а потому, что однажды решил, будто знаю, что для вас обоих будет лучше. Я ошибся. Если хочешь понять, что произошло, найди плёнку № 17. И не верь тому, что помнишь о той ночи».</p><p id="b4bd0cc2-d8b4-4a81-9b02-7da87e1de99b" class="" dir="auto">К записке был прикреплён маленький ключ. На нём была выбита цифра 17.</p><p id="dd297210-963c-45ee-910a-1acde337e843" class="" dir="auto">В тот же вечер Андрей вернулся в «Аполлон». В старом архиве он долго искал нужную дверь. Ключ подошёл к замку в дальней части коридора, куда он никогда раньше не заходил. За дверью оказалась небольшая комната, почти полностью занятая коробками. На стенах висели старые фотографии кинотеатра, среди которых Андрей увидел Варданидзе, молодых работников и самого себя. Он стал перебирать коробки, пока не нашёл ещё одну катушку. На этикетке было написано: «ПЛЁНКА № 17. ЧАСТЬ III».</p><p id="01ef1956-5e47-48aa-86aa-608ea490dbcc" class="" dir="auto">Андрей установил плёнку на старый просмотровый аппарат. Изображение появилось не сразу: сначала прошёл шум, затем проявился тёмный коридор, а вслед за ним — лестница «Аполлона». В кадре возник Варданидзе. Он стоял у входа и смотрел на часы. Через несколько минут появилась Елена. Она была взволнована и говорила тихо, словно боялась, что их могут услышать.</p><p id="f32f1d9a-8276-4e91-8712-eec27253b3fd" class="" dir="auto">— Я не могу больше здесь оставаться.</p><p id="875068d3-446e-4ab5-a285-5778f3d48d44" class="" dir="auto">Варданидзе ответил что-то, чего Андрей не разобрал. Елена немного помолчала и спросила:</p><p id="a7bc47a2-7cb9-4ccd-acc7-a4f8b5788206" class="" dir="auto">— А если он всё равно будет искать?</p><p id="2b7822c2-8476-44ad-b377-4a33a02bc2b6" class="" dir="auto">— Не даст.</p><p id="80dacfaa-f449-42de-8250-4b55195fb1fb" class="" dir="auto">— Кто?</p><p id="7e3067b4-557b-467a-a650-31de0f32f096" class="" dir="auto">Варданидзе долго не отвечал. Наконец сказал:</p><p id="a274a978-65f7-42a8-bc9e-570598aded4d" class="" dir="auto">— Те, кто уже начали интересоваться вашим отцом.</p><p id="00e2e9dd-3be1-4f73-a420-bc229f7cc4a4" class="" dir="auto">Андрей замер перед экраном.</p><p id="b1e25d9a-5ee2-4c4c-98bb-d615d3d0f946" class="" dir="auto">Его отец умер много лет назад, и Андрей всегда считал, что причиной смерти была обычная болезнь. Он никогда не связывал её ни с какими тайнами и не думал, что кто-либо мог проявлять к его отцу особый интерес. Теперь же на старой плёнке, записанной сорок лет назад, Варданидзе говорил о нём так, словно речь шла о событии, которое Андрей должен был знать, но о котором ему намеренно не рассказали.</p><p id="6578cb0b-ead2-4444-b94c-412908c7d80f" class="" dir="auto">— Елена, если вы останетесь рядом с ним, они доберутся и до него.</p><p id="9a3ca01f-6cb8-465e-bcf1-edbdc00bc363" class="" dir="auto">— А если я уйду?</p><p id="330f4da4-5008-4e41-93e4-7573d49a1a31" class="" dir="auto">— Тогда, возможно, забудут.</p><p id="e47766e5-2edd-43c9-a264-b116d0d1e677" class="" dir="auto">Елена закрыла лицо руками.</p><p id="119dded0-5239-43a7-8a20-2d74ef4373ae" class="" dir="auto">— Он меня возненавидит.</p><p id="b39916f1-05df-4840-8c27-dcde1df3f323" class="" dir="auto">— Зато будет жив.</p><p id="fa15ca01-3a03-44c8-b974-0a92b75131f9" class="" dir="auto">Запись оборвалась.</p><p id="88349724-eb0a-4c3a-81e6-27bba248fd99" class="" dir="auto">Андрей долго сидел неподвижно, всматриваясь в остановившийся кадр. Всё, что он считал правдой сорок лет, вдруг оказалось лишь одной версией событий. В его памяти остались записка, пустая квартира, собственная ярость и страшное ощущение, что Елена просто выбрала другую жизнь. Он прожил с этим знанием четыре десятилетия, не подозревая, что в тот момент, когда считал её ушедшей, она стояла совсем рядом и тоже не знала, что станет с ними обоими.</p><p id="8025d25d-a3f9-4751-97b4-2966aac3dbf2" class="" dir="auto">На плёнке сохранилась ещё одна короткая запись. Елена вышла из «Аполлона», остановилась перед дверью и оглянулась. В её взгляде было столько боли и сомнения, что Андрей почувствовал их почти физически. Казалось, она ещё надеялась, что кто-нибудь остановит её, скажет, что всё происходящее неправильно, что страх не должен решать за двух людей. Но никто её не остановил. Через несколько секунд Елена ушла, а камера ещё долго оставалась направленной на пустой вход.</p><p id="a8256fd1-c5a1-4ac8-a1d4-566cbf1a724f" class="" dir="auto">Андрей выключил аппарат.</p><p id="d1f9b375-eb26-41fa-98ed-08dbe5b7b221" class="" dir="auto">Через несколько минут появился Николоз.</p><p id="d9140f0a-d9aa-4b1f-92ce-f304cb82bfd1" class="" dir="auto">— Отец говорил, что однажды вы всё равно найдёте эту плёнку.</p><p id="b99e3045-1534-473d-808e-5bb423ced8e4" class="" dir="auto">Андрей повернулся к нему.</p><p id="19b27ee0-87d2-4b97-9b76-c4910ddb92eb" class="" dir="auto">— Почему он не рассказал мне раньше?</p><p id="93eab040-f318-4c2d-b452-9defcb28cf4c" class="" dir="auto">Николоз опустил глаза.</p><p id="d54ca295-5d5f-425e-95bd-a5af34db13cf" class="" dir="auto">— Потому что боялся признаться, что решил за вас.</p><p id="a3d129d9-94c4-4547-a2ca-5ddcdb40cae4" class="" dir="auto">Некоторое время Андрей молчал, затем сказал:</p><p id="7b69abd8-2ec9-4720-a46d-411e15c999bf" class="" dir="auto">— Он разрушил нам жизнь.</p><p id="2bdff12b-c504-41f3-9895-cc421222d563" class="" dir="auto">— Да.</p><p id="c3034f34-50f6-46bf-9044-4e95adc69593" class="" dir="auto">Ответ прозвучал так спокойно, что Андрей не нашёл, что возразить. В нём не было ни оправдания, ни попытки переложить ответственность на обстоятельства. Только признание того, что произошло.</p><p id="776af8b4-b3af-4905-89b2-32955d0dd55f" class="" dir="auto">Андрей посмотрел на Николоза.</p><p id="34f2c6e1-afb9-455d-b7ed-ac5ac71cc624" class="" dir="auto">— А Елена?</p><p id="f83a1a0c-2dca-4e89-8d14-387b95621f46" class="" dir="auto">Николоз достал ещё один лист бумаги.</p><p id="eba97df7-b06f-44c1-b8ec-bc696a7adbc4" class="" dir="auto">— Здесь её адрес.</p><p id="da55c2ba-439b-4bbf-a08a-85c8727ed5a2" class="" dir="auto">Андрей взял лист и посмотрел на него. В этот момент он впервые испугался по-настоящему. Пока Елена оставалась только воспоминанием, прошлое можно было считать завершённым, каким бы горьким оно ни было. Но если она жива, у прошлого вдруг появляется дверь, которую можно открыть, и Андрей не был уверен, готов ли он узнать, что находится за ней.</p><p id="93b644cd-2fd7-4e22-82f8-781e0e411d9b" class="" dir="auto">Елена жила недалеко от города.</p><p id="6c93786b-5304-40ca-8023-44cff1367bb5" class="" dir="auto">Андрей ехал туда почти час. Всю дорогу он думал о том, что скажет, когда увидит её. За сорок лет он придумал сотни таких разговоров: в одних обвинял её, в других прощал, в третьих просто молчал. Теперь, когда встреча стала возможной, ни один из придуманных разговоров не подходил.</p><p id="65db1b34-ae80-4995-9c04-870c9a30309a" class="" dir="auto">Дом оказался небольшим. Перед ним рос старый гранат, ветви которого почти касались крыши. Андрей остановился у калитки и уже собирался уйти, когда дверь открылась. На пороге стояла пожилая женщина. Андрей сначала увидел её глаза и сразу узнал Елену. Перед ним была уже не та девушка, которую он хранил в памяти все эти годы: седые волосы, изменившееся лицо, тонкие морщины возле глаз, но взгляд остался прежним.</p><p id="68a2786a-6807-4d38-a024-cd11bfaf2f5d" class="" dir="auto">— Андрей?</p><p id="b3c506a9-8508-4975-9445-9ff6e6f8f03c" class="" dir="auto">Он кивнул.</p><p id="019243ba-a9a4-475f-90da-9bf71b3ebca3" class="" dir="auto">Елена закрыла глаза, словно ей понадобилось мгновение, чтобы принять реальность.</p><p id="57c7a82f-208a-4d97-98a9-6f199add10c1" class="" dir="auto">— Я знала, что когда-нибудь это произойдёт.</p><p id="6ebdc6a9-6709-4be2-bb8a-c7635ba54cf9" class="" dir="auto">— А я не знал, что ты жива.</p><p id="0d835191-3941-4152-b6e7-3fea2a287593" class="" dir="auto">Она отступила, пропуская его в дом. В комнате было тихо. Елена поставила на стол две чашки чая, и некоторое время они просто смотрели друг на друга, словно каждому нужно было привыкнуть к тому, что прошлое вдруг оказалось живым человеком.</p><p id="0bffab4b-faf6-43dd-99e6-5796c7510b71" class="" dir="auto">— Я много раз представляла эту встречу, — сказала Елена. — И в каждой мы оставались молодыми.</p><p id="ffa86202-cec6-402f-bf55-c9b6d8a8a369" class="" dir="auto">Андрей впервые улыбнулся.</p><p id="25f0ba81-c72b-44fb-a69a-ff70fd39100d" class="" dir="auto">— Наверное, иначе мы бы не выдержали.</p><p id="9ba8e32f-9249-4d5e-9c68-254d9c5186c5" class="" dir="auto">Она рассказала, что после отъезда несколько раз возвращалась в Тбилиси, стояла возле «Аполлона», но не решалась войти. Писала Андрею письма и не отправляла.</p><p id="259bc028-7891-4821-867a-be7b07b71830" class="" dir="auto">— Почему?</p><p id="63b6bc79-a206-4952-8c3a-e8caf3612ca1" class="" dir="auto">— Боялась открыть дверь, если ты уже счастлив.</p><p id="99cd8583-30fe-4079-8027-55dda8533802" class="" dir="auto">— А ты была счастлива?</p><p id="cfa181a9-a0f3-4cb8-83c3-3bd5d286a157" class="" dir="auto">Елена задумалась.</p><p id="840fbdee-ac2b-4d66-9312-e2d8689dc33d" class="" dir="auto">— Иногда. А ты?</p><p id="adb6025b-1941-4999-baa8-aa2f08d8d69f" class="" dir="auto">— Я тоже.</p><p id="b1510836-bd2f-4267-bce4-ce796835c2f0" class="" dir="auto">Она достала из шкафа небольшую коробку с письмами.</p><p id="dd46763b-f6f6-4798-81e0-d85f2b67d6ac" class="" dir="auto">— Это тебе.</p><p id="c487a959-dd65-43ff-b382-9b4f6a0fef65" class="" dir="auto">— Все эти годы хранила?</p><p id="7d2fbc92-9aa3-4bc0-a7a0-833e1e9f8778" class="" dir="auto">— Да. Чтобы не получилось так, будто тебя никогда не было.</p><p id="2dccbd57-cca3-468d-81a1-968b1ed2dbe4" class="" dir="auto">Андрей опустил голову.</p><p id="22f0e0ff-8f10-41e5-ad1d-564b8e05381e" class="" dir="auto">— Я пытался убедить себя, что тебя никогда не было.</p><p id="40d413d2-34d6-40b6-8cd8-cc523f4e2490" class="" dir="auto">— Получилось?</p><p id="eca0a7ad-b871-4e7b-affa-d4b0488a1432" class="" dir="auto">— Нет.</p><p id="295e6bf9-6f15-40cd-8fa2-75c7ac7b8613" class="" dir="auto">Елена улыбнулась.</p><p id="ebdc2c08-b911-4dc4-a18a-ac596fe3cfbc" class="" dir="auto">— У меня тоже.</p><p id="947fd4b7-1d8f-48f7-b907-595de810c2fe" class="" dir="auto">Некоторое время они молчали, потом Андрей сказал:</p><p id="0fda4b88-dafe-4f28-a0e3-5eb5f5503e60" class="" dir="auto">— Я тебя ненавидел.</p><p id="c83b0610-5cc5-4817-816b-b624c5817495" class="" dir="auto">— Знаю.</p><p id="ce9eb630-aedc-40c2-8f21-1ddf0d3513ca" class="" dir="auto">— Потом перестал. Потом думал, что забыл.</p><p id="6f6cfdaa-5191-4eab-a997-fff5c3b97484" class="" dir="auto">Елена посмотрела ему в глаза.</p><p id="9f528a40-bde0-4182-aba9-2f0f639f2ed1" class="" dir="auto">— А теперь?</p><p id="0e95ccee-dfd4-4859-8b55-7f3a0f8182a2" class="" dir="auto">— Не забыл.</p><p id="3f156abd-8ced-47c2-8dca-cecf7c12777c" class="" dir="auto">Она подошла к окну.</p><p id="b3dbaca4-2f82-4bff-a63c-debcaa6e86d3" class="" dir="auto">— Я ушла потому, что любила тебя. Но испугалась и решила за тебя, что тебе будет лучше без меня.</p><p id="a0da6d2f-27d1-4f4e-9b8a-c945a094caeb" class="" dir="auto">— Ты могла мне сказать.</p><p id="8aa60007-d7c4-4aeb-81d0-18f22624547d" class="" dir="auto">— Могла.</p><p id="95157331-c523-4e32-9e34-26246d44c642" class="" dir="auto">— А если бы доверилась мне?</p><p id="d0addd58-2ea5-4746-a1c1-e0de64b6f2b5" class="" dir="auto">— Возможно, всё было бы иначе.</p><p id="842f49d7-b2af-45d3-9e06-e4149ea04006" class="" dir="auto">Андрей посмотрел на свои руки.</p><p id="fe4a0b42-5bc7-406b-8e14-3168da2b7c4d" class="" dir="auto">— Я тоже виноват. Я слишком легко поверил той записке. Был молод, был зол и решил, что уже всё понял. Искал тебя, но, наверное, недостаточно долго.</p><p id="051366f2-cc24-4348-97bd-ad30d3550f0a" class="" dir="auto">Елена села напротив.</p><p id="4ac4b679-f0a6-4202-83ac-433eb5d2c064" class="" dir="auto">— Мы оба были молоды. Мы просто не знали, как правильно.</p><p id="8c682c67-14ab-4829-9d90-f881f8a0793a" class="" dir="auto">Они говорили ещё долго, но не пытались пересказать друг другу сорок лет. У каждого была своя жизнь, свои люди, потери, радости и ошибки. Андрей вдруг понял, что всё это время хотел не только найти Елену, но и вернуть самого себя — того молодого человека, который когда-то сидел рядом с ней в «Аполлоне» и верил, что впереди бесконечность. Но тот человек давно исчез.</p><p id="f60c394f-e77f-4354-bd66-d6e6b1f4e61e" class="" dir="auto">Вернуть прошлое было невозможно. Можно было только перестать быть его пленником.</p><p id="85966ac0-9873-4e87-a45e-3a571de5875c" class="" dir="auto">— Знаешь, что самое странное? — сказал Андрей. — Я столько лет думал, что если встречу тебя, всё изменится.</p><p id="1b53a663-ddf1-46ac-9398-37cdaf010a5e" class="" dir="auto">— А теперь?</p><p id="5f141577-24f5-4e29-ba6c-b1a5e528c6c0" class="" dir="auto">— Теперь понимаю, что ничего менять не надо.</p><p id="eef9cabd-de8e-4f24-b1ad-6fca9398e60b" class="" dir="auto">Елена кивнула.</p><p id="fcda010b-360a-4f15-b7a5-4276458f0145" class="" dir="auto">— Наверное, мы встретились не для того, чтобы начать всё сначала, а чтобы перестать жить тем последним днём.</p><p id="37513749-c49d-464d-a6c1-1bad22b39a2f" class="" dir="auto">Андрей взял её за руку. В этом прикосновении не было обещания будущего и не было попытки вернуть молодость. Только признание того, что когда-то они действительно любили друг друга и что сорок лет не способны отменить этого.</p><p id="1d4f3689-aa55-4125-9e01-068984566949" class="" dir="auto">— Ты ждала меня?</p><p id="f96ffa96-5c13-45f7-9a93-449553b33972" class="" dir="auto">Елена задумалась.</p><p id="5baeca5a-0a08-4bfd-8faf-3547050dc7b5" class="" dir="auto">— Не совсем тебя. Я ждала дня, когда смогу перестать ждать.</p><p id="86d7e0d0-d969-4084-af63-de0c243011af" class="" dir="auto">— Спасибо, что ждала.</p><p id="8aa4b0f1-e86c-40d1-a91f-a24daa40d7cb" class="" dir="auto">— Спасибо, что пришёл.</p><p id="215b7e03-57de-4f97-99c7-25c723d73bf1" class="" dir="auto">Когда Андрей поднялся, Елена проводила его до двери. Они не обещали встретиться снова. Теперь в этом не было необходимости.</p><p id="e387edea-27be-427f-898f-87a4d7caef62" class="" dir="auto">На пороге Елена тихо сказала:</p><p id="ebd4c41e-113e-4985-a61e-5600ac1b2f97" class="" dir="auto">— Андрей, я действительно любила тебя.</p><p id="f5344d2a-47bb-42bd-9c94-a9fd3bdce027" class="" dir="auto">Он посмотрел на неё.</p><p id="fb558be4-3d69-4598-9ded-2b7965c1966f" class="" dir="auto">— Я знаю.</p><p id="a5043e99-10a8-462f-88c4-32705daa053f" class="" dir="auto">Он вышел за калитку, и впервые за сорок лет ни один из них не оглянулся.</p><p id="6072753e-6459-42e1-934b-3ccc5cd9e759" class="" dir="auto">Через несколько дней Андрей снова пришёл в «Аполлон». Кинотеатр уже почти опустел: в зале снимали старые кресла, стены готовили к ремонту, и казалось, будто здание медленно стирало собственную память. Андрей попросил разрешения включить проектор, и ему позволили. Он поставил плёнку № 17, и на экране вновь появился молодой Тбилиси, молодой Андрей, молодая Елена — их жизнь, которой больше не существовало, но которая однажды была настоящей. Андрей смотрел на неё уже иначе. Раньше он пытался удержать эти изображения, словно в них ещё оставалась возможность вернуться. Теперь он просто смотрел и принимал то, что видит.</p><p id="ad4a06e4-1dad-40c9-8960-97467c83402f" class="" dir="auto">На экране появилась последняя запись.</p><p id="1372d728-0337-4570-a38f-70e33c406c8e" class="" dir="auto">Елена смотрела прямо в объектив.</p><p id="2ff53200-2278-48f1-9b65-b2ec8fdf66fc" class="" dir="auto">— Теперь ты знаешь всё.</p><p id="b032f37f-0320-4cdf-b997-5fb18a0bc4fe" class="" dir="auto">Андрей сидел в последнем ряду и долго смотрел на экран. За стеклом проектора ровно двигалась плёнка, будто сама машина не понимала, что её время тоже заканчивается. Он вспомнил девушку, которая когда-то сидела рядом с ним в этом же зале, вспомнил записку, годы злости, собственное одиночество, старую коробку, дорогу к дому Елены и её седые волосы. Всё это оказалось одной историей, которую он сорок лет рассказывал себе неправильно.</p><p id="2329bccb-70c6-45a4-9870-a3d1f5b93a72" class="" dir="auto">Он тихо сказал:</p><p id="42989cac-4025-4ef9-baf5-f2df9247e539" class="" dir="auto">— Нет. Но теперь я знаю главное.</p><p id="e3794c33-4d6b-48b7-b8f7-08b4cfb7ef6a" class="" dir="auto">Проектор продолжал работать ещё несколько секунд, затем плёнка закончилась, и луч света исчез. Зал погрузился в темноту.</p><p id="b88400c2-1681-4e6a-a8c3-dc999e8c23e3" class="" dir="auto">Андрей поднялся и вышел.</p><p id="24918447-101b-4877-9aad-793b61eedac7" class="" dir="auto">На улице уже занимался рассвет. Тбилиси просыпался медленно, как человек, которому приснилась старая жизнь и который не сразу понял, что сон закончился. Где-то открылась первая дверь, далеко проехала машина, над крышами посветлело небо. Андрей пошёл по пустой улице, не пытаясь больше вернуть то, что осталось в прошлом. Впервые за много лет ему не нужно было искать ответ, потому что он понял: прошлое не обязано возвращаться, чтобы быть прощённым, а любовь не обязана продолжаться, чтобы оказаться настоящей.</p><p id="b6235ede-88ee-4afc-829a-2111fc54df20" class="" dir="auto">Он шёл вперёд, оставляя за спиной старый кинотеатр, старую плёнку и ту жизнь, которую когда-то считал потерянной. Теперь он знал, что она не была потеряна. Она просто закончилась тогда, когда должна была закончиться, а ему потребовалось сорок лет, чтобы перестать ждать другого финала.</p><p id="15e5c5ab-3821-4dbf-b176-8321144ba804" class="" dir="auto">Потому что фильм закончился.</p><p id="949d9948-3079-4b34-ac91-dc99c849819f" class="" dir="auto">А зритель наконец вышел из зала.</p><h2 id="9ce98519-be34-4ad8-a356-348b2a1649f6" class="" dir="auto">🧭 Навигация по литературному наследию</h2><ul id="a075fbe9-e7b3-4fa6-b07a-6e16bcf19a04" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A0%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B7%D1%8B%20%D0%B8%20%D0%BC%D0%B0%D0%BB%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B7%D0%B0%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%203fed1b19e67b81a9a6aad52c0bdf0887.html" data-notion-page-id="3fed1b19-e67b-81a9-a6aa-d52c0bdf0887" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📖"></span>Рассказы и малая проза — каталог</a></li></ul><ul id="1f5545dc-d8ff-4c4a-a9b0-f3c4f911745d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D1%8E%203fdd1b19e67b814f99c9f977cfe74739.html" data-notion-page-id="3fdd1b19-e67b-814f-99c9-f977cfe74739" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📚"></span>Навигация по литературному наследию</a></li></ul><ul id="648fcd93-726d-4664-be8c-b68b177f024a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90%203dad1b19e67b81578b4ecbc9ca193ed7.html" data-notion-page-id="3dad1b19-e67b-8157-8b4e-cbc9ca193ed7" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🏛️"></span>ЗОЛОТОЙ ФОНД SE — НАСЛЕДИЕ САМСОНА</a></li></ul><ul id="736ec3dc-2930-4721-852a-91a43127c6c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://app.notion.com/p/Literature-38bd1b19e67b80e6b029dcce9cb50ca1?pvs=21" data-notion-page-id="38bd1b19-e67b-80e6-b029-dcce9cb50ca1" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">📚 Literature (Литература)</a></li></ul><ul id="13a904b4-15ef-4d36-923f-7006aba73d1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../../SAMSON%20ECOSYSTEM%20(SE)%2038bd1b19e67b80e8ab68c30f66c45b46.html" data-notion-page-id="38bd1b19-e67b-80e8-ab68-c30f66c45b46" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧠"></span>SAMSON ECOSYSTEM (SE)</a></li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

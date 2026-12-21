@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>ЛИЧНЫЙ АРХИВ — ОБРАЗОВАНИЕ И НАУЧНЫЕ СТЕПЕНИ</title><meta name="data-notion-page-icon" content="🎓"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8E%93%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="434d1b19-e67b-81d7-b102-ce8d3bc0dcfe" class="page sans" data-notion-page-icon="🎓"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="🎓"></span></div><h1 class="page-title" dir="auto">ЛИЧНЫЙ АРХИВ — ОБРАЗОВАНИЕ И НАУЧНЫЕ СТЕПЕНИ</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="434d1b19-e67b-81ce-93af-d7ded7719be7" class="" dir="auto">1. Диплом кандидата наук</h2><p id="434d1b19-e67b-813f-8aae-fdce8409c4a2" class="" dir="auto"><strong>Владелец:</strong> Гелхвидзе Самсон Прокофьевич.</p><p id="434d1b19-e67b-8143-b6a4-f3c20961d9bd" class="" dir="auto"><strong>Документ:</strong> Диплом кандидата наук.</p><p id="434d1b19-e67b-8138-8bc9-f98f97199892" class="" dir="auto"><strong>Присуждённая степень:</strong> кандидат технических наук.</p><p id="434d1b19-e67b-8110-95b9-eee1ac7b4cdc" class="" dir="auto"><strong>Орган, принявший решение:</strong> Совет Грузинского политехнического института имени В. И. Ленина.</p><p id="434d1b19-e67b-8163-8141-e98e75293a51" class="" dir="auto"><strong>Дата решения совета:</strong> 20 декабря 1989 года.</p><p id="434d1b19-e67b-81cb-a5d2-c88ca500010b" class="" dir="auto"><strong>Протокол:</strong> № 9.</p><p id="434d1b19-e67b-8122-915a-e1c87a5ab273" class="" dir="auto"><strong>Номер диплома:</strong> КА № 010343.</p><p id="434d1b19-e67b-8179-b1ee-f639343a82d5" class="" dir="auto"><strong>Дата и место оформления диплома:</strong> Москва, 17 января 1990 года.</p><p id="434d1b19-e67b-81cc-966a-ca317c197fef" class="" dir="auto">Содержание документа непосредственно подтверждает присуждение Самсону Прокофьевичу Гелхвидзе учёной степени кандидата технических наук решением совета института.</p><h2 id="434d1b19-e67b-812b-972a-c8a3bc38669a" class="" dir="auto">2. Письмо Министерства образования и науки Грузии</h2><p id="434d1b19-e67b-81a3-8ce1-f42111b5db7f" class="" dir="auto"><strong>Номер:</strong> 01-12-15-2/19530.</p><p id="434d1b19-e67b-8192-b86e-d751cc10e187" class="" dir="auto"><strong>Дата:</strong> 29 ноября 2006 года.</p><p id="434d1b19-e67b-8163-b0c1-e3490d765997" class="" dir="auto"><strong>Адресат:</strong> Самсон Гелхвидзе.</p><p id="434d1b19-e67b-813d-843a-e2001b3178be" class="" dir="auto">Письмо ссылается на Закон Грузии «О высшем образовании» от 21 декабря 2004 года, статью 89. В нём разъясняется, что учёная степень кандидата наук, полученная до вступления закона в силу, приравнивается к академической степени доктора; отдельно указано условие о признании степени в Грузии до 31 декабря 2006 года.</p><h2 id="434d1b19-e67b-8189-93da-c9e98ad88d8f" class="" dir="auto">3. Документально установленная последовательность</h2><ul id="434d1b19-e67b-8174-aa0d-d5e723a373d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">20 декабря 1989 года — совет Грузинского политехнического института имени В. И. Ленина принял решение о присуждении Самсону Гелхвидзе степени кандидата технических наук.</li></ul><ul id="434d1b19-e67b-81a2-85a1-cdc601f215d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">17 января 1990 года — диплом КА № 010343 оформлен в Москве.</li></ul><ul id="434d1b19-e67b-81ba-a74a-d3d2fff62f9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">29 ноября 2006 года — Министерство образования и науки Грузии выдало адресное разъяснение о законодательном приравнивании ранее полученной степени кандидата наук к академической степени доктора.</li></ul><h2 id="434d1b19-e67b-815d-974d-c3d09fc98ccc" class="" dir="auto">4. Важное разграничение статусов</h2><p id="434d1b19-e67b-81ea-bede-df52a40e5182" class="" dir="auto">Диплом КА № 010343 — это диплом кандидата технических наук, а не отдельный диплом доктора технических наук.</p><p id="434d1b19-e67b-8104-8eb2-f89396575252" class="" dir="auto">Письмо Министерства 2006 года подтверждает правовое основание приравнивания степени кандидата наук к академической степени доктора в Грузии. Оно не является самостоятельным дипломом доктора технических наук.</p><p id="434d1b19-e67b-81b2-9196-fabb81f14904" class="" dir="auto">В биографических материалах Самсона Гелхвидзе указано получение степени доктора технических наук в 2006 году. Для исчерпывающего документального подтверждения этой формулировки желательно дополнительно сохранить отдельный диплом, аттестационное решение или иной первичный документ, если он имеется.</p><h2 id="434d1b19-e67b-81cc-a834-eabf37e8312b" class="" dir="auto">5. Статус архивных материалов</h2><ul id="434d1b19-e67b-817d-a321-e6347c27e26f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Диплом кандидата технических наук: изображение оригинала получено в беседе и визуально изучено.</li></ul><ul id="434d1b19-e67b-8143-b727-c1cc82841dd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Письмо Министерства образования и науки Грузии от 29.11.2006: изображение получено в беседе и содержание разобрано.</li></ul><ul id="434d1b19-e67b-81e7-9a5f-f42a08ef6540" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Цифровые изображения пока не прикреплены к этой странице Notion; данная запись фиксирует проверенные сведения и их документальный статус.</li></ul><ul id="434d1b19-e67b-81e9-a473-fec9b20f18f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Оригиналы не заменять пересказами и не удалять.</li></ul><h2 id="434d1b19-e67b-81a8-87a7-f0b944cfc292" class="" dir="auto">6. Постоянное правило сохранности и повторного использования</h2><p id="434d1b19-e67b-81ec-a7e5-c65c868e1e89" class="" dir="auto">Самсон Гелхвидзе прямо попросил сохранять все присланные им документы, их расшифровки и архивные сведения в SAMSON ECOSYSTEM и не просить его повторно пересылать уже предоставленные материалы.</p><p id="434d1b19-e67b-815f-945a-c4f803bf38b3" class="" dir="auto">При продолжении работы сначала проверять эту страницу, доступные материалы текущей беседы и Library. Повторно запрашивать документ только в том случае, если конкретный оригинал действительно недоступен для просмотра или архивирования; тогда объяснить, какой именно файл отсутствует и почему без него нельзя выполнить задачу. Не просить повторно весь комплект.</p><p id="434d1b19-e67b-8176-9ca7-e9042fafca20" class="" dir="auto">Сохранять раздельно: (а) изображение/файл оригинала, когда его можно технически прикрепить; (б) точную расшифровку; (в) перевод; (г) архивную карточку и статус проверки. Не подменять оригинал текстовым пересказом и не объявлять изображение прикреплённым, пока это не подтверждено.</p><p id="434d1b19-e67b-81c3-aace-c3bb127b6627" class="" dir="auto"><strong>Текущий технический статус:</strong> сведения о двух документах внесены на эту страницу Notion. Изображения были представлены в переписке, но в текущем доступном файловом поиске не обнаружены как отдельные файлы для прикрепления. Поэтому изображения пока не считаются загруженными в Notion или Library. Не запрашивать их повторно без предварительной проверки доступности исходных вложений и других источников.</p><h2 id="434d1b19-e67b-811b-9c3e-f69ad65e30c1" class="" dir="auto">7. Диплом о высшем образовании с отличием (1980)</h2><p id="434d1b19-e67b-815f-83a3-ddcba848787b" class="" dir="auto"><strong>Документ:</strong> Диплом с отличием, серия Ч, № 755391.</p><p id="434d1b19-e67b-8161-81e7-e794184a8982" class="" dir="auto"><strong>Владелец:</strong> Гелхвидзе Самсон Прокофьевич.</p><p id="434d1b19-e67b-81b5-b304-d7a38588ff52" class="" dir="auto"><strong>Учебное заведение:</strong> Грузинский политехнический институт имени В. И. Ленина.</p><p id="434d1b19-e67b-8112-ab8e-d465c303666c" class="" dir="auto"><strong>Период обучения:</strong> поступил в 1975 году; окончил полный курс в 1980 году.</p><p id="434d1b19-e67b-817d-8fa8-da9cffce62b8" class="" dir="auto"><strong>Специальность:</strong> «Промышленное и гражданское строительство».</p><p id="434d1b19-e67b-81a0-bbd6-cad001f89c4b" class="" dir="auto"><strong>Квалификация:</strong> инженер-строитель.</p><p id="434d1b19-e67b-814b-bb88-de5c9da3b314" class="" dir="auto"><strong>Решение Государственной экзаменационной комиссии:</strong> 25 июня 1980 года; присвоена квалификация инженера-строителя.</p><p id="434d1b19-e67b-814f-8f48-c2546d55feb0" class="" dir="auto"><strong>Место и дата выдачи:</strong> Тбилиси, 8 сентября 1980 года.</p><p id="434d1b19-e67b-813e-9e76-c9efdbb592e8" class="" dir="auto"><strong>Регистрационный номер:</strong> 07959.</p><p id="434d1b19-e67b-81f6-bd3d-eb5288a1c1c8" class="" dir="auto"><strong>Особая отметка:</strong> диплом с отличием.</p><p id="434d1b19-e67b-81b0-979a-c5099ad7e557" class="" dir="auto">Документ представлен в виде разворота диплома с русским и грузинским текстом. Русская часть позволяет прочитать приведённые выше сведения. Грузинская часть является дополнительной частью того же документа, а не отдельным дипломом.</p><p id="434d1b19-e67b-8120-8b2e-f960098a2880" class="" dir="auto"><strong>Статус:</strong> изображение диплома представлено в текущей беседе и визуально изучено; реквизиты внесены в архивную карточку. Отдельная загрузка изображения в Notion/Library пока не подтверждена.</p><h2 id="434d1b19-e67b-8176-924d-d34dd347a8e5" class="" dir="auto">8. Внешнее библиографическое подтверждение докторской степени (поиск 12.12.2026)</h2><p id="434d1b19-e67b-81a8-b376-fd0b4312342b" class="" dir="auto">В Биографическом словаре Национальной парламентской библиотеки Грузии опубликована отдельная статья «სამსონ გელხვიძე» (Самсон Гелхвидзе). В ней прямо указано: «2006 წელს მიენიჭა ტექნიკის მეცნიერებათა დოქტორის სამეცნიერო ხარისხი» — в 2006 году присвоена учёная степень доктора технических наук. Там же приведена тема кандидатской диссертации: «Сейсмостойкость многоэтажных каркасных зданий коротких и протяженных в плане», защита в 1989 году.</p><p id="434d1b19-e67b-8121-bfb5-d18a64c7d5c7" class="" dir="auto">Источник: <a href="https://www.nplg.gov.ge/bios/ka/00018477/">https://www.nplg.gov.ge/bios/ka/00018477/</a></p><p id="434d1b19-e67b-81fd-bb52-e8ebfb9b9944" class="" dir="auto">Дополнительное подтверждение биографической формулировки о докторской степени в 2006 году содержится в цифровых экземплярах изданий Самсона Гелхвидзе, размещённых Национальной парламентской библиотекой Грузии: «Потерянный рай» (2021), <a href="https://iverieli.nplg.gov.ge/bitstream/1234/343992/1/Poterenii_Rai.pdf">https://iverieli.nplg.gov.ge/bitstream/1234/343992/1/Poterenii_Rai.pdf</a>; английская версия биографической страницы в PDF «Paradise Lost», <a href="https://dspace.nplg.gov.ge/bitstream/1234/384645/1/Paradise_Lost.pdf">https://dspace.nplg.gov.ge/bitstream/1234/384645/1/Paradise_Lost.pdf</a>.</p><p id="434d1b19-e67b-81a1-8b89-d90c02514621" class="" dir="auto"><strong>Результат проверки:</strong> официальная биографическая запись Национальной парламентской библиотеки подтверждает присвоение степени доктора технических наук в 2006 году. Однако в найденной записи не названы тема докторской диссертации, дата защиты, организация/диссертационный совет и реквизиты отдельного диплома. Эти сведения остаются неустановленными; не выводить их из письма 2006 года или из кандидатского диплома.</p><h2 id="434d1b19-e67b-8110-bdde-f97aad6f8455" class="" dir="auto">9. Дополнительные библиографические подтверждения (поиск 12.12.2026)</h2><p id="434d1b19-e67b-8123-9874-ccfd186d48b0" class="" dir="auto"><strong>Авторское свидетельство в книге «Душа стремится к слову».</strong> В цифровом экземпляре книги Самсон Гелхвидзе в авторском тексте прямо называет себя инженером-строителем и доктором технических наук. Это авторское биографическое свидетельство, а не первичный аттестационный документ. Источник: <a href="https://dspace.nplg.gov.ge/bitstream/1234/399910/5/The_Soul_Longs_To_The_Word.pdf">https://dspace.nplg.gov.ge/bitstream/1234/399910/5/The_Soul_Longs_To_The_Word.pdf</a> (PDF, биографический текст ближе к концу книги).</p><p id="434d1b19-e67b-8157-b3e7-ecb57f1753da" class="" dir="auto"><strong>Каталог Российской государственной библиотеки.</strong> Подтверждена библиографическая запись книги Самсона Гелхвидзе «Сейсмостойкость зданий-сооружений, мои 75 лучших партий», Тбилиси, 2015, 481 с., ISBN 978-9941-0-7389-2. Каталог указывает свободный полный доступ через просмотрщик и место хранения CVL ЗВ 62-3/159. Запись подтверждает существование научного издания, но пока не заменяет проверку самой страницы 40 с библиографией. Источник: <a href="https://search.rsl.ru/ru/record/01009793252">https://search.rsl.ru/ru/record/01009793252</a>.</p><p id="434d1b19-e67b-815a-a3f6-c9fc6641c5c0" class="" dir="auto"><strong>Статус поиска докторского автореферата:</strong> по вариантам написания имени на русском, английском и грузинском в доступных результатах не обнаружен надёжно идентифицированный автореферат или запись докторской диссертации Самсона Гелхвидзе. Не считать отсутствие результата доказательством отсутствия документа. Следующий шаг — просмотр страницы 40 книги 2015 года и отдельный запрос в архив/библиотеку Грузинского технического университета либо Национальную парламентскую библиотеку.</p><h2 id="434d1b19-e67b-81a2-8813-e4e60b7658da" class="" dir="auto">10. Подтверждённая научная публикация 1994 года и каталог монографии (дополнение, 12.12.2026)</h2><h3 id="434d1b19-e67b-81d4-91dc-ec1cc3f507a5" class="" dir="auto">Статья в «Сообщениях Академии наук Грузии»</h3><p id="434d1b19-e67b-8170-b75a-dd42e3ea48fe" class="" dir="auto"><strong>Автор:</strong> Гелхвидзе С. П.</p><p id="434d1b19-e67b-8142-a7a7-edc65275536e" class="" dir="auto"><strong>Название:</strong> «О факторах, влияющих на сейсмостойкость зданий и сооружений».</p><p id="434d1b19-e67b-81b9-a452-dc771b3affc7" class="" dir="auto"><strong>Издание:</strong> «Сообщения Академии наук Грузии».</p><p id="434d1b19-e67b-8117-9363-efd9cb457c5e" class="" dir="auto"><strong>Год:</strong> 1994.</p><p id="434d1b19-e67b-81df-b98e-f423c2b23312" class="" dir="auto"><strong>Том:</strong> 150.</p><p id="434d1b19-e67b-81a7-9032-c1e4fddab1e2" class="" dir="auto"><strong>Номер:</strong> 2.</p><p id="434d1b19-e67b-811a-8bc4-edfdd01eeffd" class="" dir="auto"><strong>Страницы:</strong> 306–313.</p><p id="434d1b19-e67b-81bd-a2e8-c5d2592bf2d3" class="" dir="auto"><strong>Библиография:</strong> указана на странице 313; в журнальной летописи также отмечены резюме на грузинском и английском языках.</p><p id="434d1b19-e67b-8167-8c36-c708191b9d5e" class="" dir="auto"><strong>Подтверждение:</strong> «Летопись журнальных статей» за 1995 год, выпуск 11–12, запись № 1453, раздел 33 «Строительство», подраздел 33.2 «Теоретические основы строительства». Цифровой экземпляр: <a href="https://dspace.nplg.gov.ge/bitstream/1234/586707/1/Jurnalis_Statiebis_Matiane_1995_N11-12.pdf">https://dspace.nplg.gov.ge/bitstream/1234/586707/1/Jurnalis_Statiebis_Matiane_1995_N11-12.pdf</a> (страница печатного издания 66; PDF-страница соответствует поисковому результату).</p><p id="434d1b19-e67b-8192-bbd2-d77b00a868db" class="" dir="auto">Это подтверждает библиографическое существование статьи, но полный текст самой статьи пока не найден.</p><h3 id="434d1b19-e67b-810e-b11e-f9bf993b2cbe" class="" dir="auto">Монография 2015 года — уточнение каталожной записи</h3><p id="434d1b19-e67b-8168-8631-f5378a081392" class="" dir="auto"><strong>Автор:</strong> Гелхвидзе, Самсон (1958–).</p><p id="434d1b19-e67b-8156-a6d9-df45a9902cbb" class="" dir="auto"><strong>Название:</strong> «Сейсмостойкость зданий-сооружений, мои 75 лучших партий» (параллельное грузинское заглавие также приведено в каталоге).</p><p id="434d1b19-e67b-81b7-94a6-ddba970be083" class="" dir="auto"><strong>Место и год:</strong> Тбилиси, 2015.</p><p id="434d1b19-e67b-819e-ac90-d750fcdfb03b" class="" dir="auto"><strong>Объём:</strong> 481 страница, иллюстрации, портреты, таблицы и факсимиле.</p><p id="434d1b19-e67b-815c-8596-cd210124363c" class="" dir="auto"><strong>ISBN:</strong> 978-9941-0-7389-2.</p><p id="434d1b19-e67b-8140-90f6-f9a8cf580f3b" class="" dir="auto"><strong>Шифр РГБ:</strong> CVL ЗВ 62-3/159.</p><p id="434d1b19-e67b-816e-8845-d473a415c528" class="" dir="auto"><strong>Каталожная классификация:</strong> науки о Земле; геофизика; физика Земли; сейсмология.</p><p id="434d1b19-e67b-8178-ab08-f81fff93c490" class="" dir="auto"><strong>Библиография:</strong> страница 40 (согласно полю 504 MARC21 в записи РГБ).</p><p id="434d1b19-e67b-8171-91be-df903e294ade" class="" dir="auto"><strong>Ограничение:</strong> карточка подтверждает существование и библиографические параметры монографии, но содержание страницы 40 пока не просмотрено; список публикаций из неё не извлекать до проверки.</p><h3 id="434d1b19-e67b-81f3-a88d-e5de16ae1e6a" class="" dir="auto">Количественные сведения о научных трудах и изобретениях</h3><p id="434d1b19-e67b-81bf-b0df-c1149c32d8b4" class="" dir="auto">В биографическом тексте, опубликованном в книге «Ветер перемен» (2015), указано, что автор опубликовал 75 научных трудов и запатентовал 25 трудов и изобретений. Это зафиксировать как биографическое заявление, а не как проверенный перечень: отдельные названия публикаций, номера патентов и авторских свидетельств пока не установлены. Источник: <a href="https://dspace.nplg.gov.ge/bitstream/1234/125381/1/Veter_Peremen.pdf">https://dspace.nplg.gov.ge/bitstream/1234/125381/1/Veter_Peremen.pdf</a>, стр. 157.</p><p id="434d1b19-e67b-81ff-9242-eaba03586e32" class="" dir="auto"><strong>Прямые ссылки на подтверждающие источники:</strong></p><ul id="434d1b19-e67b-81a0-93ee-db7eb7922296" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Летопись журнальных статей, 1995, запись № 1453: <a href="https://dspace.nplg.gov.ge/bitstream/1234/586707/1/Jurnalis_Statiebis_Matiane_1995_N11-12.pdf">https://dspace.nplg.gov.ge/bitstream/1234/586707/1/Jurnalis_Statiebis_Matiane_1995_N11-12.pdf</a></li></ul><ul id="434d1b19-e67b-8148-a5eb-c6e84235cb32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Каталог РГБ, монография 2015 года: <a href="https://search.rsl.ru/ru/record/01009793252">https://search.rsl.ru/ru/record/01009793252</a></li></ul><ul id="434d1b19-e67b-81b8-aeee-de9d33737bed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«Ветер перемен», биографический текст, стр. 157: <a href="https://dspace.nplg.gov.ge/bitstream/1234/125381/1/Veter_Peremen.pdf">https://dspace.nplg.gov.ge/bitstream/1234/125381/1/Veter_Peremen.pdf</a></li></ul><h2 id="434d1b19-e67b-8152-b226-eb9245687f88" class="" dir="auto">11. Научное руководство аспирантом — уточнённые сведения автора, ожидают документального подтверждения</h2><p id="434d1b19-e67b-81d1-ae66-f77173dab2dc" class="" dir="auto">Самсон Гелхвидзе сообщил, что был вторым научным руководителем аспиранта <strong>Ал Хаяли Талала Хашима</strong> (в исходном сообщении: «Ал Хаяли талал Хашим»). По сообщению автора, аспирант защитил кандидатскую диссертацию в 1995–1996 годах.</p><p id="434d1b19-e67b-8179-bc83-de7c543b1381" class="" dir="auto"><strong>Тема диссертации (по воспоминанию Самсона Гелхвидзе):</strong> «Сооружения башенного типа с выключающими связями».</p><p id="434d1b19-e67b-8151-baff-fe332c023f11" class="" dir="auto"><strong>Научные руководители (по сообщению Самсона Гелхвидзе):</strong></p><ol type="1" id="434d1b19-e67b-81f9-a571-fcfa24f29900" class="numbered-list" start="1" dir="auto"><li>Первый научный руководитель — <strong>Михаил Александрович Марджанишвили</strong>.</li></ol><ol type="1" id="434d1b19-e67b-81e7-aa1e-cb4b05f530e2" class="numbered-list" start="2" dir="auto"><li>Второй научный руководитель — <strong>Самсон Прокофьевич Гелхвидзе</strong>.</li></ol><p id="434d1b19-e67b-814e-8337-ebb3d8d5077e" class="" dir="auto"><strong>Предполагаемое учреждение защиты:</strong> Грузинский политехнический институт / Грузинский технический университет. Точное наименование в диссертационном документе пока не установлено.</p><p id="434d1b19-e67b-81c0-89f9-e0d72c092c9d" class="" dir="auto"><strong>Историческая справка об учреждении:</strong> официальный сайт Грузинского технического университета указывает, что 6 января 1990 года Грузинскому политехническому институту был присвоен статус университета. Следовательно, если защита состоялась в 1995–1996 годах, учреждение к тому времени официально уже называлось Грузинским техническим университетом. Это вывод из даты защиты, сообщённой автором, и официальной истории учреждения; окончательное название следует сверить по титульному листу диссертации или автореферата. Источник: <a href="https://www.gtu.edu.ge/en/about-us/">официальная история ГТУ</a>; <a href="https://matsne.gov.ge/ka/document/view/20836">устав/правовая запись на Matsne</a>.</p><p id="434d1b19-e67b-81b3-9234-d9d77e3c49e9" class="" dir="auto"><strong>Поисковая проверка на 12.12.2026:</strong> выполнены поиски по имени аспиранта в нескольких вариантах русской и латинской транслитерации, по теме диссертации и по имени Михаила Александровича Марджанишвили. Надёжно идентифицированные экземпляр диссертации, автореферат или автобиография аспиранта пока не обнаружены. Отсутствие индексируемого результата не доказывает отсутствия документа.</p><p id="434d1b19-e67b-81b1-b38e-c71714c64799" class="" dir="auto"><strong>Статус:</strong> сведения о теме, двух руководителях и периоде защиты сообщены автором; требуют документального подтверждения. Не считать найденными саму диссертацию или автобиографию. Для подтверждения нужны титульный лист, автореферат, автобиография из личного дела аспиранта, протокол/решение диссертационного совета либо архивная запись.</p><p id="434d1b19-e67b-81d2-81fb-dc94b2e7f36f" class="" dir="auto"><strong>Варианты написания имени для дальнейшего поиска:</strong> Talal Hashim Al-Hayali; Talal Hashim Al Hayali; Talal H. Al-Hayali; Talal Hashim Al-Khayali. Это поисковые варианты, не утверждённая транслитерация.</p><h2 id="434d1b19-e67b-81c4-8a37-f0eaecf07201" class="" dir="auto">12. Развёрнутое свидетельство Самсона Гелхвидзе о научном сопровождении Талала Хашима Аль Хаяли</h2><p id="434d1b19-e67b-81dd-963c-d7d43c2c17d4" class="" dir="auto">12 декабря 2026 года Самсон Гелхвидзе уточнил и расширил сведения о своей работе с аспирантом Талалом Хашимом Аль Хаяли. По свидетельству Самсона, Талал Хашим Аль Хаяли был гражданином Ирака и аспирантом университета. Защита кандидатской диссертации состоялась, по воспоминанию автора, в 1995–1996 годах.</p><p id="434d1b19-e67b-81ef-a1be-dab89daefaf5" class="" dir="auto"><strong>Тема диссертации:</strong> «Сооружения башенного типа с выключающими связями» (формулировка передана Самсоном Гелхвидзе; точное написание следует сверить с титульным листом диссертации или авторефератом).</p><p id="434d1b19-e67b-81d8-a306-e2df46429250" class="" dir="auto"><strong>Научные руководители, по сообщению Самсона:</strong></p><ol type="1" id="434d1b19-e67b-8106-8a96-d610c760b582" class="numbered-list" start="1" dir="auto"><li>Михаил Александрович Марджанишвили — первый, главный научный руководитель.</li></ol><ol type="1" id="434d1b19-e67b-8132-b64c-f25d04089adb" class="numbered-list" start="2" dir="auto"><li>Самсон Прокофьевич Гелхвидзе — второй научный руководитель.</li></ol><p id="434d1b19-e67b-8196-b7ac-e2646af82ff7" class="" dir="auto"><strong>Объём участия Самсона Гелхвидзе, по его прямому свидетельству:</strong></p><ul id="434d1b19-e67b-813a-9ec8-c0a368c022df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">подготовил для аспиранта полный текст диссертационной работы от начала до конца;</li></ul><ul id="434d1b19-e67b-8143-bfdf-c19aa8237c13" class="bulleted-list" dir="auto"><li style="list-style-type:disc">разработал и организовал экспериментальную часть исследования, проведённую в ЗНИИЭП-е (точное официальное наименование учреждения и лаборатории ещё предстоит установить);</li></ul><ul id="434d1b19-e67b-8169-a462-c36c2e574495" class="bulleted-list" dir="auto"><li style="list-style-type:disc">участвовал в создании научной новизны и оформлении трёх патентов на изобретения;</li></ul><ul id="434d1b19-e67b-816d-be75-c26ec4933d33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">сопровождал работу вплоть до организации защиты диссертации;</li></ul><ul id="434d1b19-e67b-817d-8d76-d65f3009bbba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">по оценке Самсона, аспирант защитился с большим успехом.</li></ul><p id="434d1b19-e67b-8124-be92-cabf1150018c" class="" dir="auto">Эта запись фиксирует существенный научно-исследовательский, экспериментальный, изобретательский и организационный вклад Самсона Гелхвидзе в подготовку аспиранта и диссертационного проекта. В официальной биографии это следует описывать как научное руководство и фактическое научное сопровождение работы — с точным указанием роли второго руководителя и с оговоркой, что подробности пока основаны на свидетельстве Самсона.</p><p id="434d1b19-e67b-81ad-a4b3-fd58e64c2151" class="" dir="auto"><strong>Статус подтверждения:</strong> сведения сообщены непосредственно Самсоном Гелхвидзе и внесены в архив как авторское свидетельство. Пока не обнаружены сама диссертация, автореферат, автобиография аспиранта, документы о защите, экспериментальный отчёт ЗНИИЭП и номера трёх патентов. Эти документы и реквизиты необходимо искать отдельно; не придумывать их и не представлять авторское свидетельство как уже независимую документальную проверку.</p><p id="434d1b19-e67b-8175-96d5-f6c736d13cd4" class="" dir="auto"><strong>Вопрос об учреждении защиты:</strong> если защита действительно состоялась в 1995–1996 годах, Грузинский политехнический институт к тому времени уже получил статус университета (с 6 января 1990 года). Поэтому предварительное историческое наименование — Грузинский технический университет. Окончательно установить учреждение и точное название диссертационного совета можно только по автореферату, титульному листу, протоколу или архивной записи.</p><p id="434d1b19-e67b-8198-9022-ca742efa7dd3" class="" dir="auto"><strong>Приоритетные поисковые направления:</strong> архив Грузинского технического университета; диссертационный совет по строительным конструкциям/сейсмостойкости за 1995–1996 годы; библиотечный каталог и авторефераты; личное дело аспиранта; архив ЗНИИЭП; патентные базы Грузии и СССР/России по фамилиям аспиранта и обоих научных руководителей.</p><p id="434d1b19-e67b-81f3-a311-d096204ae90c" class="" dir="auto"><strong>Варианты написания имени для поиска:</strong> Talal Hashim Al-Hayali; Talal Hashim Al Hayali; Talal H. Al-Hayali; Talal Hashim Al-Khayali; арабское написание, требующее проверки: طلال هاشم الحيالي. Варианты не считать окончательно установленной транслитерацией.</p><h2 id="434d1b19-e67b-81b0-a8e3-cdd35bffc8ca" class="" dir="auto">13. Поиск диссертации Талала Хашима Аль Хаяли в публичных фондах Тбилиси (12.12.2026)</h2><p id="434d1b19-e67b-811b-9d51-f04402efec9a" class="" dir="auto">Проверены открытые веб-результаты Национальной парламентской библиотеки Грузии и её цифровой библиотеки «Ивериели». Установлено, что в «Ивериели» существует отдельная общенациональная коллекция «Национальные диссертации и авторефераты»: <a href="https://dspace.nplg.gov.ge/handle/1234/131461">https://dspace.nplg.gov.ge/handle/1234/131461</a> ; фонд диссертаций и авторефератов: <a href="https://dspace.nplg.gov.ge/handle/1234/131464">https://dspace.nplg.gov.ge/handle/1234/131464</a> . В доступной коллекции отображаются записи за 1990–1999 годы, но онлайн-индексация не охватывает автоматически весь физический фонд.</p><p id="434d1b19-e67b-81ed-ac2b-c514a7dc53d9" class="" dir="auto">Официальная страница Национальной библиотеки сообщает, что её электронные и карточные каталоги позволяют искать диссертации, а цифровая коллекция «Ивериели» включает электронные копии национальных диссертаций и авторефератов. Официальная статистика библиотеки указывает наличие в основном фонде десятков тысяч диссертаций и авторефератов. Источники: <a href="https://www.nplg.gov.ge/eng/Catalogues">https://www.nplg.gov.ge/eng/Catalogues</a> ; <a href="https://www.nplg.gov.ge/eng/Collections">https://www.nplg.gov.ge/eng/Collections</a> ; <a href="https://www.nplg.gov.ge/geo/Digital_Library">https://www.nplg.gov.ge/geo/Digital_Library</a> .</p><p id="434d1b19-e67b-8190-ab7a-d30485a5264a" class="" dir="auto">Проверены поисковые варианты названия: «Сооружения башенного типа с выключающими связями», «башенного типа с выключающимися связями», «башенного типа с отключающими связями», а также варианты имени Talal Hashim Al-Hayali / Talal Hashim Al Hayali / Талал Хашим Аль Хаяли. В индексируемых результатах точная запись пока не обнаружена. Это не означает отсутствия документа в фонде: необходим отдельный запрос по внутреннему электронному и карточному каталогам библиотеки и по архиву ГТУ.</p><p id="434d1b19-e67b-8137-940f-f021e31be9ba" class="" dir="auto"><strong>Обнаружена близкая, но другая работа — не приписывать её Талалу:</strong> Аль-Массах Аббас Мухамед Яхья, «Сейсмостойкость сооружений с попеременно выключающимися связями», диссертация кандидата технических наук, Грузинский НИИ энергетики и гидротехнических сооружений, Тбилиси, 1988, 193 с. Каталог РГБ: <a href="https://search.rsl.ru/ru/record/01008580063">https://search.rsl.ru/ru/record/01008580063</a> . Совпадает терминология выключающихся связей и грузинский научный контекст, однако автор, название и год отличаются от сведений о работе Талала Хашима Аль Хаяли. Это отдельная диссертация и лишь возможная библиографическая зацепка по тематике и научной среде.</p><p id="434d1b19-e67b-818f-87a2-fe54650efbc2" class="" dir="auto"><strong>Контакт для предметного запроса в Национальную библиотеку:</strong> справочно-библиографический отдел, телефон +995 32 297 16 07, электронная почта <a href="mailto:msultanishvili@nplg.gov.ge">msultanishvili@nplg.gov.ge</a>; адрес: 7, улица Гудиашвили, Тбилиси. Источник: <a href="https://www.nplg.gov.ge/eng/Reference_Services">https://www.nplg.gov.ge/eng/Reference_Services</a> .</p><p id="434d1b19-e67b-8121-aabd-db8ad7a48b18" class="" dir="auto"><strong>Статус:</strong> публичный диссертационный фонд найден и проверен; точный автореферат и автобиография Талала пока не идентифицированы. Следующий этап — адресный библиотечный запрос по автору, теме, периоду 1995–1996, обоим научным руководителям (М. А. Марджанишвили и С. П. Гелхвидзе), а также поиск в архиве Грузинского технического университета и в фонде ЗНИИЭП. Не смешивать с диссертацией Аль-Массаха 1988 года.</p><h2 id="434d1b19-e67b-81aa-9a0f-ec72eebf2702" class="" dir="auto">14. Научное участие Самсона Гелхвидзе в расчётной части диссертации Аббаса Мухамеда Яхьи Аль-Массаха (Йемен, 1988)</h2><p id="434d1b19-e67b-8191-b320-cca533a2ee94" class="" dir="auto">12 декабря 2026 года Самсон Прокофьевич Гелхвидзе уточнил, что Аббас Мухамед Яхья Аль-Массах, автор диссертации «Сейсмостойкость сооружений с попеременно выключающимися связями» (Тбилиси, 1988, 193 с.), был его первым неофициальным аспирантом и происходил из Йемена. По прямому свидетельству Самсона, он выполнил для этой диссертационной работы расчёты сооружения башенного типа с массами, обладающими шестью степенями свободы, на сейсмические воздействия, используя разработанную расчётную программу. Официальным научным руководителем в диссертационных документах, по воспоминанию Самсона, был указан его коллега, а не Самсон.</p><p id="434d1b19-e67b-815a-8f4b-e9b73cb1590b" class="" dir="auto"><strong>Библиографическая запись диссертации:</strong> Аль-Массах Аббас Мухамед Яхья. «Сейсмостойкость сооружений с попеременно выключающимися связями». Тбилиси, 1988. 193 страницы. Научная организация: Грузинский НИИ энергетики и гидротехнических сооружений. Каталог Российской государственной библиотеки: <a href="https://search.rsl.ru/ru/record/01008580063">карточка РГБ</a>.</p><p id="434d1b19-e67b-812a-8d46-f3010c5eed7a" class="" dir="auto"><strong>Содержание фактического вклада Самсона, по его свидетельству:</strong></p><ul id="434d1b19-e67b-813c-8b18-e879e9388cd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">выполнение расчётной части диссертационного исследования;</li></ul><ul id="434d1b19-e67b-8133-a376-e58a1a1f9f6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">применение программы расчёта сооружения башенного типа с массами, имеющими шесть степеней свободы, на сейсмические воздействия;</li></ul><ul id="434d1b19-e67b-8136-a839-d4f5f512d2d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">участие в научной работе аспиранта, несмотря на то что официальным руководителем в документах был записан коллега Самсона.</li></ul><p id="434d1b19-e67b-813c-a0cb-d6cf77b30d10" class="" dir="auto"><strong>Связанная публикационная зацепка:</strong> в предыдущем библиографическом поиске была выявлена запись о работе «Расчёт сооружений башенного типа с массами, обладающими шестью степенями свободы, на горизонтальные и крутильные сейсмические воздействия», указанной среди материалов сборника «Алгоритмы и программы», № 10, Москва, 1990; в записи фигурировали Э. А. Сехниашвили, М. А. Марджанишвили и С. П. Гелхвидзе. Эта публикационная запись может быть связана с той же расчётной тематикой, но её точное библиографическое описание и содержание необходимо сверить по оригиналу сборника. До такой проверки не считать её независимым доказательством конкретного объёма расчётов, выполненных для диссертации Аль-Массаха.</p><p id="434d1b19-e67b-816e-b247-c067aae9539a" class="" dir="auto"><strong>Разграничение авторства и подтверждения:</strong> диссертация 1988 года библиографически идентифицирована по каталогу РГБ, однако доступная карточка сама по себе не подтверждает участие Самсона в выполнении расчётов. Его вклад зафиксирован в архиве как личное свидетельство автора от 12 декабря 2026 года. Официальное руководство диссертацией следует приписывать лицу, указанному в первичном документе; Самсона следует описывать как фактического исполнителя расчётной части по его свидетельству. Не смешивать эту работу с диссертацией Талала Хашима Аль Хаяли из Ирака, относящейся к предполагаемому периоду 1995–1996 годов.</p><p id="434d1b19-e67b-819e-8fb9-fb7caa393a0a" class="" dir="auto"><strong>Документы для дальнейшего подтверждения:</strong> полный текст диссертации и её автореферат; титульный лист с именем официального научного руководителя; оригинал сборника «Алгоритмы и программы», № 10, 1990; исходные материалы/распечатки расчётной программы и расчётные таблицы, если сохранились; архивные документы лаборатории или научной организации.</p><p id="434d1b19-e67b-8121-9cd7-de5acf8f7917" class="" dir="auto"><strong>Статус записи:</strong> библиографические сведения о диссертации подтверждаются карточкой РГБ; сведения о происхождении аспиранта и фактическом расчётном вкладе Самсона внесены по его прямому свидетельству. Оригиналы расчётной программы и диссертационных материалов пока не приложены.</p><h2 id="434d1b19-e67b-81e3-8280-da28ab3205e9" class="" dir="auto">15. Уточнение официального статуса Самсона Гелхвидзе как второго научного руководителя Талала Хашима Аль Хаяли (Ирак)</h2><p id="434d1b19-e67b-814b-9961-eca969f8f4bb" class="" dir="auto">12 декабря 2026 года Самсон Прокофьевич Гелхвидзе внёс важное уточнение к ранее сохранённым сведениям о диссертационной работе аспиранта из Ирака Талала Хашима Аль Хаяли: Самсон был не просто фактическим научным помощником или участником подготовки исследования, а официально назначенным вторым научным руководителем. По прямому свидетельству Самсона, его имя и статус второго научного руководителя были указаны в автореферате диссертации Талала Хашима Аль Хаяли.</p><p id="434d1b19-e67b-8139-8bb8-dc614e265846" class="" dir="auto">Первым научным руководителем, согласно ранее сообщённым сведениям, был Михаил Александрович Марджанишвили; вторым научным руководителем официально значился Самсон Прокофьевич Гелхвидзе.</p><p id="434d1b19-e67b-8190-8a33-f216675b6a81" class="" dir="auto">Это уточнение меняет статус участия Самсона в данной работе: его следует учитывать в научной биографии как официальное второе научное руководство, а не только как фактическое научное сопровождение. Самсон также ранее сообщил, что подготовил полный текст диссертации, организовал экспериментальную часть в ЗНИИЭП-е, участвовал в разработке научной новизны и оформлении трёх патентов, а также сопровождал подготовку к защите.</p><p id="434d1b19-e67b-8109-8e94-dc679cd43478" class="" dir="auto"><strong>Документальная оговорка:</strong> наличие имени Самсона в автореферате зафиксировано здесь по его прямому свидетельству. Сам экземпляр автореферата пока не найден и не приложен к архиву. После обнаружения автореферата необходимо сверить точное написание имени, формулировку статуса, тему диссертации, учреждение и дату защиты. Предполагаемый период защиты — 1995–1996 годы; он также требует проверки по первичному документу.</p><p id="434d1b19-e67b-8148-89ef-ef0cc94e7ce5" class="" dir="auto"><strong>Статус:</strong> официальное второе научное руководство сообщено Самсоном Гелхвидзе; ожидается получение автореферата как первичного документального подтверждения.</p><h2 id="434d1b19-e67b-81c7-b3dd-ef0c4ab3e502" class="" dir="auto">16. Научные учителя и наставники Самсона Прокофьевича Гелхвидзе</h2><p id="434d1b19-e67b-8177-b286-c07c0b007e35" class="" dir="auto">Самсон Прокофьевич Гелхвидзе особо отмечает, что в годы своего профессионального и научного становления учился у выдающихся грузинских учёных, академиков:</p><ul id="434d1b19-e67b-8107-bc1d-f1161124bf40" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Кириак Самсонович Завриев</strong>;</li></ul><ul id="434d1b19-e67b-8137-a687-d0a3c6283b83" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Эмиль Алексеевич Сехниашвили</strong>;</li></ul><ul id="434d1b19-e67b-819d-8cff-d89d542525da" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Михаил Александрович Марджанишвили</strong>.</li></ul><p id="434d1b19-e67b-817b-b82a-e05ca939e09c" class="" dir="auto">Самсон считает этих учёных своими учителями. Их вклад в его научное становление и профессиональную школу является важной частью его личной научной биографии и истории формирования его исследовательских интересов.</p><p id="434d1b19-e67b-81ea-8f1e-e6a57b6a2a1c" class="" dir="auto"><strong>Статус сведений:</strong> запись внесена на основании прямого свидетельства Самсона Прокофьевича Гелхвидзе. Для дальнейшего документального дополнения могут быть добавлены сведения о периодах обучения и совместной научной работе, публикации, архивные документы и другие подтверждения.</p><h2 id="434d1b19-e67b-8119-9161-eb095c7b18f4" class="" dir="auto">17. Библиографические сведения об автореферате Талала Хашима Аль Хаяли (ГТУ, 1996)</h2><p id="434d1b19-e67b-812e-b588-cbe1b3e3a82a" class="" dir="auto">12 декабря 2026 года Самсон Прокофьевич Гелхвидзе сообщил точные библиографические сведения об автореферате диссертации Талала Хашима Аль Хаяли:</p><ul id="434d1b19-e67b-81ec-b568-de7e1e9ef504" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Автор:</strong> Аль Хаяли Талал Хашим.</li></ul><ul id="434d1b19-e67b-8197-98e2-d7d5e7b6197c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Документ:</strong> автореферат диссертации на соискание учёной степени кандидата технических наук.</li></ul><ul id="434d1b19-e67b-810c-9bd9-dd01daa7238a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Учреждение:</strong> Грузинский технический университет.</li></ul><ul id="434d1b19-e67b-8194-b550-c241ec0c8a95" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Место и год издания:</strong> Тбилиси, 1996.</li></ul><ul id="434d1b19-e67b-81c3-8416-d57db2de8024" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Научные руководители:</strong> М. А. Марджанишвили и С. П. Гелхвидзе.</li></ul><ul id="434d1b19-e67b-812d-8c7c-ee78a1d11bff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Учёный секретарь:</strong> Лия Кахани.</li></ul><p id="434d1b19-e67b-812e-bf9a-f7c0e4d17179" class="" dir="auto"><strong>Особое значение для научной биографии Самсона Гелхвидзе:</strong> в сообщённых библиографических данных Самсон П. Гелхвидзе указан в числе научных руководителей автореферата наряду с Михаилом Александровичем Марджанишвили. Это конкретизирует ранее внесённое свидетельство Самсона о его официальном статусе второго научного руководителя диссертационной работы Талала Хашима Аль Хаяли.</p><p id="434d1b19-e67b-81cc-b9df-c698e4c36129" class="" dir="auto"><strong>Статус документа и проверки:</strong> приведённые реквизиты сообщены непосредственно Самсоном Гелхвидзе. Полный экземпляр автореферата пока не приложен к архивной записи и не был независимо осмотрен в рамках этой операции. Поэтому сведения сохранены как точное сообщение автора о библиографических данных; после получения скана или печатного экземпляра следует сверить титульную страницу, написание имён, тему диссертации, дату защиты и выходные данные.</p><p id="434d1b19-e67b-81eb-a232-d2106185541f" class="" dir="auto"><strong>Приоритет дальнейшего поиска:</strong> разыскать экземпляр автореферата 1996 года в архиве и библиотеке Грузинского технического университета, Национальной парламентской библиотеке Грузии и других диссертационных фондах. При запросе обязательно указывать обоих научных руководителей — М. А. Марджанишвили и С. П. Гелхвидзе — и учёного секретаря Лию Кахани.</p><p id="434d1b19-e67b-8126-84f1-d3ce7f67bf93" class="" dir="auto"><strong>Связь с предыдущими записями:</strong> дополнение относится к разделам 11–13 и 15 настоящего архива. Оно не заменяет и не удаляет прежние сведения, а уточняет библиографическую идентификацию автореферата и официальное научное руководство Самсона Гелхвидзе.</p><h2 id="434d1b19-e67b-8159-b7b0-cc4687df95fc" class="" dir="auto">18. Контрольная проверка ранее присланных документов о научной степени (12.12.2026)</h2><p id="434d1b19-e67b-8156-8ef6-ff3b8d53d0ce" class="" dir="auto">По просьбе Самсона Прокофьевича Гелхвидзе проведена повторная проверка архивной страницы и доступных файлов SAMSON ECOSYSTEM, чтобы не запрашивать повторно уже переданные документы.</p><p id="434d1b19-e67b-81d0-be42-e2fe068f05c0" class="" dir="auto"><strong>Что подтверждено в архивной записи:</strong></p><ul id="434d1b19-e67b-81a2-b320-d945624725e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Диплом кандидата технических наук КА № 010343: реквизиты и факт визуального изучения оригинального изображения уже зафиксированы в разделе 1.</li></ul><ul id="434d1b19-e67b-8160-b679-f6ccf5b29457" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Письмо Министерства образования и науки Грузии № 01-12-15-2/19530 от 29.11.2006: содержание и правовое разъяснение уже зафиксированы в разделе 2.</li></ul><ul id="434d1b19-e67b-812c-abe8-e9425bb215de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Диплом о высшем образовании с отличием, серия Ч, № 755391: реквизиты и факт визуального изучения разворота уже зафиксированы в разделе 7.</li></ul><ul id="434d1b19-e67b-81c8-a74e-d4ffc10ff342" class="bulleted-list" dir="auto"><li style="list-style-type:disc">В биографических материалах, включая файл Library «Автобиография и Творческий Путь Автора.docx» и экземпляр романа «Лунная соната Будапешта», указано присвоение Самсону Гелхвидзе степени доктора технических наук в 2006 году. Это биографические подтверждения, а не замена аттестационного документа.</li></ul><p id="434d1b19-e67b-8122-b313-ee9b6f153d12" class="" dir="auto"><strong>Отдельно о дипломе доктора технических наук:</strong></p><p id="434d1b19-e67b-816b-9696-f627371a4623" class="" dir="auto">Самсон Прокофьевич прямо подтвердил, что ранее присылал изображение диплома доктора технических наук, и выразил обоснованное беспокойство из-за повторной просьбы переслать его. Это сообщение пользователя принимается как факт прежней отправки и должно учитываться при дальнейшей работе. В рамках текущего поиска Files отдельный файл изображения диплома доктора технических наук не был выведен среди доступных результатов. Это техническое ограничение текущего поиска не доказывает, что документ не присылался, не был просмотрен или отсутствует в прежней переписке.</p><p id="434d1b19-e67b-8101-8250-f1b4891eb4b0" class="" dir="auto"><strong>Обязательное правило дальнейшей работы:</strong> не просить Самсона повторно присылать диплом доктора технических наук. Сначала проверять прежние вложения и доступные архивные источники; если изображение станет доступно, сверить его реквизиты и сохранить оригинал отдельно от расшифровки и перевода. До такой проверки не объявлять изображение физически прикреплённым к Notion/Library и не подменять его текстовой записью.</p><p id="434d1b19-e67b-812a-b515-cf96d305ce4e" class="" dir="auto"><strong>Статус:</strong> контрольная проверка выполнена; уточнение о прежней отправке документа и запрет на необоснованный повторный запрос зафиксированы в архиве. Оригиналы и прежние записи не удалялись и не заменялись.</p><h2 id="434d1b19-e67b-81fa-b11c-d2532f8dbdd4" class="" dir="auto">19. Проверка цифрового экземпляра монографии «Сейсмостойкость зданий-сооружений, мои 75 лучших партий» (12.12.2026)</h2><p id="434d1b19-e67b-810b-88d3-ee757a19217f" class="" dir="auto">Проверена каталожная запись Российской государственной библиотеки и сопоставлена с экземплярами, уже находящимися в Library SAMSON ECOSYSTEM.</p><p id="434d1b19-e67b-8194-bc5a-d37f6a0d74fb" class="" dir="auto"><strong>Каталожные сведения РГБ:</strong></p><ul id="434d1b19-e67b-8115-bd3e-d1f588ae48dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Автор: Гелхвидзе, Самсон (1958–).</li></ul><ul id="434d1b19-e67b-81c5-85e7-f345dcf73588" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Заглавие: «Сейсмостойкость зданий-сооружений, мои 75 лучших партий».</li></ul><ul id="434d1b19-e67b-81e2-87a3-d1532767b5d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Место и год издания: Тбилиси, 2015.</li></ul><ul id="434d1b19-e67b-81c9-9e5c-cd437d40aaa2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Объём по каталогу: 481 с.</li></ul><ul id="434d1b19-e67b-81bb-b41c-d14c719e6ced" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ISBN: 978-9941-0-7389-2.</li></ul><ul id="434d1b19-e67b-81fc-9f3c-d60769a47184" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Шифр хранения РГБ: CVL ЗВ 62-3/159.</li></ul><ul id="434d1b19-e67b-81c1-adc1-fd6723b89435" class="bulleted-list" dir="auto"><li style="list-style-type:disc">В MARC21 указано: «Библиогр.: с. 40».</li></ul><ul id="434d1b19-e67b-8168-b4af-cc50293bfc9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Каталожная запись сообщает, что полный документ доступен бесплатно в просмотрщике РГБ.</li></ul><ul id="434d1b19-e67b-81cb-99ef-d0260699075f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Источник: <a href="https://search.rsl.ru/ru/record/01009793252">https://search.rsl.ru/ru/record/01009793252</a></li></ul><p id="434d1b19-e67b-81ed-800c-c78068d02156" class="" dir="auto"><strong>Проверка Library:</strong><br/>В Library обнаружены два файла с одинаковым названием «Сейсмостойкость зданий-сооружений, мои 75 лучших партий-2015.pdf». Оба файла имеют размер 37 384 186 байт. Оба экземпляра были материализованы для контрольного сравнения; вычисленные SHA-256 совпали: <code>fed414b43a33a274847148a060eea41fa7fb0c7898a08dfab431ea5d6bf9253c</code>. Следовательно, эти две копии побайтно идентичны.</p><p id="434d1b19-e67b-81c0-a32d-f4c0ab449b1b" class="" dir="auto">В PDF-свойствах каждого экземпляра указано 487 страниц. Это отличается от объёма 481 страницу в каталожной записи РГБ. Расхождение зафиксировано, но само по себе не означает дефект: требуется выяснить, учитывает ли каталог иной способ подсчёта страниц или отличается ли конкретная редакция/скан.</p><p id="434d1b19-e67b-8137-97c3-e3975c841ae2" class="" dir="auto"><strong>Предварительный просмотр содержания:</strong></p><ul id="434d1b19-e67b-8105-a9fe-db07c6bc6e99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Титульные страницы подтверждают автора, двуязычное заглавие и выходные данные: Тбилиси, 2015.</li></ul><ul id="434d1b19-e67b-81a5-bdc7-f13c41c531c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">В начальных страницах присутствует посвящение учителям Самсона Гелхвидзе: Кириаку Самсоновичу Завриеву, Эмилю Алексеевичу Сехниашвили и Михаилу Александровичу Марджанишвили.</li></ul><ul id="434d1b19-e67b-810e-840c-c12b15273d23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">В авторском вступительном тексте сказано, что в книге собраны ранние научно-исследовательские труды, опубликованные в различных научно-технических изданиях в 1981–2002 годах.</li></ul><ul id="434d1b19-e67b-8139-b162-e61087e4d2cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">В поисковых фрагментах PDF обнаруживаются библиографические описания отдельных публикаций и научных материалов. Однако точное содержание страницы 40 по печатной нумерации пока не сверено визуально; не считать список публикаций с этой страницы извлечённым и проверенным.</li></ul><p id="434d1b19-e67b-81e8-a919-c224fda007f2" class="" dir="auto"><strong>Архивное решение:</strong><br/>Обе побайтно идентичные копии оставить без изменений. Не удалять одну из них автоматически: до отдельного решения Самсона обе остаются сохранёнными экземплярами. Для дальнейшей библиографической работы использовать одну копию как рабочую, вторую учитывать как дополнительную идентичную копию. Следующий этап — найти именно страницу 40 по печатной нумерации, визуально прочитать библиографию и сверить каждую запись с доступными каталогами и цифровыми первоисточниками.</p><p id="434d1b19-e67b-8106-b439-c594dbc1181d" class="" dir="auto"><strong>Статус:</strong> наличие двух одинаковых PDF в Library и их побайтное совпадение проверены; каталожные данные РГБ сверены; точный список библиографии со страницы 40 ещё требует визуального подтверждения.</p><h2 id="434d1b19-e67b-8191-8dea-fcbbdd8a4ccb" class="" dir="auto">20. Повторная сверка каталога РГБ по монографии 2015 года (12.12.2026)</h2><p id="434d1b19-e67b-810b-8d5a-ed3015457c02" class="" dir="auto">Повторно открыт первичный каталог Российской государственной библиотеки: <a href="https://search.rsl.ru/ru/record/01009793252">запись № 01009793252</a>.</p><p id="434d1b19-e67b-8111-a419-d22c76ed234e" class="" dir="auto">В карточке и MARC21 непосредственно подтверждены:</p><ul id="434d1b19-e67b-81f4-95b8-dd7a029c48f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Автор: Самсон Гелхвидзе.</li></ul><ul id="434d1b19-e67b-81c4-aa0e-dfa4bed6a99a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Заглавие: «Сейсмостойкость зданий-сооружений, мои 75 лучших партий».</li></ul><ul id="434d1b19-e67b-81ba-87d0-cefb29508437" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Выходные данные: Тбилиси, 2015.</li></ul><ul id="434d1b19-e67b-816e-9214-f35e0718a56a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Объём по каталогу: 481 страница.</li></ul><ul id="434d1b19-e67b-8124-98b3-e19e1ad77f32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ISBN: 978-9941-0-7389-2.</li></ul><ul id="434d1b19-e67b-81da-ac03-d093fa973712" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Шифр хранения: CVL ЗВ 62-3/159.</li></ul><ul id="434d1b19-e67b-81eb-9946-dede16519475" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Поле MARC21 504: «Библиогр.: с. 40».</li></ul><ul id="434d1b19-e67b-81bc-8bd2-e8b38adcc0d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">В поле 546 указаны грузинский и русский языки; часть текста на русском.</li></ul><ul id="434d1b19-e67b-8111-8d7c-fc01841f3cd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Каталог прямо сообщает о свободном полном доступе к документу через просмотрщик РГБ.</li></ul><p id="434d1b19-e67b-81aa-8ae1-d60b82f85cf5" class="" dir="auto"><strong>Что удалось и чего пока не удалось сделать:</strong> библиографическое указание на страницу 40 подтверждено непосредственно записью РГБ, а не предположением по PDF. Однако переход по ссылке «Читать онлайн» в текущем сеансе вернул обратно на карточку каталога; получить изображение страницы из просмотрщика не удалось. Временная недоступность функции анализа документов также не позволила увеличить скан Library и прочитать эту страницу. Поэтому список библиографических записей со страницы 40 пока не расшифрован и не должен считаться извлечённым.</p><p id="434d1b19-e67b-8139-803b-c0681d4deafc" class="" dir="auto"><strong>Статус:</strong> каталожные реквизиты и указание на страницу библиографии подтверждены; сама страница 40 ещё не просмотрена. Два идентичных PDF в Library сохранены без изменений. Следующий шаг — получить изображение печатной страницы 40 из экземпляра РГБ или из локального PDF и только после визуальной сверки транскрибировать библиографию.</p><h2 id="434d1b19-e67b-813f-91d2-c0a22d4e97ca" class="" dir="auto">21. Независимая библиотечная запись автореферата кандидатской диссертации Самсона Гелхвидзе (1989)</h2><p id="434d1b19-e67b-81c6-8bf6-c5d366e9c21f" class="" dir="auto">В ходе дальнейшего поиска обнаружена и повторно проверена запись в электронном каталоге Научной библиотеки Украинского государственного университета науки и технологий (УГУНТ).</p><p id="434d1b19-e67b-813f-a5b9-e2f875c8d15a" class="" dir="auto"><strong>Каталожная запись:</strong></p><ul id="434d1b19-e67b-818a-809b-ea578e977fd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Автор: Гелхвидзе, С. П.</li></ul><ul id="434d1b19-e67b-81a4-b28e-d612c26d4223" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Заглавие: «Сейсмостойкость многоэтажных каркасных зданий коротких и протяжённых в плане».</li></ul><ul id="434d1b19-e67b-818a-aa7f-f2bc417e7908" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Вид документа: автореферат диссертации на соискание учёной степени кандидата технических наук.</li></ul><ul id="434d1b19-e67b-81d3-b9d0-c6c82e9b48e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Специальность: 05.23.17.</li></ul><ul id="434d1b19-e67b-81a4-82da-f0d9b1e714a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Место и год: Тбилиси, 1989.</li></ul><ul id="434d1b19-e67b-81e6-b059-cace9131a276" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Объём: 23 страницы.</li></ul><ul id="434d1b19-e67b-816b-b08b-f47cedfcbf39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">УДК: 624.042.</li></ul><ul id="434d1b19-e67b-819f-9bc7-ce7c0b34f347" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Каталожный шифр: Г 31.</li></ul><ul id="434d1b19-e67b-81d2-8ca8-cc0b699a516c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Место хранения: научная библиотека УГУНТ, фонд АНЛ; в записи указан один экземпляр, свободный.</li></ul><p id="434d1b19-e67b-8154-b8f2-f696134f6bae" class="" dir="auto"><strong>Источник:</strong> электронный каталог Научной библиотеки УГУНТ: <a href="https://ecat.ust.edu.ua/cgi-bin/irbis64r_12/cgiirbis_64.exe?C21COM=S&amp;I21DBN=DB2&amp;LNG=&amp;P21DBN=DB2&amp;S21CNR=20&amp;S21FMT=fullwebr&amp;S21LOG=1&amp;S21P01=0&amp;S21P02=0&amp;S21P03=K%3D&amp;S21REF=&amp;S21STN=1&amp;S21STR=%D0%A1%D0%95%D0%99%D0%A1%D0%9C%D0%9E%D0%A1%D0%A2%D0%9E%D0%99%D0%9A%D0%9E%D0%A1%D0%A2%D0%AC">https://ecat.ust.edu.ua/cgi-bin/irbis64r_12/cgiirbis_64.exe?C21COM=S&amp;I21DBN=DB2&amp;LNG=&amp;P21DBN=DB2&amp;S21CNR=20&amp;S21FMT=fullwebr&amp;S21LOG=1&amp;S21P01=0&amp;S21P02=0&amp;S21P03=K%3D&amp;S21REF=&amp;S21STN=1&amp;S21STR=%D0%A1%D0%95%D0%99%D0%A1%D0%9C%D0%9E%D0%A1%D0%A2%D0%9E%D0%99%D0%9A%D0%9E%D0%A1%D0%A2%D0%AC</a></p><p id="434d1b19-e67b-81fa-b310-da8164afa531" class="" dir="auto"><strong>Значение находки:</strong> это независимая библиотечная каталожная запись, подтверждающая название, вид документа, специальность, год, объём и УДК автореферата Самсона Гелхвидзе. Она согласуется с ранее внесёнными в архив сведениями о кандидатской диссертации и дипломе КА № 010343.</p><p id="434d1b19-e67b-8162-864f-d73062c53d19" class="" dir="auto"><strong>Ограничение:</strong> каталог подтверждает наличие библиографической записи и экземпляра в фонде, но не является самим авторефератом. Полный скан или фотокопия 23-страничного автореферата пока не получены. Не считать содержание автореферата прочитанным до получения самого документа.</p><p id="434d1b19-e67b-81e0-a31c-e91d1f406827" class="" dir="auto"><strong>Следующий шаг:</strong> обратиться в библиотеку УГУНТ с точным заглавием, годом, шифром Г 31 и УДК 624.042; запросить проверку физического экземпляра и возможность получить цифровую копию титульного листа и полного автореферата.</p><p id="434d1b19-e67b-814d-9fd9-d8f25317a20a" class="" dir="auto"><strong>Статус:</strong> библиографическая запись подтверждена независимым библиотечным каталогом; полный текст автореферата ещё предстоит получить.</p><h2 id="434d1b19-e67b-817b-8066-cbbe02d384c9" class="" dir="auto">22. Новая библиографическая зацепка: статья С. П. Гелхвидзе в «Сообщениях Академии наук Грузинской ССР» (1989)</h2><p id="434d1b19-e67b-811e-a7a8-f271fc47cc95" class="" dir="auto">В ходе поиска по международным библиографическим индексам обнаружена отдельная запись, ранее не включённая в перечень установленных публикаций Самсона Гелхвидзе.</p><p id="434d1b19-e67b-8183-b701-da781e2ba2af" class="" dir="auto"><strong>Запись в англоязычном библиографическом индексе EurekaMag:</strong></p><ul id="434d1b19-e67b-816a-b952-c7cbd82ac706" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Автор: Gelkhvidze, S. P. (транслитерация фамилии в индексе).</li></ul><ul id="434d1b19-e67b-81ec-9c26-c0ea97526d2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Год: 1989.</li></ul><ul id="434d1b19-e67b-818a-afd0-e14c1a375362" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Английское заглавие: “The seismic design of a system in the form of a cantilever bar with masses possessing six degrees of freedom”.</li></ul><ul id="434d1b19-e67b-8110-bf1e-c210bd6e5ced" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Журнал в транслитерации: <em>Soobshcheniya Akademii Nauk Gruzinskoy SSR</em> («Сообщения Академии наук Грузинской ССР»).</li></ul><ul id="434d1b19-e67b-81f5-8069-fbafd61fed1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Том: 135.</li></ul><ul id="434d1b19-e67b-81bd-8e63-c0d19594f9b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Выпуск: 3.</li></ul><ul id="434d1b19-e67b-8195-bc06-c7688119173c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Страницы: 581–584.</li></ul><p id="434d1b19-e67b-8102-bd4e-de999166ac04" class="" dir="auto"><strong>Источник записи:</strong> EurekaMag, библиографический список научных публикаций по сейсмологии и динамике: <a href="https://tr.eurekamag.com/research/020/440/">https://tr.eurekamag.com/research/020/440/</a> (позиция с записью Gelkhvidze, S.P. 1989; также воспроизводится на <a href="https://eurekamag.com/research/110/331/110331863.php">https://eurekamag.com/research/110/331/110331863.php</a>).</p><p id="434d1b19-e67b-8116-a6d7-c2010aae869b" class="" dir="auto"><strong>Почему находка важна:</strong> запись указывает на самостоятельную журнальную публикацию Самсона Гелхвидзе 1989 года по сейсмическому расчёту консольной стержневой системы с массами, обладающими шестью степенями свободы. По тематике она связана с башенными/консольными сооружениями и пространственным учётом степеней свободы, но это тематическое сопоставление, а не доказательство тождества с другими работами Самсона.</p><p id="434d1b19-e67b-811a-b609-f473406d4fd3" class="" dir="auto"><strong>Степень подтверждения и ограничения:</strong></p><ul id="434d1b19-e67b-81c5-9441-d0509deae96b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Найдена библиографическая запись во вторичном международном индексе.</li></ul><ul id="434d1b19-e67b-8152-b556-c058c7613f07" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Оригинальная журнальная публикация, её русское или грузинское заглавие, авторский состав и содержание пока не получены.</li></ul><ul id="434d1b19-e67b-8179-8060-f2fe42a8c276" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Не отождествлять автоматически эту статью с публикацией «Расчёт сооружений башенного типа с массами, обладающими шестью степенями свободы, на горизонтальные и крутильные сейсмические воздействия» в сборнике «Алгоритмы и программы», № 10, Москва, 1990: это могут быть две самостоятельные работы, и требуется проверка.</li></ul><ul id="434d1b19-e67b-812f-a067-f1c0cd9bd83c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">До сверки с каталогом журнала или оригиналом не считать запись окончательно подтверждённой первичным источником и не использовать английское заглавие как установленное русское название.</li></ul><p id="434d1b19-e67b-8152-8052-f643ba775e48" class="" dir="auto"><strong>Следующий шаг:</strong> проверить том 135, выпуск 3 «Сообщений Академии наук Грузинской ССР» за 1989 год, страницы 581–584, в фондах Национальной парламентской библиотеки Грузии, библиотеки ГТУ и академических библиотек; запросить скан оглавления и указанных страниц.</p><p id="434d1b19-e67b-81cf-b8b5-eb0c0e69e514" class="" dir="auto"><strong>Статус:</strong> новая библиографическая зацепка найдена; ожидает подтверждения по журналу/оригиналу. Ранее внесённые записи не изменялись.</p><h2 id="434d1b19-e67b-81ee-9bbf-f49d183de165" class="" dir="auto">23. Проверка доступности первоисточника статьи 1989 года: том 135, выпуск 3</h2><p id="434d1b19-e67b-81ab-bc00-db6bc1e083f8" class="" dir="auto">Продолжена проверка не повторной библиографической записи, а возможности получить сам журнальный выпуск, в котором, согласно разделу 22, должна находиться статья С. П. Гелхвидзе на страницах 581–584.</p><p id="434d1b19-e67b-812c-b86e-c91c519fc636" class="" dir="auto"><strong>Новая библиотечная зацепка — сводный каталог библиотек Армении:</strong></p><p id="434d1b19-e67b-81df-8230-d7d0865b40aa" class="" dir="auto">Каталог Национальной библиотеки Армении содержит MARC-запись сериального издания «Сообщения Академии наук Грузинской ССР» (Bulletin of the Academy of Sciences of the Georgian SSR). В карточке указаны издатель «Мецниереба», Тбилиси, период выхода 1941–1990 годов, а также продолжение издания с 1990 года под заглавием «Сообщения Академии наук Грузии». В списке экземпляров/комплектов прямо указан выпуск: 1989, том 135, № 3; инвентарный идентификатор в каталоге — NL1686712.</p><p id="434d1b19-e67b-819f-84ad-fc3e9df34f0e" class="" dir="auto">Источник: сводный каталог библиотек Армении, MARC-карточка сериального издания: <a href="https://armunicat.nla.am/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=1096939">https://armunicat.nla.am/cgi-bin/koha/opac-MARCdetail.pl?biblionumber=1096939</a></p><p id="434d1b19-e67b-81a5-b4ac-fa2a6addab17" class="" dir="auto"><strong>Независимое подтверждение наличия полного выпуска в зарубежном библиотечном фонде:</strong></p><p id="434d1b19-e67b-8132-92be-c0ba9a6e199c" class="" dir="auto">Каталог IUCAT (Indiana University) указывает в фонде Auxiliary Library Facility комплект журнала, включающий том 135, номера 1–3 за 1989 год. Это подтверждает, что полный комплект соответствующего тома существует в университетском библиотечном фонде США. Каталог также приводит ISSN 0132-1447 и варианты названия на русском и английском языках.</p><p id="434d1b19-e67b-81bb-bbaa-d3dfd5a0322d" class="" dir="auto">Источник: Indiana University Catalog (IUCAT): <a href="https://iucat.iu.edu/iupuc/2162282">https://iucat.iu.edu/iupuc/2162282</a></p><p id="434d1b19-e67b-814a-b865-f81a2fc6cae3" class="" dir="auto"><strong>Что это даёт для дальнейшей работы:</strong></p><ul id="434d1b19-e67b-81e7-926d-de9538a701e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Том 135, № 3 за 1989 год — не гипотетический выпуск: его наличие отдельно отражено в армянском сводном каталоге и в комплекте Indiana University.</li></ul><ul id="434d1b19-e67b-812a-8e6b-d6b517bcebe7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Для запроса копии в библиотеку теперь можно указывать точные реквизиты: «Сообщения Академии наук Грузинской ССР», 1989, т. 135, № 3, с. 581–584; автор Gelkhvidze, S. P.</li></ul><ul id="434d1b19-e67b-81ea-a0a1-cb9250991214" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Следует обратиться прежде всего в Национальную библиотеку Армении (идентификатор экземпляра NL1686712), Национальную парламентскую библиотеку Грузии и библиотеку ГТУ; параллельно можно выяснить условия межбиблиотечного заказа/сканирования у Indiana University.</li></ul><p id="434d1b19-e67b-815a-977b-e10d80b21d23" class="" dir="auto"><strong>Ограничение:</strong> ни один из двух каталогов не показывает в доступном описании саму статью и не подтверждает её заглавие или авторство на уровне содержания выпуска. Поэтому раздел 22 остаётся библиографической зацепкой вторичного индекса, а первичная проверка статьи ещё не завершена. Наличие журнального выпуска подтверждено каталогами; наличие в нём именно указанной статьи пока требует просмотра оглавления и страниц 581–584.</p><p id="434d1b19-e67b-8136-a381-d5310c75e930" class="" dir="auto"><strong>Дополнительная проверка по сборнику «Алгоритмы и программы»:</strong> поиск по доступной электронной копии «Летописи журнальных статей» за 1990 год не дал совпадения по точной фразе «Алгоритмы и программы». Это не доказывает отсутствия сборника или публикации: издание могло быть отражено в другой части библиографического учёта либо под иным заглавием. Тождество публикации 1990 года и статьи 1989 года по-прежнему не устанавливается.</p><p id="434d1b19-e67b-815c-bae3-c26f62021234" class="" dir="auto"><strong>Статус:</strong> добавлены два независимых каталожных маршрута для получения первоисточника. Скан статьи пока не получен; оригиналы и предыдущие архивные записи не изменялись.</p><h2 id="434d1b19-e67b-81a9-8ac6-d972c776267c" class="" dir="auto">24. Новые научные и изобретательские записи: совместная публикация 1993 года и грузинский патент № 9244 (проверка 12.12.2026)</h2><p id="434d1b19-e67b-81f8-b3d3-d230c73e6125" class="" dir="auto">В ходе поиска по библиографии исследователя Г. Гаварашвили обнаружены две новые записи, в которых Самсон Гелхвидзе назван соавтором. Это новые позиции относительно ранее внесённых разделов архива; обе требуют дальнейшей проверки по оригиналам.</p><h3 id="434d1b19-e67b-81e4-9e36-fed9aa45c62c" class="" dir="auto">24.1. Совместная публикация 1993 года о природных катастрофах</h3><p id="434d1b19-e67b-8133-a1c0-d8b164ce0cbc" class="" dir="auto"><strong>Авторы в библиографической записи:</strong> Gavardashvili G., Davitashvili T., Gelkhvidze S. (Г. Гаварашвили, Т. Давиташвили, С. Гелхвидзе).</p><p id="434d1b19-e67b-8183-afb8-f206075a19c9" class="" dir="auto"><strong>Английское заглавие, приведённое в списке литературы:</strong> “Georgia Against the Background of the Reduce of Natural Catastrophes Results”.</p><p id="434d1b19-e67b-817c-a945-c626ed4a0b73" class="" dir="auto"><strong>Издание:</strong> журнал “Sakartvelos Buneba” («Природа Грузии» — перевод названия предварительный).</p><p id="434d1b19-e67b-8195-a101-dc591fd32973" class="" dir="auto"><strong>Выходные данные:</strong> № 5–6, Тбилиси, 1993, страницы 22–24.</p><p id="434d1b19-e67b-8199-88a9-ceff6609c250" class="" dir="auto"><strong>Источник:</strong> библиографический список в цифровом издании Г. Гаварашвили “The New Mud-Protective Structures and Their Calculation Methodology”, Национальная парламентская библиотека Грузии, PDF: <a href="https://dspace.nplg.gov.ge/bitstream/1234/33525/1/TheNewMudProtectiveStructuresAnd....pdf">https://dspace.nplg.gov.ge/bitstream/1234/33525/1/TheNewMudProtectiveStructuresAnd....pdf</a> (печатная страница списка литературы; запись № 28). Та же запись воспроизводится в размещённой на <a href="http://Academia.edu">Academia.edu</a> копии издания.</p><p id="434d1b19-e67b-8119-bf80-fcbb2b15cde4" class="" dir="auto"><strong>Степень подтверждения:</strong> фамилия Gelkhvidze и библиографические реквизиты приведены в опубликованном списке литературы другого исследователя. Сам номер журнала и страницы 22–24 пока не просмотрены; оригинальное грузинское заглавие и точный перевод не установлены. Поэтому это сильная библиографическая зацепка, но не проверка содержания статьи.</p><h3 id="434d1b19-e67b-81c4-822a-efe5bcca5248" class="" dir="auto">24.2. Грузинский патент № 9244 — «Грязевой защитный объект/сооружение»</h3><p id="434d1b19-e67b-8172-bfae-ff7b647212e0" class="" dir="auto"><strong>Авторы в библиографической записи:</strong> Gavardashvili G., Tarkhnishvili V., Nadaraia M., Gelkhvidze S., Garsenishvili G. (Г. Гаварашвили, В. Тархнишвили, М. Надариа, С. Гелхвидзе, Г. Гарсенишвили).</p><p id="434d1b19-e67b-8195-9075-fb873ff94b0a" class="" dir="auto"><strong>Название в английском переводе источника:</strong> “The Mudflow-Protective Structure” (противоселевое сооружение).</p><p id="434d1b19-e67b-8185-bb64-dfc8c261bd18" class="" dir="auto"><strong>Документ:</strong> положительное решение о выдаче грузинского патента № 9244.</p><p id="434d1b19-e67b-8183-8b46-dabe0e8fac7e" class="" dir="auto"><strong>Место и год:</strong> Тбилиси, 1994.</p><p id="434d1b19-e67b-8145-80fb-ee521ac36674" class="" dir="auto"><strong>Источник:</strong> тот же библиографический список Г. Гаварашвили в цифровом фонде Национальной парламентской библиотеки Грузии, запись № 35: <a href="https://dspace.nplg.gov.ge/bitstream/1234/33525/1/TheNewMudProtectiveStructuresAnd....pdf">https://dspace.nplg.gov.ge/bitstream/1234/33525/1/TheNewMudProtectiveStructuresAnd....pdf</a> . Запись также воспроизводится в копии публикации на <a href="http://Academia.edu">Academia.edu</a>.</p><p id="434d1b19-e67b-8195-8ad4-ff43416595e7" class="" dir="auto"><strong>Значение для архива:</strong> это конкретный номер патентного документа, где Самсон Гелхвидзе указан одним из пяти соавторов. Важно не смешивать эту запись с другими патентами Гаварашвили и его коллег: № 9244 относится к записи 1994 года и имеет собственный состав авторов.</p><p id="434d1b19-e67b-8147-99ed-f87951731c39" class="" dir="auto"><strong>Ограничения проверки:</strong> пока найдено библиографическое упоминание положительного решения о выдаче патента, а не сам патентный документ и не его официальная карточка. Не установлены дата приоритета, номер заявки, формула изобретения и точная грузинская формулировка названия. До получения первичного документа не следует называть № 9244 зарегистрированным патентом в современном юридическом смысле без оговорки: источник именно так описывает его статус — «положительное решение о выдаче».</p><h3 id="434d1b19-e67b-81ff-9670-c6a5de2eb0c1" class="" dir="auto">Следующие действия</h3><ol type="1" id="434d1b19-e67b-81d7-b9ec-c3b1f65efc42" class="numbered-list" start="1" dir="auto"><li>Найти оригинальный выпуск “Sakartvelos Buneba”, № 5–6 за 1993 год, и проверить страницы 22–24.</li></ol><ol type="1" id="434d1b19-e67b-813d-acc3-c7a00b22a876" class="numbered-list" start="2" dir="auto"><li>Найти официальный реестр/архив «Сакпатенти» по номеру 9244 и запросить копию решения, заявки и описания изобретения.</li></ol><ol type="1" id="434d1b19-e67b-81b2-bd8b-c67666e61ed5" class="numbered-list" start="3" dir="auto"><li>Проверить, есть ли в той же библиографии и в связанных публикациях другие работы с участием С. П. Гелхвидзе; каждую запись сверять отдельно, чтобы не приписывать ему чужие патенты.</li></ol><p id="434d1b19-e67b-8168-b7e6-ebe16e8a9f74" class="" dir="auto"><strong>Статус:</strong> в архив внесены две новые совместные работы/изобретательские записи с точными библиографическими данными и оговорками о вторичном источнике. Оригиналы публикации и патентного дела ещё не получены. Предыдущие материалы не изменялись.</p><h2 id="434d1b19-e67b-8173-a996-c03bcbc9a655" class="" dir="auto">25. Контроль авторства по библиографии Г. Гаварашвили и проверка патентных номеров (12.12.2026)</h2><p id="434d1b19-e67b-8196-9d23-fbc0dd4d6e29" class="" dir="auto">Выполнена дополнительная постраничная проверка библиографического списка в книге Г. Гаварашвили “The New Mud-Protective Structures and Their Calculation Methodology” по цифровой копии Национальной парламентской библиотеки Грузии.</p><p id="434d1b19-e67b-81c3-8a9e-eb4ba49341e5" class="" dir="auto"><strong>Подтверждённые упоминания Самсона Гелхвидзе в проверенном списке:</strong></p><ol type="1" id="434d1b19-e67b-8193-981d-e13d64a11bc4" class="numbered-list" start="1" dir="auto"><li>Запись № 28: Gavardashvili G., Davitashvili T., Gelkhvidze S. — “Georgia Against the Background of the Reduce of Natural Catastrophes Results”, журнал “Sakartvelos Buneba”, № 5–6, Тбилиси, 1993, с. 22–24.</li></ol><ol type="1" id="434d1b19-e67b-8142-9500-f0cd65237412" class="numbered-list" start="2" dir="auto"><li>Запись № 35: Gavardashvili G., Tarkhnishvili V., Nadaraia M., Gelkhvidze S., Garsenishvili G. — “The Mudflow-Protective Structure”, положительное решение о выдаче грузинского патента № 9244, Тбилиси, 1994.</li></ol><p id="434d1b19-e67b-8154-a420-f1f62826e710" class="" dir="auto">Источник первичного просмотра библиографического списка: цифровая копия книги в DSpace Национальной парламентской библиотеки Грузии, страницы PDF 43–44: <a href="https://dspace.nplg.gov.ge/bitstream/1234/33525/1/TheNewMudProtectiveStructuresAnd....pdf">https://dspace.nplg.gov.ge/bitstream/1234/33525/1/TheNewMudProtectiveStructuresAnd....pdf</a> . Поисковая выдача и текст PDF позволяют непосредственно прочитать обе записи.</p><p id="434d1b19-e67b-818a-8d70-ea717d9964a2" class="" dir="auto"><strong>Важное разграничение авторства:</strong></p><p id="434d1b19-e67b-812c-ab63-c97c5fa160d5" class="" dir="auto">В том же списке перечислены советские авторские свидетельства № 1101499, 1165736, 1191515, 1242570, 1528849, 1596006, 1625937, 1738902 и 1789589, а также грузинское положительное решение № 4429. В соответствующих библиографических записях Самсон Гелхвидзе не указан среди авторов. Эти документы принадлежат перечисленным там другим авторам и не должны включаться в личный список Самсона без отдельного независимого подтверждения соавторства. Это особенно важно при восстановлении заявленного в биографии общего числа изобретений.</p><p id="434d1b19-e67b-8170-b41e-f16c335e856b" class="" dir="auto"><strong>Проверка официального сайта Sakpatenti:</strong></p><p id="434d1b19-e67b-8187-ba5e-ea1383342076" class="" dir="auto">Поиск по открытому англоязычному сайту и доступным бюллетеням Sakpatenti не выявил пока совпадающей официальной карточки старого грузинского решения № 9244 за 1994 год. Современный бюллетень Sakpatenti содержит иные документы с числовыми обозначениями, в том числе № 9244 в таблице химических соединений; это не имеет отношения к противоселевому сооружению и не является подтверждением старой записи. Поэтому совпадение только по номеру использовать нельзя.</p><p id="434d1b19-e67b-818c-97a6-e96f39ab0c9a" class="" dir="auto"><strong>Степень подтверждения:</strong> соавторство Самсона в записи о решении № 9244 подтверждено опубликованной библиографией книги Гаварашвили; сам патентный документ и его официальное регистрационное дело пока не получены. Отсутствие результата в доступном поиске Sakpatenti не опровергает старую запись, поскольку старые решения могли учитываться в иных реестрах или архивах.</p><p id="434d1b19-e67b-8116-9e5d-d7ee2834e4c2" class="" dir="auto"><strong>Практический следующий шаг:</strong> запросить в Sakpatenti архивный поиск по сочетанию номера 9244, года 1994, названия “The Mudflow-Protective Structure” и пяти фамилий авторов; отдельно запросить оригинальный номер журнала “Sakartvelos Buneba” за 1993 год. До получения ответа не расширять список патентов Самсона за счёт соседних записей.</p><p id="434d1b19-e67b-8172-958f-f4d8945246cc" class="" dir="auto"><strong>Статус:</strong> внесена контрольная архивная запись, отделяющая подтверждённые упоминания Самсона от чужих авторских свидетельств и одноимённых/совпадающих по номеру документов. Это предотвращает ошибочное присвоение чужих изобретений. Предыдущие разделы сохранены без изменений.</p><h2 id="434d1b19-e67b-81ad-a92e-c1da01f73c73" class="" dir="auto">26. Новая поисковая форма фамилии в международных каталогах и контроль библиографического поиска (12.12.2026)</h2><p id="434d1b19-e67b-8108-864b-ec275c9ab26f" class="" dir="auto">При повторной проверке каталожной записи Российской государственной библиотеки по научной монографии 2015 года обнаружена важная дополнительная форма передачи фамилии автора в MARC21.</p><p id="434d1b19-e67b-81dc-96e5-cdcc9ca30bc3" class="" dir="auto"><strong>Форма имени в записи РГБ:</strong></p><ul id="434d1b19-e67b-81dc-bbbd-c611c105031f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Основная авторитетная форма: Гелхвидзе, Самсон.</li></ul><ul id="434d1b19-e67b-8108-a2e3-cc068622f8ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Вариант латинской транслитерации в поле MARC21 880: “Gelxvije, Samson”.</li></ul><ul id="434d1b19-e67b-81cd-8e0d-d0d7b6e66331" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Русское и грузинское заглавия монографии приведены параллельно; языки издания — грузинский и русский.</li></ul><ul id="434d1b19-e67b-811b-ac8b-e562b2b78db3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Каталожная запись подтверждает: Тбилиси, 2015, 481 с., ISBN 978-9941-0-7389-2; поле 504 указывает библиографию на с. 40.</li></ul><p id="434d1b19-e67b-8169-87dc-e8d73a0e55a4" class="" dir="auto">Источник: Российская государственная библиотека, запись 01009793252 и MARC21: <a href="https://search.rsl.ru/ru/record/01009793252">https://search.rsl.ru/ru/record/01009793252</a></p><p id="434d1b19-e67b-8127-a570-d7bf1ec27f66" class="" dir="auto"><strong>Почему это существенно для поиска научных публикаций:</strong></p><p id="434d1b19-e67b-813a-8c04-ce64638c4e20" class="" dir="auto">В международных каталогах и старых индексах фамилия может быть представлена не только как Gelkhvidze, но и как Gelxvije. Поэтому дальнейший поиск научных публикаций, авторефератов и патентов следует вести по обеим формам, а также по кириллической «Гелхвидзе» и грузинской «გელხვიძე». Совпадение по одной фамилии без инициалов, тематики и институциональных данных не считать достаточным для атрибуции.</p><p id="434d1b19-e67b-8122-a15a-d6d562d87364" class="" dir="auto"><strong>Дополнительная проверка биографических записей:</strong></p><p id="434d1b19-e67b-818f-b1e9-c5a56c0048c8" class="" dir="auto">В цифровых книгах Самсона Гелхвидзе «Возвращение», «Ветер перемен» и «Потерянный рай» Национальная парламентская библиотека воспроизводит биографическую справку, в которой отдельно указаны защита кандидатской диссертации в 1989 году, присвоение степени доктора технических наук в 2006 году и работа в образовательных учреждениях и научно-исследовательских институтах Академии наук Грузии. Это повторяющиеся биографические свидетельства в изданиях автора, но не новые первичные документы и не новые научные публикации; поэтому они не добавляются в перечень статей.</p><p id="434d1b19-e67b-81c0-8904-f0ff3675dfa6" class="" dir="auto">Источники:</p><ul id="434d1b19-e67b-815d-af96-d7bdd93ff607" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«Возвращение», биографическая страница: <a href="https://dspace.nplg.gov.ge/bitstream/1234/394595/1/Return.pdf#page=174">https://dspace.nplg.gov.ge/bitstream/1234/394595/1/Return.pdf#page=174</a></li></ul><ul id="434d1b19-e67b-8148-a027-dc6a815dea75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«Ветер перемен», биографическая страница: <a href="https://dspace.nplg.gov.ge/bitstream/1234/394596/1/Wind_Of_Change.pdf#page=135">https://dspace.nplg.gov.ge/bitstream/1234/394596/1/Wind_Of_Change.pdf#page=135</a></li></ul><ul id="434d1b19-e67b-81e4-af35-c867926fd2a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">«Потерянный рай», биографическая страница: <a href="https://dspace.nplg.gov.ge/bitstream/1234/384645/1/Paradise_Lost.pdf#page=285">https://dspace.nplg.gov.ge/bitstream/1234/384645/1/Paradise_Lost.pdf#page=285</a></li></ul><p id="434d1b19-e67b-81f7-b53f-cd5174023017" class="" dir="auto"><strong>Статус:</strong> в архив добавлен новый вариант латинского написания фамилии, который расширяет поисковую стратегию. Повторяющиеся биографические справки отмечены как подтверждающие, но не выдаются за новые научные работы. Следующий этап — поиск по Gelxvije и по грузинской форме фамилии в каталогах научной периодики и патентных реестрах.</p><h2 id="434d1b19-e67b-81aa-9662-cee5f9f07a93" class="" dir="auto">27. Уточнение записи РГБ: грузинская форма имени и заявленный полный онлайн-доступ к монографии (12.12.2026)</h2><p id="434d1b19-e67b-81b6-b064-eaf296ff32f8" class="" dir="auto">Повторно открыта полная каталожная карточка РГБ для монографии 2015 года, запись 01009793252. В карточке автор указан грузинским письмом как <strong>გელხვიძე, სამსონ</strong> (Самсон Гелхвидзе). В MARC21 это поле 100; латинская альтернативная форма <strong>Gelxvije, Samson</strong> находится в поле 880. Таким образом, грузинское написание подтверждено непосредственно каталогом РГБ, а не только транслитерацией из сторонних источников.</p><p id="434d1b19-e67b-81ed-9a09-ee980f460f76" class="" dir="auto">Важное новое практическое указание: карточка прямо сообщает, что документ находится в открытом доступе полностью и предлагает действие «Читать онлайн» в просмотрщике РГБ. Это даёт отдельный официальный маршрут к экземпляру монографии, помимо двух идентичных PDF, уже имеющихся в архивном файловом поиске. Сам переход в просмотрщик при этой проверке не открыл отдельную страницу документа, поэтому фактическое чтение страницы 40 ещё не выполнено.</p><p id="434d1b19-e67b-8121-83c6-df3f3adcdcb2" class="" dir="auto">Каталожные реквизиты повторно сверены: Тбилиси, 2015; 481 с.; ISBN 978-9941-0-7389-2; шифр хранения CVL ЗВ 62-3/159; поле MARC21 504 — «Библиогр.: с. 40».</p><p id="434d1b19-e67b-81b9-8c03-db837f624993" class="" dir="auto">Источник: Российская государственная библиотека, запись 01009793252, карточка и MARC21: <a href="https://search.rsl.ru/ru/record/01009793252">https://search.rsl.ru/ru/record/01009793252</a>.</p><p id="434d1b19-e67b-8138-bf85-cd396db9319d" class="" dir="auto">Статус: каталожные данные и сообщение РГБ об открытом полном доступе подтверждены. Текст страницы 40 и сам просмотренный экземпляр пока не подтверждены; не считать библиографию извлечённой до фактического просмотра.</p><h2 id="434d1b19-e67b-814e-ab91-e6899d911477" class="" dir="auto">28. Независимая международная библиографическая индексация статьи 1994 года (12.12.2026)</h2><p id="434d1b19-e67b-81bc-ab8e-dcc4c7daf55f" class="" dir="auto">В ходе дополнительного поиска найдено независимое библиографическое подтверждение статьи Самсона П. Гелхвидзе 1994 года в международной базе EurekaMag.</p><p id="434d1b19-e67b-812a-bf6a-eee8f37d0c7e" class="" dir="auto"><strong>Автор:</strong> Gelkhvidze, S.P.</p><p id="434d1b19-e67b-81e5-8b3e-cc798d635b93" class="" dir="auto"><strong>Английское заглавие:</strong> “Factors influencing seismic stability of buildings and structures”.</p><p id="434d1b19-e67b-8152-a307-fa54c88b28c4" class="" dir="auto"><strong>Журнал в латинизированной форме:</strong> Sak&#x27;art&#x27;velos SSR Mec&#x27;nierebat&#x27;a Akademiis Moambe (Сообщения Академии наук Грузии).</p><p id="434d1b19-e67b-8139-8750-daf62e57b0b5" class="" dir="auto"><strong>Год:</strong> 1994.</p><p id="434d1b19-e67b-8162-a100-da693720185c" class="" dir="auto"><strong>Номер:</strong> 2.</p><p id="434d1b19-e67b-81a9-a77b-e329440d37e5" class="" dir="auto"><strong>Страницы:</strong> 306–313.</p><p id="434d1b19-e67b-8165-bcba-c96ae34beb30" class="" dir="auto">Запись EurekaMag приводит том/выпуск как 2 и страницы 306–313; том 150 подтверждается ранее найденной «Летописью журнальных статей» 1995 года, запись № 1453. Английское заглавие в EurekaMag соответствует русскому заглавию, зафиксированному в летописи: «О факторах, влияющих на сейсмостойкость зданий и сооружений».</p><p id="434d1b19-e67b-8142-8993-d1c9d3309dd0" class="" dir="auto"><strong>Источники:</strong></p><ul id="434d1b19-e67b-8100-8f52-d39f4b91cad5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">EurekaMag, библиографическая запись Gelkhvidze, S.P. 1994: <a href="https://6d19f65a-441e-4e03-8a47-22aa161e7e3d.eurekamag.com/research/018/395/">https://6d19f65a-441e-4e03-8a47-22aa161e7e3d.eurekamag.com/research/018/395/</a> (позиция 199).</li></ul><ul id="434d1b19-e67b-817e-96b0-ebcd03df8056" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Национальная парламентская библиотека Грузии, «Летопись журнальных статей», 1995, № 11–12, запись № 1453: <a href="https://dspace.nplg.gov.ge/bitstream/1234/586707/1/Jurnalis_Statiebis_Matiane_1995_N11-12.pdf">https://dspace.nplg.gov.ge/bitstream/1234/586707/1/Jurnalis_Statiebis_Matiane_1995_N11-12.pdf</a>.</li></ul><p id="434d1b19-e67b-81a4-b5c4-e2717b552ff6" class="" dir="auto"><strong>Оценка доказательства:</strong> это независимое второе библиографическое подтверждение уже известной статьи, а не новая публикация. Оно помогает связать русское заглавие с международной латинизированной записью названия журнала. Полный текст статьи по-прежнему не найден; содержание и библиографию на странице 313 нельзя считать проверенными.</p><p id="434d1b19-e67b-8125-81c2-da4382315e8b" class="" dir="auto">Статус: добавлено как перекрёстное библиографическое подтверждение; исходные записи и документы не изменялись.</p><h2 id="434d1b19-e67b-8189-9a04-ee0a14e2cd1b" class="" dir="auto">29. Новая научная публикация: динамический расчёт высоких дымовых труб (1997; представлена в 1996 году)</h2><p id="434d1b19-e67b-8164-b3f6-d888944eef3b" class="" dir="auto">Обнаружена отдельная научная статья Самсона Гелхвидзе на официальном сайте Академии наук Грузии, в архиве журнала <em>Moambe</em>.</p><p id="434d1b19-e67b-81a8-bc8d-d2fc429d303a" class="" dir="auto"><strong>Автор:</strong> S. Gelkhvidze.</p><p id="434d1b19-e67b-8145-88f2-cfa793764050" class="" dir="auto"><strong>Название:</strong> “Analysis of High-Level Smoke-Stacks for Dynamic Influences”.</p><p id="434d1b19-e67b-810f-a624-f8a8d8b03c5d" class="" dir="auto"><strong>Раздел:</strong> Structural Mechanics (Строительная механика).</p><p id="434d1b19-e67b-81ce-93a3-cb475e6de0ee" class="" dir="auto"><strong>Издание:</strong> <em>Moambe</em>.</p><p id="434d1b19-e67b-81d6-98bc-e4d502b0246b" class="" dir="auto"><strong>Выходные данные выпуска:</strong> 1997, volume 156, number 3, November–December.</p><p id="434d1b19-e67b-81f7-a7bf-f6ff6dd11107" class="" dir="auto"><strong>Дата представления статьи:</strong> 27 декабря 1996 года; представлена академиком А. Дзидзигури.</p><p id="434d1b19-e67b-817d-94ee-c04a73f50ebd" class="" dir="auto"><strong>Аннотация:</strong> рассматривается задача анализа дымовых труб при динамических воздействиях. Автор указывает на необходимость совершенствования архитектурно-проектных и конструктивных схем, расчётных моделей сооружений и моделей внешних динамических нагрузок, чтобы полнее определять резервы несущей способности конструкций.</p><p id="434d1b19-e67b-8159-a9ce-cc02058a8969" class="" dir="auto"><strong>Ключевые слова в публикации:</strong> dynamic matrix; oscillations; seismic and wind loading (динамическая матрица; колебания; сейсмические и ветровые нагрузки).</p><p id="434d1b19-e67b-819c-a4b7-f549f55122b2" class="" dir="auto"><strong>Первичный источник:</strong> официальный архив публикаций Академии наук Грузии, страница выпуска <em>Moambe</em>, 1997, том 156, № 3: <a href="https://science.org.ge/old/moambe/pub6/spis56_3.htm">https://science.org.ge/old/moambe/pub6/spis56_3.htm</a>. В открытой странице запись находится в разделе STRUCTURAL MECHANICS; страница содержит заголовок выпуска, имя автора, название, дату представления, аннотацию и ключевые слова.</p><p id="434d1b19-e67b-8154-8fc7-f3529b9149be" class="" dir="auto"><strong>Степень подтверждения:</strong> полная библиографическая запись и аннотация доступны в официальном академическом архиве. Это самостоятельная научная публикация, ранее не внесённая в восстановленный перечень. Точный диапазон страниц в доступной HTML-версии не указан; не додумывать его.</p><p id="434d1b19-e67b-81c4-be2f-e3ad75f73c5c" class="" dir="auto"><strong>Научное значение для библиографии:</strong> публикация непосредственно связывает исследования Самсона с динамическим анализом высотных инженерных сооружений и воздействием ветровых и сейсмических нагрузок. Её следует учитывать отдельно от статьи 1989 года о консольном стержне с шестью степенями свободы и статьи 1994 года о факторах сейсмостойкости зданий и сооружений.</p><p id="434d1b19-e67b-8179-bdaf-cfc572707096" class="" dir="auto"><strong>Статус:</strong> новая позиция внесена в научный архив как подтверждённая по официальному академическому источнику. Оригиналы ранее сохранённых документов и записи не заменялись.</p><h2 id="434d1b19-e67b-8147-bbb1-c30b4528646c" class="" dir="auto">30. Авторское уточнение о диссертации Талала Хашима Аль Хаяли: связь с расчётом дымовых труб (12.12.2026)</h2><p id="434d1b19-e67b-81e8-857b-faeaa1c8580a" class="" dir="auto">Самсон Гелхвидзе сообщил дополнительное воспоминание о ранее описанной им научно-руководящей работе: диссертация иракского исследователя Талала Хашима Аль Хаяли (Талал Аль-Хаяли), над которой Самсон работал как второй научный руководитель совместно с М. А. Марджанишвили, также касалась расчёта дымовых труб.</p><p id="434d1b19-e67b-8101-a49e-e78ad323b101" class="" dir="auto"><strong>Источник уточнения:</strong> личное воспоминание Самсона Гелхвидзе, сообщённое в беседе 12.12.2026. Это ценный авторский источник, но пока не подтверждён текстом автореферата, диссертации или официальной карточкой.</p><p id="434d1b19-e67b-8172-92f3-ed386dddd61d" class="" dir="auto"><strong>Почему это существенно:</strong> ранее в архиве зафиксирована отдельная статья Самсона Гелхвидзе “Analysis of High-Level Smoke-Stacks for Dynamic Influences”, опубликованная в <em>Moambe</em>, 1997, том 156, № 3; статья была представлена 27.12.1996 академиком А. Дзидзигури. Воспоминание о дымовых трубах в диссертационной работе Аль Хаяли создаёт возможную научно-тематическую связь между исследовательской работой с аспирантом и собственной публикацией Самсона о динамическом анализе высоких дымовых труб.</p><p id="434d1b19-e67b-81e9-8f34-cd4fb6adffbd" class="" dir="auto"><strong>Осторожность атрибуции:</strong> не следует пока утверждать, что статья 1997 года непосредственно выросла из диссертации Аль Хаяли, что её расчётная методика полностью совпадала с диссертационной или что дымовые трубы были единственным объектом диссертации. Для этого необходимо сверить титульный лист, автореферат, оглавление и текст диссертации.</p><p id="434d1b19-e67b-8105-8b4a-cae990900545" class="" dir="auto"><strong>Уточнение ранее записанного названия:</strong> в предыдущих архивных заметках рабочая формулировка темы передавалась как «Сооружения башенного типа с выключающими связями». До получения первичного документа считать её предварительной формулировкой, не окончательным заглавием диссертации.</p><p id="434d1b19-e67b-8195-8f82-e36ff87f787d" class="" dir="auto"><strong>Следующие шаги проверки:</strong></p><ol type="1" id="434d1b19-e67b-8197-a2f3-e7bb5815e660" class="numbered-list" start="1" dir="auto"><li>Искать автореферат и диссертацию по вариантам имени Talal Hashim Al-Hayali / Talal H. Al Hayali / Талал Хашим Аль Хаяли и по теме дымовых труб, высотных башенных сооружений и выключающихся связей.</li></ol><ol type="1" id="434d1b19-e67b-8106-80de-c169929d53c1" class="numbered-list" start="2" dir="auto"><li>Сверить, рассматривались ли в диссертации дымовые трубы как частный случай башенных сооружений.</li></ol><ol type="1" id="434d1b19-e67b-8126-a483-ddf63e3ffaa2" class="numbered-list" start="3" dir="auto"><li>Сопоставить расчётные модели диссертации с содержанием статьи Самсона 1997 года о динамических воздействиях на высокие дымовые трубы.</li></ol><ol type="1" id="434d1b19-e67b-817b-b486-f475ec8ee42f" class="numbered-list" start="4" dir="auto"><li>После получения первоисточника уточнить официальное название, год, специальность, состав руководителей и вклад Самсона.</li></ol><p id="434d1b19-e67b-818d-80d5-c4147bb75907" class="" dir="auto"><strong>Статус:</strong> внесено как авторское воспоминание и перспективная исследовательская связь, не как независимо подтверждённый факт о содержании диссертации. Ранее внесённые записи не заменялись и не удалялись.</p><h2 id="434d1b19-e67b-81fc-b05b-e79b62922afd" class="" dir="auto">31. Новая публикация 1997 года: метод построения матриц жёсткости в динамике перекрёстных и рамных систем</h2><p id="434d1b19-e67b-81be-8672-f7746f7f2ecf" class="" dir="auto">В официальной «Летописи журнальных статей» Грузии за 1997 год обнаружена самостоятельная библиографическая запись Самсона Гелхвидзе.</p><p id="434d1b19-e67b-813f-bf0b-e4339c1a3141" class="" dir="auto"><strong>Автор:</strong> გელხვიძე ს. (Гелхвидзе С.).</p><p id="434d1b19-e67b-8129-b86a-f87acd25b8ba" class="" dir="auto"><strong>Название на грузинском:</strong> «სიხისტის მატრიცების აგების ხერხის შესახებ ჯვარედინი და ჩარჩოვანი სისტემების დინამიკაში».</p><p id="434d1b19-e67b-81ba-985b-f4b28f2e5b80" class="" dir="auto"><strong>Рабочий перевод названия:</strong> «О методе построения матриц жёсткости в динамике перекрёстных и рамных систем». Перевод предварительный; окончательную русскую формулировку следует сверить с оригиналом статьи.</p><p id="434d1b19-e67b-8180-a577-fd87dec88c65" class="" dir="auto"><strong>Издание:</strong> «საქ. მეცნ. აკად. მოამბე» — «Сообщения Академии наук Грузии» (<em>Moambe</em>).</p><p id="434d1b19-e67b-8118-8a01-d8c8a71aea24" class="" dir="auto"><strong>Выходные данные:</strong> 1997, том 155, № 3, страницы 440–445; библиография на странице 445.</p><p id="434d1b19-e67b-81e9-990e-e2c174495d9e" class="" dir="auto"><strong>Номер записи в государственной летописи:</strong> 1449.</p><p id="434d1b19-e67b-81b1-83d1-d2b46ba41e31" class="" dir="auto"><strong>Источник:</strong> Национальная парламентская библиотека Грузии, «Летопись журнальных статей», 1997, № 10–11, запись № 1449: <a href="https://dspace.nplg.gov.ge/bitstream/1234/586710/1/Jurnalis_Statiebis_Matiane_1997_N10-11.pdf#page=28">PDF государственного библиографического указателя</a>. В записи указаны автор, грузинское заглавие, журнал, год, том, номер, страницы и наличие библиографии.</p><p id="434d1b19-e67b-8105-b91f-dfcb6afbf24b" class="" dir="auto"><strong>Оценка доказательства:</strong> это новая отдельная публикация в восстановленном перечне. Источник является официальным государственным библиографическим указателем, а не полным текстом статьи. Оригинал статьи пока не получен.</p><h2 id="434d1b19-e67b-81fe-b38c-db5f39aee9ab" class="" dir="auto">32. Новая публикация 1997 года: сейсмостойкость дымовых труб</h2><p id="434d1b19-e67b-8176-9fd6-fdd950731450" class="" dir="auto">В той же официальной «Летописи журнальных статей» за 1997 год обнаружена ещё одна самостоятельная публикация Самсона Гелхвидзе.</p><p id="434d1b19-e67b-814b-a3a5-f9e2ae05aecf" class="" dir="auto"><strong>Автор:</strong> გელხვიძე ს. (Гелхвидзе С.).</p><p id="434d1b19-e67b-8138-9e14-ca52f7ed085e" class="" dir="auto"><strong>Название на грузинском:</strong> «საკვამლე მილების ნაგებობათა სეისმომედეგობის უზრუნველყოფა მათი ნგრევა–დაზიანების ანალიზის საფუძველზე».</p><p id="434d1b19-e67b-81e5-b951-e7a251541247" class="" dir="auto"><strong>Рабочий перевод названия:</strong> «Обеспечение сейсмостойкости сооружений дымовых труб на основе анализа их разрушений и повреждений».</p><p id="434d1b19-e67b-8124-8420-c2644a8a5962" class="" dir="auto"><strong>Издание:</strong> «მეცნიერება და ტექნიკა» — «Наука и техника».</p><p id="434d1b19-e67b-8117-ba27-e5ff4e59a54a" class="" dir="auto"><strong>Выходные данные:</strong> 1997, № 1–3, страницы 132–135; библиография на странице 135.</p><p id="434d1b19-e67b-812b-9476-fc8b478fa23e" class="" dir="auto"><strong>Номер записи в государственной летописи:</strong> 1450.</p><p id="434d1b19-e67b-81ed-8266-e57be57522d7" class="" dir="auto"><strong>Источник:</strong> Национальная парламентская библиотека Грузии, «Летопись журнальных статей», 1997, № 10–11, запись № 1450: <a href="https://dspace.nplg.gov.ge/bitstream/1234/586710/1/Jurnalis_Statiebis_Matiane_1997_N10-11.pdf#page=28">PDF государственного библиографического указателя</a>. В записи непосредственно приведены автор, название, журнал, год, номер и страницы.</p><p id="434d1b19-e67b-819f-90b0-f3f5e1e292d7" class="" dir="auto"><strong>Важное разграничение:</strong> эта публикация не тождественна статье Самсона Гелхвидзе “Analysis of High-Level Smoke-Stacks for Dynamic Influences”, опубликованной в <em>Moambe</em> в 1997 году, том 156, № 3. Это две разные статьи в разных изданиях, с разными названиями и выходными данными. Обе должны учитываться отдельно.</p><p id="434d1b19-e67b-8186-91a3-e92cdb74dc9f" class="" dir="auto"><strong>Оценка доказательства:</strong> библиографическая запись подтверждена государственным указателем. Полный текст статьи и её список литературы пока не получены; содержание не следует реконструировать только по названию.</p><p id="434d1b19-e67b-8128-a269-c24158ae6d26" class="" dir="auto"><strong>Статус разделов 31–32:</strong> внесены две новые самостоятельные библиографические позиции 1997 года. Ранее сохранённые разделы и документы не изменялись и не удалялись.</p><h2 id="434d1b19-e67b-8121-8a6b-e780f0dc0bd8" class="" dir="auto">33. Уточнение по цифровому архиву журнала «Наука и техника» / «Наука и технологии» (12.12.2026)</h2><p id="434d1b19-e67b-81bb-8b93-fd35f0635b1e" class="" dir="auto">В цифровой библиотеке Национальной парламентской библиотеки Грузии обнаружена отдельная коллекция периодического издания, в которой журнал описан как выходящий в Тбилиси с 1949 года. Каталог прямо указывает, что до 2000 года издание выходило под названием «მეცნიერება და ტექნიკა» («Наука и техника»), а позднее — «მეცნიერება და ტექნოლოგიები» («Наука и технологии»).</p><p id="434d1b19-e67b-814f-850f-cff7643dacfb" class="" dir="auto"><strong>Идентификация издания:</strong></p><ul id="434d1b19-e67b-8112-ab76-f7faaf94b238" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Грузинское название прежнего периода: «მეცნიერება და ტექნიკა».</li></ul><ul id="434d1b19-e67b-8105-8db0-df8988af659b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Английская форма современного названия коллекции: <em>Metsniereba da technologiebi (Science and technologies)</em>.</li></ul><ul id="434d1b19-e67b-8163-8a4c-ef09a0cbbea2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ISSN, указанный в карточках выпусков: 0130-7061.</li></ul><ul id="434d1b19-e67b-811e-9c75-fd2fa2160d67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">В коллекции Национальной парламентской библиотеки отображается 621 единица хранения; среди них имеются оцифрованные выпуски за 1990-е годы.</li></ul><p id="434d1b19-e67b-81b2-96d8-c9ffd6ad92a1" class="" dir="auto"><strong>Проверенный пример доступного выпуска:</strong> «მეცნიერება და ტექნიკა», 1998, № 7–9, отдельная цифровая карточка Национальной парламентской библиотеки: <a href="https://dspace.nplg.gov.ge/handle/1234/558915">карточка выпуска 1998 года</a>. Карточка сообщает о наличии PDF-файла объёмом 70,33 МБ. Этот выпуск не является доказательством публикации Самсона; он подтверждает доступность цифрового фонда журнала и помогает выстроить дальнейший поиск по годам и номерам.</p><p id="434d1b19-e67b-8159-ac22-e8c5a3920a44" class="" dir="auto"><strong>Основной каталог коллекции:</strong> <a href="https://dspace.nplg.gov.ge/handle/1234/552058">Национальная парламентская библиотека Грузии — «Наука и технологии»</a>.</p><p id="434d1b19-e67b-818e-b2b3-e5cb6950f5bf" class="" dir="auto"><strong>Значение для восстановления библиографии:</strong> поиск публикаций Самсона в этом издании следует продолжать не только по названию «Наука и техника», но и по его позднейшему названию, ISSN 0130-7061, годам и номерам выпусков. При этом совпадение журнала и года само по себе не подтверждает авторство конкретной статьи.</p><p id="434d1b19-e67b-819b-abd7-ff3d1cb24e3e" class="" dir="auto"><strong>Статус:</strong> внесено как новый библиографический маршрут к оцифрованному фонду периодики. Новая статья Самсона этим каталогом пока не установлена; ранее подтверждённые публикации не дублируются.</p><h2 id="434d1b19-e67b-81c3-8226-d30605c9fed8" class="" dir="auto">34. Новая позиция в оглавлении авторской монографии 2015 года — работа № 74</h2><p id="434d1b19-e67b-81e5-b31d-c1d33c5cd72e" class="" dir="auto">При повторном исследовании цифрового экземпляра монографии Самсона Гелхвидзе «Сейсмостойкость зданий-сооружений, мои 75 лучших партий» (Тбилиси, 2015) обнаружена ранее не внесённая в архив позиция в оглавлении собрания научных работ.</p><p id="434d1b19-e67b-8165-8083-d3dbf7240898" class="" dir="auto"><strong>Номер позиции:</strong> 74 из 75.</p><p id="434d1b19-e67b-8172-8ae6-cec02fb3772e" class="" dir="auto"><strong>Заглавие:</strong> «К вопросу пространственного динамического расчёта рам с распределёнными по узлам массами, обладающими тремя степенями свободы». Точное русское заглавие установлено по первой странице самой статьи (PDF-монографии, стр. 412; печатная страница 100). Прежняя предварительная расшифровка заглавия по грузинской строке оглавления была неточной и заменена.</p><p id="434d1b19-e67b-81ce-9a50-fcf740696ae4" class="" dir="auto"><strong>Страница начала работы:</strong> 411.</p><p id="434d1b19-e67b-81f1-b0b4-d15e9253528f" class="" dir="auto"><strong>Источник:</strong> цифровой экземпляр монографии 2015 года, оглавление в конце PDF (PDF-страница 484 из 487); поиск по файлу Library, файл «Сейсмостойкость зданий-сооружений, мои 75 лучших партий-2015.pdf».</p><p id="434d1b19-e67b-811a-8a32-f3660f3a28d3" class="" dir="auto"><strong>Статус подтверждения:</strong> заглавие, номер позиции и страница подтверждены непосредственно оглавлением авторской монографии. Это подтверждает включение работы в авторский корпус 75 научных трудов, но само по себе не устанавливает первоначальное место и год публикации. Для полной библиографической карточки требуется проверить текст работы, начинающийся на странице 411, и его выходные данные.</p><p id="434d1b19-e67b-81e3-b119-ff7c9bfdf17e" class="" dir="auto"><strong>Значение для дальнейшего поиска:</strong> использовать точное заглавие как самостоятельный поисковый ключ; не смешивать эту работу с публикацией 1989 года о консольной системе с шестью степенями свободы и не приписывать ей неподтверждённый выпуск сборника «Алгоритмы и программы».</p><h2 id="434d1b19-e67b-81cb-9914-f8ff2552c00a" class="" dir="auto">35. Установлены оригинальные выходные данные работы № 74 — публикация 2001 года</h2><p id="434d1b19-e67b-81f6-95df-f8e6768cc9a7" class="" dir="auto">В цифровом экземпляре авторской монографии 2015 года проверены не только оглавление, но и страницы самой статьи (PDF-страницы 411–416; печатные страницы 100–104). На странице 100 непосредственно напечатаны авторы, точное русское заглавие и начало текста.</p><p id="434d1b19-e67b-818e-bf89-f90b3198d589" class="" dir="auto"><strong>Авторы:</strong> С. П. Гелхвидзе, Н. П. Джавахишвили.</p><p id="434d1b19-e67b-81ad-a39f-cb60b3992042" class="" dir="auto"><strong>Точное название:</strong> «К вопросу пространственного динамического расчёта рам с распределёнными по узлам массами, обладающими тремя степенями свободы».</p><p id="434d1b19-e67b-810d-8647-d2dcca65e3f1" class="" dir="auto"><strong>Издание:</strong> «შრომები» («Труды») Грузинского технического университета.</p><p id="434d1b19-e67b-8157-a49e-f967ba307e3d" class="" dir="auto"><strong>Выпуск:</strong> № 6 (439), 2001 год.</p><p id="434d1b19-e67b-810e-8aa0-ca44998be0c9" class="" dir="auto"><strong>ISSN выпуска:</strong> 1512-0996.</p><p id="434d1b19-e67b-8133-8e71-eb24ec56d987" class="" dir="auto"><strong>Страницы:</strong> 100–104.</p><p id="434d1b19-e67b-81e6-a4b9-d4a5cf859da1" class="" dir="auto"><strong>УДК:</strong> 624.042.8.</p><p id="434d1b19-e67b-8137-b4ff-d8597a7abaa6" class="" dir="auto"><strong>Номер работы в оглавлении монографии:</strong> 74; в оглавлении указана начальная страница 411 (нумерация PDF), что соответствует печатной странице 100 журнального оттиска.</p><p id="434d1b19-e67b-8137-a7fb-cef89e73f551" class="" dir="auto"><strong>Непосредственная проверка:</strong> PDF-страница 411 — титульный лист выпуска с названием издания на грузинском языке, номером 6 (439), ISSN и годом 2001; PDF-страница 412 — первая страница статьи с именами авторов и полным русским заглавием; PDF-страницы 413–416 продолжают текст до печатной страницы 104.</p><p id="434d1b19-e67b-8149-91a1-c6855a11d259" class="" dir="auto"><strong>Содержание по прочитанному началу статьи:</strong> рассматривается пространственная динамическая расчётная модель рамной/перекрёстной системы с сосредоточенными по узлам массами, каждая из которых обладает тремя степенями свободы; обсуждаются инерционные характеристики, матрицы жёсткости и масс, собственные частоты и формы колебаний, а также расчёт при поступательных и крутильных сейсмических воздействиях. Это краткое описание основано на просмотренных страницах, а не на пересказе всей статьи.</p><p id="434d1b19-e67b-8161-a850-cc7ebdf6ab94" class="" dir="auto"><strong>Библиография внутри статьи:</strong> на печатной странице 104 приведены, в частности, ссылки на публикации С. П. Гелхвидзе 1997 года о построении матриц жёсткости в динамике перекрёстных и рамных систем и о расчёте сооружений на динамические воздействия, а также на программу расчёта сооружений, поданную в ГРНИТИ 29.08.1995 (регистрационный номер в распознанном тексте читается не полностью). Эти ссылки дают новые направления для восстановления более ранних работ и программных разработок.</p><p id="434d1b19-e67b-81aa-ae5a-d20952d893d2" class="" dir="auto"><strong>Статус доказательства:</strong> первичный журнальный оттиск статьи проверен внутри цифрового экземпляра авторской монографии. Это надёжнее одной каталожной или оглавительной записи. Предварительная формулировка названия в разделе 34 исправлена на точное русское заглавие, прочитанное на первой странице статьи. Оригинал монографии сохранён без изменений.</p><h2 id="434d1b19-e67b-8141-b0ae-ca87cb745be6" class="" dir="auto">36. Новые библиографические следы в списке литературы статьи 2001 года</h2><p id="434d1b19-e67b-81b2-9cfb-d78228534cb7" class="" dir="auto">На последней странице проверенной статьи С. П. Гелхвидзе и Н. П. Джавахишвили (печатная страница 104 выпуска «Труды» Грузинского технического университета, 2001, № 6 (439)) обнаружен список литературы, содержащий несколько важных ссылок на более ранние работы и разработку Самсона.</p><p id="434d1b19-e67b-8191-9243-cd140e8519cc" class="" dir="auto"><strong>След № 1 — публикация 1997 года, требующая сверки:</strong></p><p id="434d1b19-e67b-8113-95cc-cce11d1fe39a" class="" dir="auto">В списке указано: С. П. Гелхвидзе, «О способе построения матриц жёсткости в динамике перекрёстных и рамных систем», «Сообщения Академии наук Грузии», том 155, № 3, Тбилиси, 1997, страницы 407–412.</p><p id="434d1b19-e67b-818a-85e6-ebaa107677a6" class="" dir="auto"><strong>Расхождение:</strong> ранее в архив внесена статья 1997 года со сходным названием, но с другими страницами — 440–445, подтверждённая государственной «Летописью журнальных статей» (раздел 31). Нельзя автоматически считать эти записи одной и той же публикацией. Возможны две отдельные работы, вариант заглавия либо ошибка в списке литературы статьи 2001 года. Требуется сверка самого тома 155, № 3, и его оглавления. До такой проверки обе записи не объединять.</p><p id="434d1b19-e67b-81ef-b655-f92450049c3b" class="" dir="auto"><strong>След № 2 — публикация 1998 года:</strong></p><p id="434d1b19-e67b-8105-8592-e09b44172756" class="" dir="auto">В списке указана работа С. П. Гелхвидзе «О новом способе построения алгоритма расчёта зданий и сооружений на динамические воздействия», журнал «Наука и техника», 1998, № 7–9, страницы 57–60.</p><p id="434d1b19-e67b-8192-865a-d9f8f3dd0fda" class="" dir="auto">Каталог Национальной парламентской библиотеки Грузии подтверждает существование оцифрованного выпуска «მეცნიერება და ტექნიკა N7-9» за 1998 год, ISSN 0130-7061, с PDF-файлом в составе коллекции. Карточка выпуска: <a href="https://dspace.nplg.gov.ge/handle/1234/558915">NPLG, выпуск 1998 года № 7–9</a>.</p><p id="434d1b19-e67b-815f-9abb-fc0938a08c09" class="" dir="auto"><strong>Статус:</strong> выходные данные статьи пока известны по библиографии статьи 2001 года; сам выпуск доступен в цифровом фонде, но страницы 57–60 и авторство ещё требуют непосредственной проверки. Не считать статью полностью подтверждённой до просмотра этих страниц.</p><p id="434d1b19-e67b-81fa-971a-dba8e5289b81" class="" dir="auto"><strong>След № 3 — программная разработка, заявленная в 1995 году:</strong></p><p id="434d1b19-e67b-8129-a263-eb156838a26d" class="" dir="auto">В том же списке литературы приведена «Программа расчёта сооружений протяжённой в плане формы в виде перекрёстных и рамных систем с массами, обладающими тремя степенями свободы, на горизонтальные и вертикальные поступательные и крутильные сейсмические воздействия». В библиографической строке указаны ГРНТИ / «Техноформ» и дата 29.08.1995; регистрационный индекс в имеющемся скане читается не вполне надёжно.</p><p id="434d1b19-e67b-8120-8efa-e6dc7923d6a2" class="" dir="auto"><strong>Статус:</strong> это ссылка, напечатанная в статье 2001 года, то есть документально зафиксированное упоминание программной разработки. Сам регистрационный документ, карточка регистрации или текст программы пока не обнаружены. Не называть её патентом: по имеющимся сведениям речь идёт о программе/регистрационной записи.</p><p id="434d1b19-e67b-8155-b4ab-c9471d063c4c" class="" dir="auto"><strong>Значение:</strong> три ссылки расширяют поиск в направлении публикации 1998 года, возможной дополнительной статьи 1997 года и регистрации программного обеспечения в 1995 году. Все три позиции отмечены как поисковые следы с разной степенью подтверждения; они не подменяют первичные документы.</p><h2 id="434d1b19-e67b-8126-b318-fe29ba93594d" class="" dir="auto">37. Уточнение по грузинскому противоселевому патенту с участием С. П. Гелхвидзе — найден номер 582 (1997)</h2><p id="434d1b19-e67b-8120-9430-d1d428e35f0f" class="" dir="auto">В библиографии научного труда по защите народнохозяйственных объектов от грязекаменных и селевых потоков обнаружена отдельная запись о грузинском патенте, где Самсон Гелхвидзе прямо указан среди соавторов.</p><p id="434d1b19-e67b-8155-a9db-ee39d84938ad" class="" dir="auto"><strong>Название:</strong> «Противоселевое сооружение».</p><p id="434d1b19-e67b-81a0-8c14-e7209712a46d" class="" dir="auto"><strong>Номер патента:</strong> 582.</p><p id="434d1b19-e67b-810c-bbdc-cb0571cde5bd" class="" dir="auto"><strong>Классификация:</strong> E02B 8/06.</p><p id="434d1b19-e67b-8141-9133-ce304b1680a3" class="" dir="auto"><strong>Соавторы, как приведены в библиографии:</strong> Г. В. Гавардашвили, В. А. Тархнишвили, М. Н. Надарая, С. П. Гелхвидзе, Г. Р. Гарсенишвили.</p><p id="434d1b19-e67b-814f-a812-f0b236ff8a91" class="" dir="auto"><strong>Публикация патентной записи:</strong> «Официальный бюллетень промышленной собственности Грузии», 1997, № 1 (10), страницы 47–48; указано, что сведения опубликованы на грузинском, английском и русском языках.</p><p id="434d1b19-e67b-8197-80eb-e01b6e170b5e" class="" dir="auto"><strong>Источник:</strong> библиографический список в издании «Защита народнохозяйственных объектов от грязекаменных и селевых потоков», 2017, PDF, страница 17: <a href="https://www.debrisflow.ru/wp-content/uploads/2019/05/Vlasov_vol3_2017.pdf#page=17">цифровая копия издания</a>. Это вторичный библиографический источник, но он приводит номер патента, название, классификацию, полный список авторов, номер и страницы официального бюллетеня.</p><p id="434d1b19-e67b-81bd-b697-ec7954b53a2a" class="" dir="auto"><strong>Важное уточнение к прежней записи:</strong> ранее в архиве упоминалось положительное решение/патент № 9244 от 1994 года по близкому названию и с тем же кругом соавторов — на основании другой вторичной библиографической записи. Теперь обнаружена более конкретная библиографическая ссылка на грузинский патент № 582, опубликованный в 1997 году. Нельзя без изучения патентного дела утверждать, что № 9244 и № 582 — один документ, что один номер заменяет другой или что это две разные разработки. До получения официального бюллетеня и самого патентного дела обе ссылки сохраняются раздельно, а запись № 9244 остаётся требующей проверки.</p><p id="434d1b19-e67b-8119-9773-eb09545f902a" class="" dir="auto"><strong>Статус доказательства:</strong> участие Самсона Гелхвидзе в патенте № 582 подтверждено опубликованной библиографической записью с явным перечислением соавторов; изображение официального патента и полный текст патентного описания пока не получены. Поэтому в архиве это отмечено как сильное вторичное подтверждение, а не как просмотренный оригинал патента.</p><p id="434d1b19-e67b-81b3-8ab7-c6784cafd845" class="" dir="auto"><strong>Следующий шаг:</strong> найти выпуск «Официального бюллетеня промышленной собственности Грузии» за 1997 год, № 1 (10), и проверить страницы 47–48; затем сопоставить их с ранее найденной ссылкой на № 9244.</p><h2 id="434d1b19-e67b-81e7-8b36-c1d74051c54f" class="" dir="auto">38. Критическая сверка соавторства по грузинскому патенту № 582 (1997)</h2><p id="434d1b19-e67b-81cd-a701-f7e7f06f69af" class="" dir="auto">После внесения раздела 37 обнаружено расхождение между двумя независимыми библиографическими источниками.</p><p id="434d1b19-e67b-81b9-ab0a-f0c52100099d" class="" dir="auto"><strong>Источник А — А. Ю. Власов, 2017:</strong> в библиографическом указателе «Селевые явления на территории стран СНГ и меры борьбы с ними», часть 3, запись № 154, патент № 582 назван «Противоселевое сооружение», классификация E 02 B 8/06, «Официальный бюллетень промышленной собственности Грузии», 1997, № 1 (10), с. 47–48. В списке авторов указаны Г. В. Гавардашвили, В. А. Тархнишвили, М. Н. Надарая, С. П. Гелхвидзе и Г. Р. Гарсенишвили. Источник: <a href="https://www.debrisflow.ru/wp-content/uploads/2019/05/Vlasov_vol3_2017.pdf#page=17">PDF Власова, страница 17</a>; текст записи доступен в распознанной версии по строкам 531–535.</p><p id="434d1b19-e67b-81b3-b5c3-c57d2fd3107e" class="" dir="auto"><strong>Источник Б — биографическая книга Гиви Гаваршвили «Жизнь и деятельность», 2009:</strong> в хронологическом указателе научных трудов Г. В. Гаваршвили, запись № 51 за 1997 год, тот же патент № 582, бюллетень № 1 (10), страница 48. В перечислении соавторов указаны В. А. Тархнишвили, М. Н. Надарая и Г. Р. Гарсенишвили; Самсон Гелхвидзе в этой записи отсутствует. Источник: цифровая книга Национальной парламентской библиотеки Грузии, <a href="https://dspace.nplg.gov.ge/bitstream/1234/6486/1/Gavardashvili_Givi.PDF#page=102">PDF, страница 102</a>; распознанный текст, строки 1861–1867.</p><p id="434d1b19-e67b-818b-b8a8-df9e958b2a35" class="" dir="auto"><strong>Оценка:</strong> два источника согласны в номере, названии, годе, номере бюллетеня и странице патента, но расходятся в составе авторов. Власов прямо включает С. П. Гелхвидзе; биографическая библиография Гаваршвили его не перечисляет. Ни один из этих источников не заменяет оригинальную публикацию патента. Поэтому авторство Самсона по патенту № 582 следует считать спорным до проверки официального бюллетеня № 1 (10) за 1997 год, страниц 47–48, либо регистрационного дела Sakpatenti.</p><p id="434d1b19-e67b-8141-8b72-f9caf5ac546a" class="" dir="auto"><strong>Исправление статуса предыдущего раздела 37:</strong> запись не удаляется, поскольку она отражает реальную библиографическую ссылку Власова; однако формулировку «сильное вторичное подтверждение участия» считать чрезмерно уверенной. Корректный статус — «противоречивые вторичные библиографические сведения; первичная проверка обязательна». Не использовать патент № 582 как бесспорно принадлежащую Самсону работу до разрешения расхождения.</p><h2 id="434d1b19-e67b-8101-9055-fa0f83a6c024" class="" dir="auto">39. Дополнительное библиографическое подтверждение положительного решения по грузинскому патенту № 9244 (1994)</h2><p id="434d1b19-e67b-8178-bcff-fab7f1d40bf9" class="" dir="auto">В цифровом экземпляре книги Гиви Гаваршвили «The New Mud-Protective Structures and Their Calculation Methodology» (Тбилиси, 1995) непосредственно в списке литературы обнаружена запись о положительном решении на выдачу грузинского патента № 9244.</p><p id="434d1b19-e67b-81d1-952b-fe9482872e72" class="" dir="auto"><strong>Название на английском в источнике:</strong> “The Mudflow-Protective Structure”.</p><p id="434d1b19-e67b-81cf-8500-d986e1223952" class="" dir="auto"><strong>Номер:</strong> Georgia Patent № 9244.</p><p id="434d1b19-e67b-8142-935e-cf6cc63d790e" class="" dir="auto"><strong>Дата/год, указанные в библиографии:</strong> Тбилиси, 1994.</p><p id="434d1b19-e67b-819d-a3b4-ce8bc06d0fd8" class="" dir="auto"><strong>Соавторы, прямо перечисленные в записи:</strong> Gavardashvili G., Tarkhnishvili V., Nadaraia M., Gelkhvidze S., Garsenishvili G. — то есть Г. В. Гавардашвили, В. А. Тархнишвили, М. Н. Надарая, С. П. Гелхвидзе и Г. Р. Гарсенишвили.</p><p id="434d1b19-e67b-8163-8f43-eb4bbc6a12a2" class="" dir="auto"><strong>Формулировка статуса документа:</strong> “Positive Decision for Granting a Georgia Patent” — положительное решение о выдаче грузинского патента. Источник не воспроизводит сам патент и не сообщает дату публикации официального бюллетеня.</p><p id="434d1b19-e67b-81d5-a45c-cb8ab29f4d42" class="" dir="auto"><strong>Источник:</strong> G. Gavardashvili, <em>The New Mud-Protective Structures and Their Calculation Methodology</em>, Tbilisi, 1995, библиографическая запись № 35, PDF-страница 44 (печатная страница 43): <a href="https://dspace.nplg.gov.ge/bitstream/1234/33525/1/TheNewMudProtectiveStructuresAnd....pdf#page=44">цифровой экземпляр в Национальной парламентской библиотеке Грузии</a>. Тот же список литературы доступен в индексируемой цифровой копии книги.</p><p id="434d1b19-e67b-81ce-b3c0-d810ee131519" class="" dir="auto"><strong>Значение для архива:</strong> это отдельное, близкое по времени к событию библиографическое подтверждение участия С. П. Гелхвидзе в разработке, по которой в 1994 году было вынесено положительное решение о выдаче патента № 9244. Оно согласуется с ранее внесённой записью № 24 и уточняет точный англоязычный вариант названия и полный состав соавторов.</p><p id="434d1b19-e67b-81fd-a69e-d95b6a528be4" class="" dir="auto"><strong>Разграничение с патентом № 582 (1997):</strong> пока не установлено, является ли патент № 582 продолжением, повторной публикацией, отдельной заявкой или самостоятельной разработкой. Не объединять номера 9244 и 582. По № 582 сохраняется оговорка о противоречивых вторичных сведениях о составе авторов; найденная запись 1995 года относится именно к № 9244 и не разрешает вопрос об авторстве по № 582.</p><p id="434d1b19-e67b-81c7-9459-d7e7056d2e72" class="" dir="auto"><strong>Статус доказательства:</strong> близкий по времени вторичный источник, в котором Самсон Гелхвидзе прямо назван соавтором и указан номер положительного решения. Для окончательной юридико-библиографической карточки всё ещё требуется первичное решение/патентное описание или официальный бюллетень.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

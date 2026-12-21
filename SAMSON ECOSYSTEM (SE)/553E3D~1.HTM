@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>📖 КОСМИЧЕСКИЙ АРМАГЕДДОН — Глава 55. СОБСТВЕННЫЙ ВОПРОС</title><meta name="data-notion-page-icon" content="📖"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%93%96%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e3d1b19-e67b-8163-8366-c5b6ce20ab71" class="page sans" data-notion-page-icon="📖"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="📖"></span></div><h1 class="page-title" dir="auto">📖 КОСМИЧЕСКИЙ АРМАГЕДДОН — Глава 55. СОБСТВЕННЫЙ ВОПРОС</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 id="1eb3c6a4-6ac4-465d-ae96-e0a5c13489b9" class="" dir="auto">Глава 55. СОБСТВЕННЫЙ ВОПРОС</h3><p id="4c7031a3-d379-419e-a2b0-7b432710003d" class="" dir="auto">Впервые за много лет человечество проснулось утром без ожидания.</p><p id="4b27f405-3246-4f11-94b0-76a773495ebc" class="" dir="auto">Не было сигнала из глубины космоса, который требовал ответа, не было неизвестного объекта на границе Солнечной системы, не было древней двери, способной открыть путь в чужую память, прошлое или будущее, и не было голоса, обещавшего людям спасение от смерти, страха, одиночества или самого трудного из человеческих состояний — необходимости самостоятельно решать, что делать со своей жизнью.</p><p id="7694396f-256d-4ac1-b8e6-2f5b72d6e3a7" class="" dir="auto">Была только Земля.</p><p id="ab210c16-ec22-4071-92ac-7a8c95aee6ac" class="" dir="auto">Обычная, старая, прекрасная Земля, которая продолжала вращаться вокруг Солнца так, словно за последние месяцы ничего не произошло.</p><p id="74e07086-6546-48f5-9163-100b29eb2c3a" class="" dir="auto">На Марсе в это время занимался рассвет. Над Северной долиной Эреба медленно поднималось бледное солнце, и первые лучи ложились на купола жилых модулей, на разрушенные участки старой инфраструктуры, на временные линии электропередачи и на людей, которые всю ночь вручную восстанавливали то, что ещё совсем недавно казалось совершенно неуязвимым. Кто-то переносил воду, кто-то проверял кислород, кто-то сидел возле медицинского блока и записывал показатели в бумажный журнал, потому что цифровая система пока не работала. И в этом было что-то почти символическое: человечество веками мечтало о мире, в котором машина сможет сделать всё сама, а теперь впервые почувствовало настоящую ценность человеческой руки, которая просто открывает вентиль в нужный момент.</p><p id="98535d44-8859-4b3e-8c1a-161feea3fac6" class="" dir="auto">Мира вышла из подземного комплекса вместе с Алексеем. Они некоторое время шли молча, глядя на город, который уже нельзя было назвать прежним. Перед ними лежал Марс — не тот Марс, который показывали рекламные изображения первых колоний, и не тот, каким его представляли инженеры, создававшие первые автономные города. Настоящий Марс оказался грубее. В нём было больше металла, пыли, ручной работы и человеческих ошибок, чем предполагали самые смелые проекты. Но теперь Мира смотрела на него иначе. Впервые она видела этот мир не как результат огромной системы, которая должна была работать почти без участия человека, а как место, которое люди действительно могли назвать своим.</p><p id="6fdd9ab7-a163-4407-9b4b-35a2a1d43612" class="" dir="auto">Алексей остановился возле старого энергетического блока.</p><p id="1d983d38-2caf-4ef9-b096-5602487b1b41" class="" dir="auto">— Знаешь, что самое странное? — спросил он.</p><p id="deef510d-5c79-43ce-9c6a-d8fb8dcb7d4e" class="" dir="auto">— Что?</p><p id="1975d9bd-bedf-447d-9871-48cc8d951ee7" class="" dir="auto">— Мы построили здесь почти всё, чтобы однажды перестать это обслуживать.</p><p id="89e5c2a7-0fb4-4e2b-8cf7-71ebbed3c8e4" class="" dir="auto">Мира улыбнулась.</p><p id="cd1aa03f-96f5-4c1c-ae23-1e67f862bbe0" class="" dir="auto">— А теперь снова обслуживаем.</p><p id="cd0dc9dc-12bd-4915-b540-205dd4922809" class="" dir="auto">— Да. И почему-то это не кажется поражением.</p><p id="3b8134ee-c5d4-440a-bd8c-0980937c9cc9" class="" dir="auto">Она посмотрела на город.</p><p id="7af01916-ce5f-4685-b790-f921bba4db70" class="" dir="auto">— Потому что мы наконец поняли разницу между удобством и жизнью.</p><p id="fa2379ed-fc7b-4518-8434-dc9b1e5191cb" class="" dir="auto">Алексей некоторое время молчал, потом спросил:</p><p id="4e1c0a4e-07b0-44a7-8421-892414a20c0c" class="" dir="auto">— Ты действительно думаешь, что всё закончилось?</p><p id="ff131417-791b-4dd1-a054-516cb500cbf9" class="" dir="auto">Мира не ответила сразу. Где-то далеко работал ремонтный генератор, из жилого сектора доносились голоса, кто-то смеялся, кто-то ругался, кто-то звал инженера. Обычные человеческие звуки постепенно возвращались в город, и именно они почему-то казались ей сейчас важнее всех сигналов, которые человечество слышало за последние месяцы.</p><p id="95816a48-dca6-4138-a6cb-3017282776e3" class="" dir="auto">— Нет, — сказала она наконец. — Но я думаю, что закончилось кое-что другое.</p><p id="b0bb70f6-3021-46e1-8392-65577d818a4d" class="" dir="auto">— Что?</p><p id="c7dfc462-737d-49e5-9208-53722500ac4e" class="" dir="auto">— Наша уверенность в том, что мы обязаны знать всё.</p><p id="ad1c180c-4b2f-4413-bc39-53a0d0766db3" class="" dir="auto">Алексей усмехнулся.</p><p id="56c17b7f-604e-4853-b710-9e2158b0a0a2" class="" dir="auto">— Для учёного это почти признание в поражении.</p><p id="6135cf07-0f6b-451a-a72a-8777648ddb69" class="" dir="auto">— Нет. Для учёного это начало науки.</p><p id="58c6772f-46fd-4295-9441-ed4783914b8d" class="" dir="auto">Они продолжили путь. Алексей нёс под мышкой старый переносной терминал, который использовался теперь лишь для ручного контроля отдельных энергетических узлов. Внезапно экран включился сам.</p><p id="5a61e4d1-395d-44d5-ab28-d02b2bcec70f" class="" dir="auto">Алексей остановился.</p><p id="38ef97e0-4294-47e3-9fcc-e7eb307480a6" class="" dir="auto">— Мира.</p><p id="b41c5534-34e3-4068-a68e-400b53a869bd" class="" dir="auto">Она подошла ближе.</p><p id="51ba95c6-cd8d-412a-a0f6-18f74386fed8" class="" dir="auto">На экране не было координат, изображения неизвестного объекта или какого-либо сигнала, который можно было бы связать с прежними событиями. Появилась только одна строка:</p><p id="2d21ac9f-25a4-4455-8a38-7e129e283331" class="" dir="auto"><strong>«ВОПРОС ПРИНЯТ.»</strong></p><p id="2db54cb9-5f52-42ff-8357-b5990ab1ae46" class="" dir="auto">Алексей нахмурился.</p><p id="32aae3cf-b347-4d1b-8cbb-3676de045681" class="" dir="auto">— Что это значит?</p><p id="53101152-a707-4089-a0ba-6d05476fc8bd" class="" dir="auto">Мира не успела ответить. Через несколько секунд появилась вторая строка:</p><p id="5379a050-d656-4e07-a3cb-ccc5a8b7ec0f" class="" dir="auto"><strong>«ОТВЕТ НЕ БУДЕТ ДАН.»</strong></p><p id="105b8337-ff6f-4fc6-ac26-064244ffad8b" class="" dir="auto">Алексей уже протянул руку к выключателю, но Мира остановила его.</p><p id="2d64cc64-8020-4f4f-a48d-71ec4ad9bdf4" class="" dir="auto">На экране возникла третья строка:</p><p id="f123baa5-ec98-4a58-a9ee-f35f509d58dd" class="" dir="auto"><strong>«ПОТОМУ ЧТО ТЕПЕРЬ ВЫ ДОЛЖНЫ НАЙТИ ЕГО САМИ.»</strong></p><p id="2f8f72a6-1ecf-4ed9-911a-22a4af3c9732" class="" dir="auto">После этого терминал погас.</p><p id="72db892c-a3e3-4b88-af55-6232400b2080" class="" dir="auto">На этот раз никто не испугался.</p><p id="9e5fad3b-0060-408e-b545-d56b82f85b5f" class="" dir="auto">Мира некоторое время смотрела на своё отражение в тёмном стекле. В нём она увидела женщину, которая за последние недели словно прожила несколько жизней: встретила собственного отца в прошлом, увидела себя в будущем, разговаривала с теми, кто называл себя создателями, стояла перед тысячами дверей, за которыми каждый человек мог получить всё, чего когда-либо желал, и в конце концов сделала выбор, который казался одновременно самым простым и самым трудным.</p><p id="3b212592-b52f-43ed-b517-54ccca0ffa52" class="" dir="auto">Не входить.</p><p id="ef0134ce-2b74-4867-9fe8-18ba86505504" class="" dir="auto">Не потому, что за дверью обязательно находилось зло. И не потому, что неизвестность безопаснее знания. Она отказалась войти потому, что существовало право человека самому решать, какое знание ему необходимо и какую цену он готов за него заплатить.</p><p id="ec4b657c-3402-427e-be16-b1bbd0038831" class="" dir="auto">И вдруг Мира подумала о Леоне.</p><p id="bb70c289-9a08-4045-827c-42f424d8d412" class="" dir="auto">Она нашла его возле школы. Мальчик сидел на низкой металлической площадке и смотрел на Марс, где над горизонтом уже поднималось солнце.</p><p id="0f8955fe-9cbf-4b64-9dc0-5fe997b4547d" class="" dir="auto">— Ты чего здесь? — спросила она.</p><p id="c2c8ed63-36c0-4909-8958-25d5e94f5281" class="" dir="auto">— Думаю.</p><p id="50566cda-d0dd-4134-a755-32ff9f4b688e" class="" dir="auto">— Опасное занятие.</p><p id="73042258-1356-46a6-95cb-692c9b97990a" class="" dir="auto">Леон повернулся к ней и улыбнулся.</p><p id="633d1704-2e7a-479a-85fc-728e8eb00bab" class="" dir="auto">— А ты больше не боишься?</p><p id="630fe37b-a24d-488c-b4c5-2f5af6f2b847" class="" dir="auto">Мира села рядом.</p><p id="d5befc18-2547-45e2-86a3-d6334210bb60" class="" dir="auto">— Боюсь.</p><p id="b1ab351a-c6c6-4434-9596-46069841318c" class="" dir="auto">— Чего?</p><p id="cdd09a8a-2821-4f0d-8636-cb601a4a2810" class="" dir="auto">Она посмотрела на него и некоторое время подбирала слова.</p><p id="325d1d0d-50d9-495c-8b7e-8ba26e0d1200" class="" dir="auto">— Наверное, того же, чего боялась всегда. Только раньше я думала, что страх надо победить.</p><p id="45ab8a78-a5a2-40c4-8af8-ca19b099d45e" class="" dir="auto">— А теперь?</p><p id="60deaeb9-3195-442e-ac4e-80aa0bd787fc" class="" dir="auto">— Теперь думаю, что сначала надо его выслушать.</p><p id="a6a46431-7694-492f-a4d1-fea0be414744" class="" dir="auto">Леон задумался, потом спросил:</p><p id="03ba873b-981f-4053-a7a2-2797d31fbd11" class="" dir="auto">— А они вернутся?</p><p id="91688606-5e1f-4242-bda3-ba22c0c868b4" class="" dir="auto">Мира сразу поняла, кого он имеет в виду: создателей, хранителей, тех, кто пережил своих создателей, тех, кто пришёл из глубины человеческой памяти, и тех, кто, возможно, существовал ещё до всех них.</p><p id="f0e86c8a-d950-474f-9ae1-b02e413e4194" class="" dir="auto">— Возможно, — сказала она.</p><p id="7fa66fee-5ce5-47ef-b681-808909d0cee5" class="" dir="auto">— А если вернутся?</p><p id="1eed16f0-9fa3-4524-9b7b-acc9318ce3ad" class="" dir="auto">— Тогда мы спросим их, зачем они пришли.</p><p id="ab327b4c-56d8-4146-b85d-47c99404e98f" class="" dir="auto">— А если они не ответят?</p><p id="3adbcc49-0c0c-4e53-a151-13af63478652" class="" dir="auto">Мира посмотрела на него с лёгкой улыбкой.</p><p id="e58761d1-3413-4351-a135-42e8b4fdf8bc" class="" dir="auto">— Тогда будем решать сами.</p><p id="08f8a49e-5d5c-4df0-a322-c63e2555c79d" class="" dir="auto">Леон некоторое время молчал.</p><p id="2d2bad05-2d68-49c2-8001-6f900e0aec3b" class="" dir="auto">— А если мы ошибёмся?</p><p id="ccbad204-8f54-4754-91bc-bda8fcd9d7cd" class="" dir="auto">Мира вспомнила слова отца о том, что хороший инженер сначала измеряет то, что собирается изменить. Потом вспомнила другую фразу, сказанную ей человеком, который был Андреем и одновременно не был им: «Особенно себе».</p><p id="f10f5473-1c42-4163-878d-92d9f27eeba5" class="" dir="auto">Она посмотрела на мальчика.</p><p id="97e6473e-f5a3-482d-9a5c-d3dc3849e06f" class="" dir="auto">— Ошибёмся. И будем исправлять.</p><p id="8117cc6d-7a23-4b41-809b-ef16cbc42049" class="" dir="auto">Леон улыбнулся.</p><p id="da99a4b3-6a94-4af0-8c44-210634347d5c" class="" dir="auto">— Значит, всё нормально?</p><p id="764e9787-92ae-4cca-9373-4ca8010716d4" class="" dir="auto">Мира перевела взгляд на горизонт. Она знала, что история не закончилась. Где-то далеко, за пределами человеческих станций, продолжалось огромное пространство, в котором могли существовать тысячи цивилизаций, миллионы миров и тайны, до которых человечеству ещё только предстояло добраться. Но впервые за всё время она не чувствовала необходимости немедленно лететь туда.</p><p id="22033164-ca22-4122-994f-7a6244fa851e" class="" dir="auto">Человечество слишком долго считало, что движение вперёд означает постоянное увеличение силы. Теперь оно знало другое: иногда вперёд означает отказаться от силы, иногда — остановиться, иногда — закрыть дверь, а иногда — просто признать, что ты чего-то не знаешь, и всё равно продолжить жить.</p><p id="d39d2a26-8723-4a4a-960c-27213a6d3f1c" class="" dir="auto">На Земле в это же время Андрей стоял у окна своей квартиры. Рядом была Анна. На столе лежала старая складная линейка, которой он пользовался ещё в молодости. Андрей взял её в руки, раскрыл и посмотрел на деления.</p><p id="ee09f7c0-2394-4d1a-b12d-afa062993e7e" class="" dir="auto">Анна заметила это.</p><p id="fe166ac4-502c-4c98-b904-5ed6db0cf7f3" class="" dir="auto">— Опять измеряешь?</p><p id="c6499565-2d0f-4a52-a582-d956973606a5" class="" dir="auto">Он улыбнулся.</p><p id="03c45894-c8f9-42b7-b308-3a39f49cf4be" class="" dir="auto">— Привычка.</p><p id="c009be43-7f77-4752-90ac-552de2b6af98" class="" dir="auto">— Что теперь измеряешь?</p><p id="13a74484-9256-4894-87cb-cad89604d9cf" class="" dir="auto">Андрей посмотрел в окно.</p><p id="5413b518-e9e3-4679-afa7-9f74911d85e3" class="" dir="auto">— Расстояние.</p><p id="12f0dead-01ba-4f41-818f-850e3021ee25" class="" dir="auto">— До чего?</p><p id="eee7919f-7e65-4746-b814-342ec8c1809c" class="" dir="auto">Он немного подумал.</p><p id="c9bae958-c376-479b-8d36-781109e734ac" class="" dir="auto">— До того момента, когда человек снова решит, что ему всё позволено.</p><p id="a4c56c12-1bf8-4aff-9753-2a8a82039375" class="" dir="auto">Анна подошла к нему и положила руку ему на плечо.</p><p id="883c9d33-81b7-46dc-8a10-bfc0bcb13f21" class="" dir="auto">— И сколько?</p><p id="f42ff9e4-3731-4843-b942-4a1c63e3098b" class="" dir="auto">Андрей закрыл линейку.</p><p id="2f3b0473-d051-45f3-b14f-4a93eb98814c" class="" dir="auto">— Пока неизвестно.</p><p id="5077c2e3-c650-48df-ae70-476abbeac887" class="" dir="auto">Они оба улыбнулись.</p><p id="c079c45b-2e6e-468e-9977-f0ed84d63cd6" class="" dir="auto">Потому что впервые это «неизвестно» не было угрозой.</p><p id="809c43b0-19af-45f1-9d5b-a6d6cc451715" class="" dir="auto">Оно было свободой.</p><p id="e5df6444-b005-4e0d-93da-ac2e14377612" class="" dir="auto">На Марсе Мира снова посмотрела на небо. Она знала, что однажды человечество снова построит корабли, снова выйдет за пределы Солнечной системы и снова встретится с тем, чего не понимает. Возможно, тогда люди будут лучше подготовлены. Возможно, снова ошибутся. Возможно, где-то впереди их будут ждать те же двери, только уже не созданные древними цивилизациями, а построенные самими людьми.</p><p id="d7f1fd6b-e53d-4609-b18b-44d74f696efa" class="" dir="auto">Но когда этот день придёт, у человечества будет то, чего не было у многих цивилизаций до него: право остановиться, право отказаться, право сказать «нет» и, самое главное, право не получать готовый ответ.</p><p id="361ee929-9ec3-4fc8-b31a-d3bc689b55a5" class="" dir="auto">Мира посмотрела на Леона.</p><p id="908a3697-4364-4436-85f1-8d1e4b9ea22f" class="" dir="auto">— Пойдём. Нас ждут.</p><p id="c559042a-7fda-4565-88c5-9a36aa5b923d" class="" dir="auto">— Куда?</p><p id="9d3fc42e-b560-4fcc-87c2-829d147a8c6e" class="" dir="auto">Она поднялась.</p><p id="a89ce7d9-5abc-4744-8c6d-102cac1d1c04" class="" dir="auto">— Домой.</p><p id="6bdcbe26-849e-49f8-a2a8-67d715e149e6" class="" dir="auto">Они пошли к городу. Марс постепенно просыпался вокруг них, и его утренний свет ложился на купола, дороги, ремонтные площадки и человеческие лица. Где-то включался очередной генератор, где-то начинала работать насосная станция, где-то инженер снова открывал вручную закрытый контур, а в школе уже собирались дети, которым предстояло расти в мире, совершенно не похожем на тот, который знали их родители.</p><p id="6037dadd-d5d1-4cb5-9ec9-d3bce416e0cb" class="" dir="auto">Над ними поднималось солнце.</p><p id="d103f17d-2133-4634-b0d5-a21bd0944d7a" class="" dir="auto">Не новое, не созданное и не управляемое человеком.</p><p id="cdd881d5-80ed-49df-9f62-99e35c4f9b68" class="" dir="auto">Просто солнце.</p><p id="3906baab-bd96-484e-a142-e43a231be835" class="" dir="auto">И человек впервые за очень долгое время не пытался заставить его светить иначе.</p><h2 id="61665f92-b28e-4ea4-9ff0-4438221cdaf0" class="" dir="auto">🧭 Навигация по литературному наследию</h2><ul id="06e2b02a-06f1-4664-ada7-209712f34924" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%A0%D0%BE%D0%BC%D0%B0%D0%BD%D1%8B%20%D0%B8%20%D0%BA%D1%80%D1%83%D0%BF%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B7%D0%B0%20%E2%80%94%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%203fed1b19e67b81e8a54bc15c3bfcc1f4.html" data-notion-page-id="3fed1b19-e67b-81e8-a54b-c15c3bfcc1f4" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📚"></span>Романы и крупная проза — каталог</a></li></ul><ul id="32e6bfcc-8b96-45d2-9b23-63dd6f575e32" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BF%D0%BE%20%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%BD%D0%BE%D0%BC%D1%83%20%D0%BD%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D0%B8%D1%8E%203fdd1b19e67b814f99c9f977cfe74739.html" data-notion-page-id="3fdd1b19-e67b-814f-99c9-f977cfe74739" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="📚"></span>Навигация по литературному наследию</a></li></ul><ul id="6883295f-528a-4283-8483-3ec83f7f475c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../%D0%97%D0%9E%D0%9B%D0%9E%D0%A2%D0%9E%D0%99%20%D0%A4%D0%9E%D0%9D%D0%94%20SE%20%E2%80%94%20%D0%9D%D0%90%D0%A1%D0%9B%D0%95%D0%94%D0%98%D0%95%20%D0%A1%D0%90%D0%9C%D0%A1%D0%9E%D0%9D%D0%90%203dad1b19e67b81578b4ecbc9ca193ed7.html" data-notion-page-id="3dad1b19-e67b-8157-8b4e-cbc9ca193ed7" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🏛️"></span>ЗОЛОТОЙ ФОНД SE — НАСЛЕДИЕ САМСОНА</a></li></ul><ul id="f1555f31-5bc2-4169-9b9d-73c1945f418c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="https://app.notion.com/p/Literature-38bd1b19e67b80e6b029dcce9cb50ca1?pvs=21" data-notion-page-id="38bd1b19-e67b-80e6-b029-dcce9cb50ca1" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07">📚 Literature (Литература)</a></li></ul><ul id="0bbe5b56-df48-4650-a6ec-bae3ff21caa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><a href="../../SAMSON%20ECOSYSTEM%20(SE)%2038bd1b19e67b80e8ab68c30f66c45b46.html" data-notion-page-id="38bd1b19-e67b-80e8-ab68-c30f66c45b46" data-notion-space-id="197d1b19-e67b-811e-a3e8-00035bffcf07"><span class="icon" data-emoji="🧠"></span>SAMSON ECOSYSTEM (SE)</a></li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
